@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ted-garcia",
+  "name": "joseph-portfolio",
   "compatibility_date": "2026-12-01",
   // Sitio estático: no hay Worker, Cloudflare sirve ./dist directo.
   "assets": { "directory": "./dist", "not_found_handling": "404-page" }
