@@ -56,7 +56,7 @@ export const phoneViews: PhoneView[] = [
   {
     id: 'inicio',
     name: 'Zen Solutions',
-    text: 'La agencia que cofundé. Dirijo el desarrollo: sitios, apps y una automatización con IA que procesa documentos para un despacho legal. Abre una app.',
+    text: 'La agencia que cofundé. Dirijo el desarrollo: sitios, apps y una automatización con IA que procesa documentos para un despacho legal.',
     facts: zenFacts,
     link: github,
   },

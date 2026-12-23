@@ -1,0 +1,87 @@
+/*
+ * Celular y tableta: nada que tocar. Todo va abierto y, en los tramos altos,
+ * algo se queda fijo mientras el scroll avanza (tour.ts). La condición es la
+ * misma que en tour.ts. Un teléfono acostado no tiene alto para esto: ahí
+ * siguen las puertas.
+ */
+.on-scroll { display: none; }
+
+@media (max-width: 1100px) and (min-height: 500px) {
+  .on-scroll { display: block; }
+  .on-tap, .cover, .close, .phone-home { display: none !important; }
+
+  .door, .door[data-open='yes'], [data-mode='home'] .ted { height: auto; }
+  .door[data-open='no'] > .panel { display: block; opacity: 1; visibility: visible; }
+
+  /* Portada: deja asomar lo que sigue. */
+  .ted > .panel { height: clamp(500px, calc(100svh - 76px), 900px); }
+  .portrait { height: calc(100% - 180px); }
+
+  /* Vissi: las tarjetas salen una por una. */
+  .wallet { --w: min(336px, calc(100vw - 40px), calc((100svh - 40px) / 2.06)); height: calc(100svh + 7 * 22svh); overflow: clip; }
+  .stack { --w: min(336px, calc(100vw - 40px), calc((100svh - 40px) / 2.06)); position: sticky; top: 0; left: auto; height: 100svh; margin: 0 auto; translate: none; }
+  .pass { top: 22px; }
+
+  /* Teracel: una pantalla completa, el chip gira con el scroll. */
+  .teracel > .panel { display: flex !important; flex-direction: column; justify-content: center; min-height: 100svh; }
+  .chip { width: min(330px, 84vw); }
+  .chip img { transition-duration: 0.15s; }
+
+  /* Zen: el teléfono se queda y las apps se abren solas. */
+  .zen { height: calc(100svh + 4 * 48svh) !important; }
+  .zen > .panel {
+    --p: min(0.82px, calc((100vw - 40px) / 440));
+    position: sticky;
+    top: 0;
+    display: flex !important;
+    flex-direction: column;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+    /* Al esconderse la barra de Safari se ve un poco más abajo: que siga el mismo color. */
+    box-shadow: 0 30vh 0 var(--bg, #cdb2d3);
+    --bg: #cdb2d3;
+  }
+  .zen > .panel[data-app='royal'] { --bg: #0b2459; }
+  .zen > .panel[data-app='keepup'] { --bg: #35d0e6; }
+  .about { flex: none; padding: 26px 20px 18px; }
+  .about .col { gap: 10px; }
+  .about h2 { font-size: 52px; }
+  .about .wordmark { width: 132px; }
+  .phone { flex: 1 1 0; min-height: 0; height: auto; border-bottom: 0; border-radius: calc(var(--p) * 70) calc(var(--p) * 70) 0 0; }
+  .wallpaper, .app-royal img { height: calc(var(--p) * 960); }
+  .home { top: calc(100% - var(--p) * 150); }
+  .app-zen { height: calc(var(--p) * 700); }
+  .facts { z-index: 10; flex: none; width: 100%; max-width: none; padding: 14px 20px 16px; background: var(--bg); transition: background-color 0.6s; }
+  .facts .col { gap: 6px; }
+  .facts dl { display: grid; grid-template-columns: auto 1fr 1fr; gap: 16px; line-height: 1.2; }
+  .facts dt { font-size: 14px; }
+  .facts dd { font-size: 16px; }
+
+  /* IA: cada tramo manda un mensaje. */
+  .ia > .panel { display: flex !important; min-height: 0; padding: 48px 20px 0; gap: 18px; overflow: visible; }
+  .trial { display: block; height: calc(100svh + 5 * 38svh); }
+  .demo { position: sticky; top: 0; grid-template: auto auto 1fr / 1fr; gap: 14px; min-height: 100svh; padding: 24px 0; align-content: start; }
+  .messages button[aria-pressed='false'] { display: none; }
+  .messages button { padding: 14px 20px; font-size: 1.15em; animation: sent 0.45s var(--spring); }
+  .steps { gap: 7px; }
+  .steps li { min-height: 52px; font-size: 15px; }
+  .outcome { align-self: start; min-height: 0; }
+
+  /* Gafetes: pasan de uno en uno y se voltean solos. */
+  .hang { height: calc(100svh + 5 * 42svh); }
+  .rail { position: sticky; top: 0; height: 100svh; overflow: hidden; scroll-snap-type: none; }
+  .badge .strap { height: max(50px, calc(50svh - var(--b) * 200)); }
+}
+@keyframes sent { from { opacity: 0; transform: translateY(24px) scale(0.9); } }
+@media (min-width: 600px) and (max-width: 1100px) and (min-height: 500px) {
+  .phone { align-self: center; }
+  .facts > *, .about > * { max-width: 640px; margin: 0 auto; }
+  .ia > .panel > * { width: 100%; max-width: 640px; margin-inline: auto; }
+  .teracel .text, .vissi .text { margin-inline: auto; }
+}
+/* iPhone chico: los pasos en una sola línea para que quepa la respuesta. */
+@media (max-width: 599px) and (min-height: 500px) and (max-height: 640px) {
+  .steps li { min-height: 38px; }
+  .steps li > span { display: none; }
+}

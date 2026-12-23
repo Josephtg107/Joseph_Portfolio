@@ -2,13 +2,20 @@ import { all, must, reducedMotion } from './dom';
 
 const STEP_MS = 650;
 
-export function initSupport(): void {
+export interface Support {
+  count: number;
+  send(index: number): void;
+  onPick(listener: (index: number) => void): void;
+}
+
+export function initSupport(): Support {
   const demo = must('[data-support]');
   const messages = all('[data-stop]', demo);
   const steps = all('[data-step]', demo);
   const result = must('[data-result-out]', demo);
   const why = must('[data-why-out]', demo);
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let current = 0;
 
   const paint = (at: number) =>
     steps.forEach((step, i) => {
@@ -39,5 +46,15 @@ export function initSupport(): void {
     }
   };
 
-  for (const message of messages) message.addEventListener('click', () => send(message));
+  return {
+    count: messages.length,
+    send(index) {
+      if (index === current) return;
+      current = index;
+      send(messages[index]!);
+    },
+    onPick(listener) {
+      messages.forEach((message, i) => message.addEventListener('click', () => listener(i)));
+    },
+  };
 }

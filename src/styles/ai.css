@@ -9,6 +9,7 @@
 .ia h2 { max-width: calc(100% - 130px); font-size: calc(var(--u) * 84); line-height: 0.98; text-wrap: balance; }
 .explain { max-width: 46em; }
 
+.trial { display: contents; }
 .demo { display: grid; flex: 1 0 auto !important; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: calc(var(--u) * 22) calc(var(--u) * 28); }
 .messages, .steps { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
 .messages button { min-height: max(48px, calc(var(--u) * 62)); padding: 8px 20px; border-radius: 20px 20px 20px 4px; background: #ffe595; font-weight: 600; transition: background-color 0.2s; }

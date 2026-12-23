@@ -21,6 +21,7 @@ const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
 ---
 
 <section class="badges" aria-label="Experiencia">
+  <div class="hang" data-hang>
   <ul class="rail" data-rail>
     {
       badges.map((badge) => {
@@ -51,6 +52,7 @@ const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
       })
     }
   </ul>
+  </div>
 
   <footer class="contact">
     <a class="mail" href={`mailto:${me.email}`}>{me.email}</a>

@@ -18,9 +18,10 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
   <button class="close" type="button" data-close>Cerrar</button>
   <h2 data-reveal>Un buen prompt también sabe cuándo no usarse</h2>
   <p class="explain" data-reveal>
-    Así construí el soporte con IA de Vissi: antes de gastar en un modelo, cada mensaje pasa por cuatro filtros. Manda
-    uno y mira hasta dónde llega.
+    Así construí el soporte con IA de Vissi: antes de gastar en un modelo, cada mensaje pasa por cuatro filtros.
+    <span class="on-tap">Manda uno y mira hasta dónde llega.</span>
   </p>
+  <div class="trial" data-trial>
   <div class="demo" data-support>
     <div class="messages">
       {
@@ -36,7 +37,7 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
         supportSteps.map((step, i) => (
           <li data-reveal data-step={stateOf(i)}>
             <b>{step.name}</b>
-            {step.text}
+            <span>{step.text}</span>
           </li>
         ))
       }
@@ -45,5 +46,6 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
       <b data-result-out>{first.result}</b>
       <p data-why-out>{first.why}</p>
     </div>
+  </div>
   </div>
 </Door>

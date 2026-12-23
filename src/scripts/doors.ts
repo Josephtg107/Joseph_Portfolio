@@ -1,5 +1,6 @@
 import { all, must } from './dom';
 import type { Phone } from './phone';
+import type { Tour } from './tour';
 
 /**
  * El hash es la única fuente de verdad: #vissi abre una puerta y #royal abre
@@ -13,7 +14,7 @@ interface Route {
   app: string | null;
 }
 
-export function initDoors(phone: Phone): void {
+export function initDoors(phone: Phone, tour: Tour): void {
   const root = must('[data-doors]');
   const doors = new Map(all('[data-door]', root).map((el) => [el.dataset.door!, el]));
   let current = HOME;
@@ -26,7 +27,8 @@ export function initDoors(phone: Phone): void {
   };
 
   const render = (moveFocus: boolean) => {
-    const { door, app } = parse();
+    const route = parse();
+    const { door, app } = tour.active() ? { door: HOME, app: null } : route;
     const changed = door !== current;
     const previous = current;
     current = door;
@@ -36,6 +38,10 @@ export function initDoors(phone: Phone): void {
       const open = id === door;
       el.dataset.open = open ? 'yes' : 'no';
       must('.cover', el).setAttribute('aria-expanded', String(open));
+    }
+    if (tour.active()) {
+      if (route.door !== HOME) tour.goTo(route.door, route.app);
+      return;
     }
     phone.show(app);
 
@@ -55,9 +61,13 @@ export function initDoors(phone: Phone): void {
 
   for (const [id, el] of doors) must('.cover', el).addEventListener('click', () => go(id));
   for (const button of all('[data-close]', root)) button.addEventListener('click', () => go(HOME));
-  phone.onOpen((app) => go(app === 'zen' ? 'zen-clientes' : app));
+  phone.onOpen((app) => {
+    if (tour.active()) tour.goTo('zen', app);
+    else go(app === 'zen' ? 'zen-clientes' : app);
+  });
   phone.onHome(() => go('zen'));
 
+  tour.onModeChange(() => render(false));
   addEventListener('popstate', () => render(true));
   addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || current === HOME) return;

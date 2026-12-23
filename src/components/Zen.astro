@@ -36,7 +36,7 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
         return (
           <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
             <h2>{logo ? <Image class="wordmark" src={logo} alt={view.name} width={540} /> : view.name}</h2>
-            <p>{view.text}</p>
+            <p>{view.text}{view.id === 'inicio' && <span class="on-tap"> Abre una app.</span>}</p>
           </div>
         );
       })

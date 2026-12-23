@@ -4,12 +4,11 @@ import { initPhone } from './phone';
 import { initReveal } from './reveal';
 import { initSupport } from './support';
 import { initTilt } from './tilt';
+import { initTour } from './tour';
 import { initWallet } from './wallet';
 
 const phone = initPhone();
-initDoors(phone);
-initWallet();
-initSupport();
+const tour = initTour({ phone, wallet: initWallet(), support: initSupport(), badges: initBadges() });
+initDoors(phone, tour);
 initTilt();
-initBadges();
 initReveal();

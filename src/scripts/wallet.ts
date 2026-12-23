@@ -1,15 +1,28 @@
 import { all, must } from './dom';
 
-export function initWallet(): void {
+export interface Wallet {
+  count: number;
+  show(index: number): void;
+  onPick(listener: (index: number) => void): void;
+}
+
+export function initWallet(): Wallet {
   const wallet = must('[data-wallet]');
   const panel = wallet.closest<HTMLElement>('.panel')!;
   const passes = all('[data-pass]', wallet);
+  let current = 0;
 
-  const pick = (chosen: HTMLElement) => {
-    let position = 1;
-    for (const pass of passes) pass.dataset.pos = pass === chosen ? '0' : String(position++);
-    panel.dataset.color = chosen.dataset.pass;
+  return {
+    count: passes.length,
+    show(index) {
+      if (index === current) return;
+      current = index;
+      let position = 1;
+      passes.forEach((pass, i) => (pass.dataset.pos = i === index ? '0' : String(position++)));
+      panel.dataset.color = passes[index]!.dataset.pass;
+    },
+    onPick(listener) {
+      passes.forEach((pass, i) => must('button', pass).addEventListener('click', () => listener(i)));
+    },
   };
-
-  for (const pass of passes) must('button', pass).addEventListener('click', () => pick(pass));
 }

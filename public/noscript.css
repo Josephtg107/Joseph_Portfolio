@@ -13,3 +13,8 @@
 .front { height: 350px; }
 .back { transform: none !important; }
 .card > button { display: none; }
+.on-tap, .on-scroll { display: none !important; }
+.wallet, .hang, .zen, .trial { height: auto !important; }
+.wallet { min-height: 900px; }
+.zen > .panel { overflow: visible !important; box-shadow: none !important; }
+.messages button { display: block !important; }

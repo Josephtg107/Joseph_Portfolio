@@ -1,7 +1,7 @@
 import { all, must, reducedMotion } from './dom';
 
 const SPRING = 0.012;
-const DAMPING = 0.982;
+const DAMPING = 0.972;
 const MAX_ANGLE = 38;
 const STEP_MS = 1000 / 60;
 const DEGREES = 180 / Math.PI;
@@ -23,8 +23,14 @@ interface Drag {
 
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
 
+export interface Badges {
+  count: number;
+  /** Pone un gafete al centro; `within` (0 a 1) es cuánto va de su turno. */
+  present(index: number, within: number): void;
+}
+
 /** Cada gafete es un péndulo: se voltea al tocarlo, se jala con el mouse y se mece al deslizar el riel. */
-export function initBadges(): void {
+export function initBadges(): Badges {
   const rail = must('[data-rail]');
   const still = reducedMotion();
   const bodies: Pendulum[] = all('[data-badge]', rail).map((el) => ({ el, angle: 0, speed: 0 }));
@@ -61,6 +67,13 @@ export function initBadges(): void {
     frame = requestAnimationFrame(tick);
   };
 
+  const flip = (body: Pendulum, flipped: boolean) => {
+    body.el.toggleAttribute('data-flipped', flipped);
+    must('button', body.el).setAttribute('aria-pressed', String(flipped));
+    body.speed += 0.9;
+    wake();
+  };
+
   const angleTo = (d: Pick<Drag, 'anchorX' | 'anchorY'>, event: PointerEvent) =>
     -Math.atan2(event.clientX - d.anchorX, Math.max(180, event.clientY - d.anchorY)) * DEGREES;
 
@@ -68,10 +81,7 @@ export function initBadges(): void {
     const button = must('button', body.el);
     button.addEventListener('click', () => {
       if (dragged) return;
-      const flipped = body.el.toggleAttribute('data-flipped');
-      button.setAttribute('aria-pressed', String(flipped));
-      body.speed += 0.9;
-      wake();
+      flip(body, !body.el.hasAttribute('data-flipped'));
     });
     button.addEventListener('pointerdown', (event) => {
       dragged = false;
@@ -97,13 +107,11 @@ export function initBadges(): void {
     });
   }
 
-  // El riel empieza en el gafete de en medio, el de Ted.
-  rail.scrollLeft = (rail.scrollWidth - rail.clientWidth) / 2;
   let scrolled = rail.scrollLeft;
   rail.addEventListener(
     'scroll',
     () => {
-      const push = clamp((rail.scrollLeft - scrolled) * 0.03, 1.1);
+      const push = clamp((rail.scrollLeft - scrolled) * 0.02, 0.6);
       scrolled = rail.scrollLeft;
       for (const body of bodies) body.speed = clamp(body.speed + push, 2.2);
       wake();
@@ -111,8 +119,8 @@ export function initBadges(): void {
     { passive: true },
   );
 
-  if (still) return;
-  new IntersectionObserver(
+  if (!still)
+    new IntersectionObserver(
     ([entry]) => {
       if (!entry!.isIntersecting) return;
       bodies.forEach((body, i) => (body.speed += (i % 2 ? -1 : 1) * (0.5 + i * 0.08)));
@@ -120,4 +128,22 @@ export function initBadges(): void {
     },
     { threshold: 0.25 },
   ).observe(rail);
+
+  let turned = -1;
+  return {
+    count: bodies.length,
+    present(index, within) {
+      // Cada gafete se queda quieto casi todo su turno y al final deja pasar al siguiente.
+      const t = index < bodies.length - 1 ? Math.max(0, (within - 0.7) / 0.3) : 0;
+      const place = (index + t * t * (3 - 2 * t)) / (bodies.length - 1);
+      rail.scrollLeft = place * (rail.scrollWidth - rail.clientWidth);
+
+      const showsBack = within > 0.22 && (within < 0.72 || index === bodies.length - 1);
+      const next = showsBack ? index : -1;
+      if (next === turned) return;
+      if (bodies[turned]?.el.hasAttribute('data-flipped')) flip(bodies[turned]!, false);
+      if (next >= 0) flip(bodies[next]!, true);
+      turned = next;
+    },
+  };
 }
