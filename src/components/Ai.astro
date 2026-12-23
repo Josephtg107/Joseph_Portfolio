@@ -1,0 +1,49 @@
+---
+import { supportMessages, supportSteps } from '../data/content';
+import Door from './Door.astro';
+
+const first = supportMessages[0]!;
+const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? 'here' : 'pending');
+---
+
+<Door id="ia" label="Abrir IA">
+  <Fragment slot="cover">
+    <span class="chat">
+      <span>{first.label}</span>
+      <span>{first.result} No se llamó a ningún modelo.</span>
+    </span>
+    <span class="word">IA</span>
+  </Fragment>
+
+  <button class="close" type="button" data-close>Cerrar</button>
+  <h2>Un buen prompt también sabe cuándo no usarse</h2>
+  <p class="explain">
+    Así construí el soporte con IA de Vissi: antes de gastar en un modelo, cada mensaje pasa por cuatro filtros. Manda
+    uno y mira hasta dónde llega.
+  </p>
+  <div class="demo" data-support>
+    <div class="messages">
+      {
+        supportMessages.map((m, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-stop={m.stop} data-result={m.result} data-why={m.why}>
+            {m.label}
+          </button>
+        ))
+      }
+    </div>
+    <ol class="steps">
+      {
+        supportSteps.map((step, i) => (
+          <li data-step={stateOf(i)}>
+            <b>{step.name}</b>
+            {step.text}
+          </li>
+        ))
+      }
+    </ol>
+    <div class="outcome" aria-live="polite">
+      <b data-result-out>{first.result}</b>
+      <p data-why-out>{first.why}</p>
+    </div>
+  </div>
+</Door>

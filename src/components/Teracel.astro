@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import background from '../assets/teracel-fondo.webp';
+import chip from '../assets/chip.webp';
+import logo from '../assets/teracel.webp';
+import mono from '../assets/teracel-mono.webp';
+import { me } from '../data/content';
+import Door from './Door.astro';
+---
+
+<Door id="teracel" label="Abrir Teracel">
+  <Fragment slot="cover">
+    <Image class="fill" src={background} alt="" />
+    <Image class="art chip-art" src={chip} alt="" />
+    <Image class="logo" src={logo} alt="" width={400} />
+    <Image class="mini" src={mono} alt="" width={200} />
+  </Fragment>
+
+  <Image class="fill" src={background} alt="" />
+  <button class="close" type="button" data-close>Cerrar</button>
+  <div class="chip" data-tilt><Image src={chip} alt="Chip dorado con el monograma de Teracel" /></div>
+  <div class="col text">
+    <h2><Image class="wordmark" src={logo} alt="Teracel" /></h2>
+    <p class="strong">Product Manager, desde 2025</p>
+    <p>
+      Llevé esta compañía de telefonía móvil de cero a mil clientes activos: SIM, eSIM, portabilidad y recargas en
+      Walmart y BBVA. También especifiqué las APIs de su centro de atención con IA.
+    </p>
+    <a href={me.linkedin}>Ver en LinkedIn</a>
+  </div>
+</Door>

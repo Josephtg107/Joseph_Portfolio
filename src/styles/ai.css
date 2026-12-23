@@ -1,0 +1,34 @@
+.ia { background: #ffcb2e; }
+.ia .chat { top: calc(var(--u) * 60); display: flex; flex-direction: column; gap: 12px; width: 83%; font-size: max(13px, calc(var(--u) * 17)); font-weight: 600; line-height: 1.25; translate: -50% 0; }
+.ia .chat span { padding: 14px; border-radius: 18px 18px 18px 4px; background: #ffe595; }
+.ia .chat span + span { border-radius: 18px 18px 4px; background: var(--ink); color: #fff; }
+.ia .word { bottom: calc(var(--u) * 38); font: 900 calc(var(--u) * 76) / 0.8 var(--display); translate: -50% 0; }
+
+.ia > .panel { display: flex; flex-direction: column; gap: calc(var(--u) * 22); padding: calc(var(--u) * 44); overflow-y: auto; }
+.ia > .panel > :not(.close) { position: static; flex: none; }
+.ia h2 { max-width: calc(100% - 130px); font-size: calc(var(--u) * 84); line-height: 0.98; text-wrap: balance; }
+.explain { max-width: 46em; }
+
+.demo { display: grid; flex: 1 0 auto !important; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: calc(var(--u) * 22) calc(var(--u) * 28); }
+.messages, .steps { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+.messages button { min-height: max(48px, calc(var(--u) * 62)); padding: 8px 20px; border-radius: 20px 20px 20px 4px; background: #ffe595; font-weight: 600; transition: background-color 0.2s; }
+.messages button:hover { background: #fff; }
+.messages button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.steps li { display: flex; flex-direction: column; justify-content: center; min-height: max(48px, calc(var(--u) * 62)); padding: 4px 18px; border-radius: 12px; background: #f3b90f; font-size: 0.85em; line-height: 1.25; transition: background-color 0.3s, color 0.3s; }
+.steps b { font-size: 1.12em; }
+.steps [data-step='passed'] { background: #fff; }
+.steps [data-step='here'] { background: var(--ink); color: #fff; }
+.outcome { grid-column: 1 / -1; align-self: end; min-height: 6.6em; }
+.outcome b { display: block; font: 900 calc(var(--u) * 46) / 1 var(--display); text-transform: uppercase; }
+.outcome p { max-width: 46em; margin-top: 8px; }
+
+@media (max-width: 1100px), (max-height: 560px) {
+  .ia > .panel { gap: 22px; padding: 72px 20px 24px; }
+  .ia .chat { display: none; }
+  .ia .word { bottom: auto; top: 50%; translate: -50% -50%; }
+  .ia h2 { max-width: none; font-size: clamp(48px, 14vw, 84px); }
+  .outcome b { font-size: 34px; }
+}
+@media (max-width: 640px) {
+  .demo { grid-template-columns: 1fr; grid-template-rows: none; }
+}

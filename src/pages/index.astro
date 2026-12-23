@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Ai from '../components/Ai.astro';
+import Resume from '../components/Resume.astro';
+import Ted from '../components/Ted.astro';
+import Teracel from '../components/Teracel.astro';
+import Vissi from '../components/Vissi.astro';
+import Zen from '../components/Zen.astro';
+import '../styles/doors.css';
+import '../styles/vissi.css';
+import '../styles/teracel.css';
+import '../styles/zen.css';
+import '../styles/ai.css';
+import '../styles/resume.css';
+---
+
+<Base
+  title="Ted García, AI engineer"
+  description="Diseño el producto, lo programo y lo saco. Fundador de Vissi, Product Manager en Teracel y cofundador de Zen Solutions."
+>
+  <main>
+    <div class="doors" data-doors data-mode="home">
+      <Ted />
+      <Vissi />
+      <Teracel />
+      <Zen />
+      <Ai />
+    </div>
+    <Resume />
+  </main>
+  <script src="../scripts/main.ts"></script>
+</Base>

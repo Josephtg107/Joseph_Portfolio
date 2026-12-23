@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/vissi-icono.webp';
+import logo from '../assets/vissi.webp';
+import shop from '../assets/vissi-cafe.webp';
+import ted from '../assets/ted.webp';
+import { me, passes } from '../data/content';
+import Door from './Door.astro';
+
+const nails = passes.find((p) => p.id === 'unas')!;
+const matcha = passes.find((p) => p.id === 'matcha')!;
+---
+
+<Door id="vissi" label="Abrir Vissi">
+  <Fragment slot="cover">
+    <Image class="art art-a" src={nails.image} alt="" />
+    <Image class="art art-b" src={matcha.image} alt="" />
+    <span class="fade"></span>
+    <Image class="logo white" src={logo} alt="" width={400} />
+    <Image class="mini" src={icon} alt="" width={200} />
+  </Fragment>
+
+  <button class="close" type="button" data-close>Cerrar</button>
+  <Image class="shop" src={shop} alt="Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería" />
+  <div class="col text">
+    <h2><Image class="wordmark" src={logo} alt="Vissi" /></h2>
+    <p>
+      Tarjetas de lealtad que viven en el Wallet del teléfono. La fundé y la programé completa: web, servidor, pagos con
+      Stripe y los pases de Apple y Google. Saca una tarjeta para verla.
+    </p>
+    <a href="https://www.vissi.digital">Visitar Vissi</a>
+  </div>
+
+  <div class="wallet" data-wallet>
+    <div class="stack">
+      {
+        passes.map((pass, i) => (
+          <div class="pass" data-pass={pass.id} data-pos={i}>
+            <button type="button" aria-label={`Sacar tarjeta: ${pass.name}`} />
+            <Image src={pass.image} alt={`Tarjeta de Vissi: ${pass.name}`} />
+          </div>
+        ))
+      }
+      <div class="pass mine" data-pass="ted" data-pos={passes.length}>
+        <button type="button" aria-label={`Sacar tarjeta: ${me.name}`}></button>
+        <div class="mine-head"><span>{me.name}</span><span>{me.role}</span></div>
+        <div class="mine-photo"><Image src={ted} alt="" width={520} /></div>
+        <p>Ésta es la mía. Si quieres construir algo así, escríbeme.</p>
+        <a href={`mailto:${me.email}`}>Escríbeme</a>
+      </div>
+    </div>
+  </div>
+</Door>

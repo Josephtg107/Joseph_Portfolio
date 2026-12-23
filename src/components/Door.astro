@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  open?: boolean;
+}
+const { id, label, open = false } = Astro.props;
+---
+
+<section class:list={['door', id]} data-door={id} data-open={open ? 'yes' : 'no'}>
+  <button
+    class="cover"
+    type="button"
+    aria-expanded={open ? 'true' : 'false'}
+    aria-controls={`panel-${id}`}
+    aria-label={label}
+  >
+    <slot name="cover" />
+  </button>
+  <div class="panel" id={`panel-${id}`} tabindex="-1">
+    <slot />
+  </div>
+</section>

@@ -1,18 +1,35 @@
-*José García's Portfolio*
+# Portafolio de Ted García
 
-Welcome to my portfolio repository! This repository showcases my projects, skills, and experiences as an iOS Developer. Feel free to explore the projects and learn more about me.
+Sitio estático hecho con [Astro](https://astro.build) y servido por Cloudflare Workers Static Assets. No hay servidor ni framework de interfaz: HTML, CSS y unos cuantos módulos de TypeScript.
 
-Webpage Link: https://josephtg107.github.io/Joseph_Portfolio/index.html
+## Desarrollo
 
-About Me
-I'm José García, an iOS Developer based in Mexico with a passion for creating intuitive and dynamic mobile applications. With a background in software engineering and a love for technology, I am constantly learning and staying updated with the latest trends in mobile app development. My goal is to work in some of the biggest cities in the world and contribute to impactful projects.
+Requiere Node 22.23.4 o posterior.
 
-- Skills
-- Swift
-- Xcode
-- Git
+```bash
+npm install
+npm run dev
+```
 
-If you'd like to get in touch or collaborate on a project, feel free to contact me:
+| Comando | Qué hace |
+| --- | --- |
+| `npm run build` | Revisa tipos y compila en `dist/` |
+| `npm run preview` | Sirve `dist/` con Wrangler, con los encabezados reales |
+| `npm test` | Compila y prueba en escritorio y celular |
+| `npm run deploy` | Compila y publica en Cloudflare |
 
-Email: josephtg107@gmail.com
-LinkedIn: https://www.linkedin.com/in/josephtg107/
+## Dónde está cada cosa
+
+- `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los estudios aparecen en cuanto `studies` tenga algo.
+- `src/components/`: una puerta por archivo, montadas sobre `Door.astro`.
+- `src/scripts/`: un módulo por interacción. `doors.ts` usa el hash de la URL como estado, así que `/#vissi` o `/#keepup` son enlaces directos y el botón "atrás" funciona.
+- `src/styles/`: una hoja por puerta. Las medidas usan `--u`, un píxel del diseño de 1440 x 900 escalado a la ventana.
+- `public/_headers`: CSP y caché. Si agregas un servicio externo, hay que permitirlo aquí.
+
+## Publicar en Cloudflare
+
+En Workers & Pages, conecta este repositorio con:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Variable de build `SITE_URL`: el dominio final, por ejemplo `https://ejemplo.com`. Activa la URL canónica y la imagen para compartir.

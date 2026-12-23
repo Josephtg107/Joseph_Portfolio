@@ -1,0 +1,40 @@
+---
+import { jobs, languages, me, studies, tools } from '../data/content';
+---
+
+<section class="resume" aria-label="Experiencia">
+  <ul>
+    {
+      jobs.map((job) => (
+        <li>
+          <span>{job.when}</span>
+          <strong>{job.name}</strong>
+          <span>{job.role}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="col">
+    <div><b>Con qué trabajo</b><p>{tools}</p></div>
+    {
+      studies.length > 0 && (
+        <div>
+          <b>Qué he estudiado</b>
+          {studies.map((s) => (
+            <p>{s.href ? <a href={s.href}>{s.name}</a> : s.name}, {s.from}</p>
+          ))}
+        </div>
+      )
+    }
+    <div><b>Idiomas</b><p>{languages}</p></div>
+  </div>
+</section>
+
+<footer class="contact">
+  <a class="mail" href={`mailto:${me.email}`}>{me.email}</a>
+  <div>
+    <a href={me.linkedin}>LinkedIn</a>
+    <a href={me.github}>GitHub</a>
+    <span>{me.place}</span>
+  </div>
+</footer>

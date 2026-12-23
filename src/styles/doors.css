@@ -1,0 +1,121 @@
+/*
+ * El escaparate. En escritorio las puertas son columnas y la abierta crece;
+ * en pantallas angostas se apilan. Todo se mide en --u: 1 px del diseño
+ * (1440 x 900) escalado a la ventana, para que nada se corte.
+ */
+.doors {
+  --h: clamp(620px, 100svh, 1200px);
+  --u: min(calc(var(--h) / 900), calc(100vw / 1360));
+  container-type: inline-size;
+  display: flex;
+  height: var(--h);
+  overflow: clip;
+  font-size: max(1rem, calc(var(--u) * 20));
+}
+
+.door {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: clip;
+  transition: flex-grow 0.8s var(--spring);
+  animation: door-in 0.9s var(--spring) backwards;
+}
+.door:nth-child(2) { animation-delay: 0.08s; }
+.door:nth-child(3) { animation-delay: 0.16s; }
+.door:nth-child(4) { animation-delay: 0.24s; }
+.door:nth-child(5) { animation-delay: 0.32s; }
+@keyframes door-in { from { translate: 0 100%; } }
+
+.door[data-open='yes'] { flex-grow: 13; }
+[data-mode='home'] .ted { flex-grow: 4.4; }
+
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  transition: opacity 0.35s;
+}
+.cover:focus-visible { outline-offset: -8px; }
+.door[data-open='yes'] > .cover { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+
+.cover > * { position: absolute; left: 50%; max-width: none; transition: opacity 0.35s, scale 0.6s var(--spring); }
+.cover > .fill, .panel > .fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover > .fade { inset: auto 0 0; height: calc(var(--u) * 200); }
+.cover > .logo { bottom: calc(var(--u) * 48); width: calc(var(--u) * 128); translate: -50% 0; }
+.cover > .mini { bottom: calc(var(--u) * 40); width: calc(var(--u) * 58); translate: -50% 0; opacity: 0; }
+[data-mode='inside'] .cover > :is(.logo, .chip-art, .chat) { opacity: 0; }
+[data-mode='inside'] .cover > .mini { opacity: 1; }
+
+.panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100cqw * 13 / 17);
+  height: var(--h);
+  opacity: 0;
+  visibility: hidden;
+  outline: none;
+  transition: opacity 0.25s, visibility 0s 0.25s, background-color 0.6s, color 0.3s;
+}
+.door[data-open='yes'] > .panel { opacity: 1; visibility: visible; transition: opacity 0.45s 0.3s, background-color 0.6s, color 0.3s; }
+.ted > .panel { width: calc(100cqw * 4.4 / 8.4); }
+.panel > * { position: absolute; }
+.panel img { max-width: none; }
+.panel h2 img { max-width: 100%; }
+
+.close {
+  top: 22px;
+  right: 24px;
+  z-index: 9;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 23px;
+  background: var(--black);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  [data-mode='home'] .door[data-open='no']:hover { flex-grow: 1.35; }
+  .cover:hover > .art { scale: 1.05; }
+}
+
+/* Portada */
+.ted { background: var(--orange); }
+.ted .cover > .mini { width: calc(var(--u) * 104); }
+.portrait { right: calc(var(--u) * -110); bottom: 0; width: auto; height: calc(var(--u) * 860); }
+.ted h1 { top: calc(var(--u) * 44); left: calc(var(--u) * 44); font-size: calc(var(--u) * 150); }
+.intro { bottom: calc(var(--u) * 36); left: calc(var(--u) * 44); width: calc(var(--u) * 285); }
+.lead { font-size: 1.3em; font-weight: 700; line-height: 1.15; }
+
+/* Apiladas */
+@media (max-width: 1100px), (max-height: 560px) {
+  .doors { --u: 1px; flex-direction: column; height: auto; font-size: 1.0625rem; }
+  .door, .door[data-open='yes'], [data-mode='home'] .ted { flex: none; height: 112px; transition: none; }
+  .door[data-open='yes'], [data-mode='home'] .ted { height: auto; }
+
+  .cover > .logo { bottom: auto; top: 50%; width: 150px; translate: -50% -50%; }
+  [data-mode='inside'] .cover > .logo { opacity: 1; }
+  .cover > .mini, .cover > .art, .cover > .fade, .cover > .chat { display: none; }
+  .ted .cover > .mini { display: block; bottom: 0; width: 66px; opacity: 1; }
+
+  .panel, .ted > .panel { position: relative; width: 100%; height: auto; }
+  .door[data-open='no'] > .panel { display: none; }
+  .panel > * { position: relative; }
+  .panel > .fill { position: absolute; }
+  .panel > .close { position: absolute; top: 14px; right: 14px; }
+
+  .ted > .panel { height: 660px; }
+  .ted .panel > * { position: absolute; }
+  .portrait { right: auto; bottom: 80px; left: 50%; height: 480px; translate: -50% 0; }
+  .ted h1 { top: 20px; left: 20px; font-size: min(81px, 20.7vw); white-space: nowrap; }
+  .ted h1 br { display: none; }
+  .intro { right: 0; bottom: 0; left: 0; width: auto; padding: 22px 20px 18px; background: var(--orange); }
+}
+@media (min-width: 600px) and (max-width: 1100px) {
+  .panel > .text { max-width: 640px; }
+}

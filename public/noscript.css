@@ -1,0 +1,9 @@
+/* Sin JavaScript no hay puertas que abrir: se muestra todo, uno debajo del otro. */
+.doors { display: block !important; height: auto !important; }
+.door { height: auto !important; }
+.door > .cover, .close, .phone { display: none !important; }
+.door > .panel { width: 100% !important; opacity: 1 !important; visibility: visible !important; }
+.door:not(.ted) > .panel { display: flow-root !important; position: relative !important; height: auto !important; min-height: 700px; }
+.ted > .panel { position: relative !important; }
+.zen > .panel > * { position: static !important; width: auto !important; padding: 20px 44px; }
+[data-view][hidden] { display: block !important; }

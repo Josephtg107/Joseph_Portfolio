@@ -1,0 +1,21 @@
+.teracel { background: #12040f; }
+.teracel .cover > .fill { object-position: 60% 0; }
+.teracel .chip-art { top: calc(var(--u) * 250); width: calc(var(--u) * 300); translate: -50% 0; }
+
+.chip { top: calc(var(--u) * 60); right: calc(var(--u) * 20); width: calc(var(--u) * 600); perspective: 1200px; }
+.chip img {
+  width: 100%;
+  rotate: none;
+  transform: rotateY(calc(var(--tilt-x, 0) * 34deg)) rotateX(calc(var(--tilt-y, 0) * -34deg));
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35));
+  transition: transform 0.5s ease-out;
+}
+.teracel .text { bottom: calc(var(--u) * 40); left: calc(var(--u) * 44); width: min(calc(var(--u) * 470), 46%); color: #fff; }
+.teracel .text .wordmark { width: calc(var(--u) * 400); }
+.strong { font-weight: 700; }
+
+@media (max-width: 1100px), (max-height: 560px) {
+  .teracel > .panel { padding: 30px 20px 24px; }
+  .chip { top: auto; right: auto; width: min(290px, 76vw); margin: 0 auto; }
+  .teracel .text { bottom: auto; left: auto; width: auto; padding-top: 24px; }
+}

@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import edl from '../assets/edl.webp';
+import four from '../assets/four.webp';
+import keepup from '../assets/keepup.webp';
+import keepupLogo from '../assets/keepup-logo.webp';
+import lemon from '../assets/lemon.webp';
+import sushi from '../assets/sushi.webp';
+import team from '../assets/equipo.webp';
+import zen from '../assets/zen.webp';
+import { phoneViews } from '../data/content';
+import Door from './Door.astro';
+
+const apps = [
+  { id: 'zen', label: 'Zen', icon: zen },
+  { id: 'royal', label: 'Royal', icon: edl },
+  { id: 'keepup', label: 'KeepUp!', icon: keepupLogo },
+];
+const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
+---
+
+<Door id="zen" label="Abrir Zen Solutions">
+  <Fragment slot="cover">
+    <Image class="fill" src={team} alt="" />
+    <span class="fade"></span>
+    <Image class="logo" src={zen} alt="" width={400} />
+    <Image class="mini" src={zen} alt="" width={200} />
+  </Fragment>
+
+  <button class="close" type="button" data-close>Cerrar</button>
+
+  <div class="about" aria-live="polite">
+    {
+      phoneViews.map((view) => {
+        const logo = logos[view.id];
+        return (
+          <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
+            <h2>{logo ? <Image class="wordmark" src={logo} alt={view.name} width={540} /> : view.name}</h2>
+            <p>{view.text}</p>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <div class="phone" data-phone data-app="inicio">
+    <div class="island"></div>
+    <Image class="wallpaper" src={team} alt="El equipo de Zen Solutions" />
+    <div class="home">
+      {
+        apps.map((app) => (
+          <button type="button" data-open-app={app.id}>
+            <span class:list={['icon', `icon-${app.id}`]}><Image src={app.icon} alt="" width={184} /></span>
+            {app.label}
+          </button>
+        ))
+      }
+    </div>
+    <div class="app app-zen" data-app-screen="zen" hidden>
+      <Image src={sushi} alt="Roll to Go" width={828} />
+      <Image src={lemon} alt="Lemon Plié" width={828} />
+      <Image src={four} alt="Four Studio" width={828} />
+    </div>
+    <div class="app app-royal" data-app-screen="royal" hidden>
+      <Image src={edl} alt="Libros interactivos del Colegio Royal en iPad" />
+    </div>
+    <div class="app app-keepup" data-app-screen="keepup" hidden>
+      <Image src={keepup} alt="Pantalla de inicio de KeepUp!" />
+    </div>
+    <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
+  </div>
+
+  <div class="facts">
+    {
+      phoneViews.map((view) => (
+        <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
+          <dl>
+            {view.facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={view.link.href}>{view.link.label}</a>
+        </div>
+      ))
+    }
+  </div>
+</Door>
