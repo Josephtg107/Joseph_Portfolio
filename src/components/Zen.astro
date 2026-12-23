@@ -29,7 +29,7 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
 
   <button class="close" type="button" data-close>Cerrar</button>
 
-  <div class="about" aria-live="polite">
+  <div class="about" data-reveal aria-live="polite">
     {
       phoneViews.map((view) => {
         const logo = logos[view.id];
@@ -43,7 +43,7 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
     }
   </div>
 
-  <div class="phone" data-phone data-app="inicio">
+  <div class="phone" data-reveal data-phone data-app="inicio">
     <div class="island"></div>
     <Image class="wallpaper" src={team} alt="El equipo de Zen Solutions" />
     <div class="home">
@@ -70,7 +70,7 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
     <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
   </div>
 
-  <div class="facts">
+  <div class="facts" data-reveal>
     {
       phoneViews.map((view) => (
         <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>

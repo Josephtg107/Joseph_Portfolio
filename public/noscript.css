@@ -7,3 +7,9 @@
 .ted > .panel { position: relative !important; }
 .zen > .panel > * { position: static !important; width: auto !important; padding: 20px 44px; }
 [data-view][hidden] { display: block !important; }
+.rail { flex-wrap: wrap; gap: 24px; height: auto !important; padding-block: 0 44px; overflow: visible !important; }
+.card { height: auto !important; }
+.face { position: relative !important; }
+.front { height: 350px; }
+.back { transform: none !important; }
+.card > button { display: none; }

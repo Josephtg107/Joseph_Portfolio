@@ -10,14 +10,14 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
   <Fragment slot="cover">
     <span class="chat">
       <span>{first.label}</span>
-      <span>{first.result} No se llamó a ningún modelo.</span>
+      <span>{first.result}<span class="more"> No se llamó a ningún modelo.</span></span>
     </span>
     <span class="word">IA</span>
   </Fragment>
 
   <button class="close" type="button" data-close>Cerrar</button>
-  <h2>Un buen prompt también sabe cuándo no usarse</h2>
-  <p class="explain">
+  <h2 data-reveal>Un buen prompt también sabe cuándo no usarse</h2>
+  <p class="explain" data-reveal>
     Así construí el soporte con IA de Vissi: antes de gastar en un modelo, cada mensaje pasa por cuatro filtros. Manda
     uno y mira hasta dónde llega.
   </p>
@@ -25,7 +25,7 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
     <div class="messages">
       {
         supportMessages.map((m, i) => (
-          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-stop={m.stop} data-result={m.result} data-why={m.why}>
+          <button type="button" data-reveal aria-pressed={i === 0 ? 'true' : 'false'} data-stop={m.stop} data-result={m.result} data-why={m.why}>
             {m.label}
           </button>
         ))
@@ -34,14 +34,14 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
     <ol class="steps">
       {
         supportSteps.map((step, i) => (
-          <li data-step={stateOf(i)}>
+          <li data-reveal data-step={stateOf(i)}>
             <b>{step.name}</b>
             {step.text}
           </li>
         ))
       }
     </ol>
-    <div class="outcome" aria-live="polite">
+    <div class="outcome" data-reveal aria-live="polite">
       <b data-result-out>{first.result}</b>
       <p data-why-out>{first.why}</p>
     </div>

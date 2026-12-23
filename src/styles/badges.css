@@ -1,0 +1,76 @@
+/* El cierre: un gafete colgado por trabajo. badges.ts los mece y los voltea. */
+.badges { --b: clamp(0.8px, calc(100vw / 1440), 1.3px); overflow: clip; background: #c9d500; }
+.rail { display: flex; justify-content: space-between; height: calc(var(--b) * 740); padding: 0 calc(var(--b) * 48); }
+
+.badge {
+  --strap: 250;
+  --color: #0b2459;
+  flex: none;
+  width: calc(var(--b) * 236);
+  transform-origin: 50% 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.badge-zen { --strap: 170; --color: #7d5a8a; }
+.badge-ted { --strap: 270; --color: var(--orange); }
+.badge-vissi { --strap: 190; --color: #4a2bff; }
+.badge-teracel { --strap: 245; --color: #12040f; }
+
+.strap { display: grid; width: calc(var(--b) * 40); height: calc(var(--b) * var(--strap)); margin: 0 auto; overflow: hidden; place-items: center; background: var(--color); color: #fff; font-size: calc(var(--b) * 16); font-weight: 700; white-space: nowrap; }
+.badge-ted .strap { color: var(--ink); }
+.strap span { writing-mode: vertical-rl; }
+.clip { position: relative; z-index: 2; width: calc(var(--b) * 58); height: calc(var(--b) * 34); margin: calc(var(--b) * -2) auto calc(var(--b) * -14); border-radius: calc(var(--b) * 9); background: #2a2324; }
+
+.card { position: relative; height: calc(var(--b) * 350); perspective: 1100px; }
+.card > button { position: absolute; inset: 0; width: 100%; border-radius: calc(var(--b) * 18); cursor: grab; }
+.card > button:active { cursor: grabbing; }
+.flip { height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.4, 1); }
+.badge[data-flipped] .flip { transform: rotateY(180deg); }
+
+.face { position: absolute; inset: 0; overflow: hidden; border-radius: calc(var(--b) * 18); background: var(--color); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 18px 34px rgb(40 45 0 / 0.3); }
+.face::after { content: ''; position: absolute; top: calc(var(--b) * 14); left: 50%; width: calc(var(--b) * 54); height: calc(var(--b) * 12); border-radius: 99px; background: #c9d500; translate: -50% 0; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.front::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--fade, var(--color)) 33%, transparent 61%); }
+.mark { position: absolute; bottom: calc(var(--b) * 34); left: 50%; z-index: 2; width: 68%; translate: -50% 0; }
+.title { position: absolute; right: 8%; bottom: calc(var(--b) * 26); left: 8%; z-index: 2; color: #fff; font: 900 calc(var(--b) * 46) / 0.88 var(--display); text-transform: uppercase; }
+
+.badge-royal .photo { object-position: 62% 50%; }
+.badge-zen { --fade: #d3bfd8; }
+.badge-zen .photo { object-position: 67% 0; }
+.badge-ted .photo { top: calc(var(--b) * 34); object-position: 50% 0; }
+.badge-ted .front::before { background: linear-gradient(to top, var(--orange) 25%, transparent 48%); }
+.badge-ted .title { color: var(--ink); font-size: calc(var(--b) * 43); white-space: nowrap; }
+.badge-vissi .photo { object-position: 50% 0; }
+.badge-vissi .mark { filter: brightness(0) invert(1); }
+.badge-teracel .photo { top: calc(var(--b) * -24); left: 7%; width: 86%; object-fit: contain; }
+.badge-teracel .front::before { display: none; }
+
+.back { display: flex; flex-direction: column; gap: calc(var(--b) * 12); padding: calc(var(--b) * 48) calc(var(--b) * 20) calc(var(--b) * 20); background: #fff; color: var(--ink); font-size: max(15px, calc(var(--b) * 17)); line-height: 1.35; transform: rotateY(180deg); }
+.back h2 { font-size: calc(var(--b) * 38); }
+.back .when { margin-top: auto; font-weight: 700; }
+
+.contact { display: flex; gap: 20px 48px; align-items: end; justify-content: space-between; padding: 0 calc(var(--b) * 48) 44px; }
+.contact > div { flex: 0 1 500px; }
+.mail { font: 900 clamp(34px, 6.4vw, 128px) / 1 var(--display); letter-spacing: -0.01em; text-decoration: none; transition: color 0.2s; }
+.mail:hover { color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; }
+.links a, .links span { padding: 10px 0; }
+
+/* En pantallas angostas los gafetes son un riel que se desliza con el dedo. */
+@media (max-width: 1100px) {
+  .badges { --b: 1.08px; }
+  .rail {
+    gap: 26px;
+    justify-content: flex-start;
+    height: 650px;
+    padding: 0 calc(50vw - var(--b) * 118);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .badge { --strap: 165 !important; scroll-snap-align: center; }
+  .contact { flex-direction: column; align-items: stretch; padding: 0 20px 32px; }
+  .contact > div { flex: none; max-width: 500px; }
+  .mail { font-size: clamp(28px, 9.6vw, 96px); }
+}

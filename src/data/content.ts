@@ -133,17 +133,29 @@ export const supportMessages = [
   },
 ];
 
-export const jobs = [
-  { when: '2025 a hoy', name: 'Vissi', role: 'Fundador y full stack' },
-  { when: '2025 a hoy', name: 'Teracel', role: 'Product Manager' },
-  { when: '2024 a hoy', name: 'Zen Solutions', role: 'Cofundador, desarrollo' },
-  { when: '2020 a 2025', name: 'Colegio Royal', role: 'Desarrollador iOS principal' },
+export type BadgeId = 'royal' | 'zen' | 'ted' | 'vissi' | 'teracel';
+
+export interface Badge {
+  id: BadgeId;
+  name: string;
+  role: string;
+  what: string;
+  when: string;
+}
+
+/** Gafetes del cierre, en orden. El de en medio es con el que empieza el riel en celular. */
+export const badges: Badge[] = [
+  { id: 'royal', name: 'Colegio Royal', role: 'Desarrollador iOS principal', what: 'Libros interactivos en iPad y un bot de WhatsApp para los papás.', when: '2020 a 2025' },
+  { id: 'zen', name: 'Zen Solutions', role: 'Cofundador, desarrollo', what: 'Sitios, apps y una automatización con IA para un despacho legal.', when: '2024 a hoy' },
+  { id: 'ted', name: me.name, role: me.role, what: 'Diseño el producto, lo programo y lo saco.', when: me.place },
+  { id: 'vissi', name: 'Vissi', role: 'Fundador y full stack', what: 'Tarjetas de lealtad en el Wallet, de la web a los pagos.', when: '2025 a hoy' },
+  { id: 'teracel', name: 'Teracel', role: 'Product Manager', what: 'De cero a mil clientes activos: SIM, eSIM, portabilidad y recargas.', when: '2025 a hoy' },
 ];
 
 export const tools =
   'Claude, Codex, MCP, Gemini, OpenRouter y n8n. Next.js, Node, PostgreSQL y Stripe. Swift, SwiftUI y Firebase.';
 
-/** Cursos y certificados. Mientras esté vacío, la sección no se muestra. */
+/** Cursos y certificados. Mientras esté vacío, no se muestran. */
 export const studies: { name: string; from: string; href?: string }[] = [];
 
 export const languages = 'Español nativo, inglés C1.';

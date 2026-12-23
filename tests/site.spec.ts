@@ -45,9 +45,9 @@ test('el Wallet saca la tarjeta elegida', async ({ page }) => {
 test('el teléfono abre apps, y atrás y Escape regresan', async ({ page }) => {
   await page.goto('/');
   await open(page, 'Zen Solutions');
-  await page.getByRole('button', { name: 'Royal' }).click();
+  await page.getByRole('button', { name: 'Royal', exact: true }).click();
   await expect(page).toHaveURL(/#royal$/);
-  await expect(page.getByRole('heading', { name: 'Colegio Royal' })).toBeVisible();
+  await expect(door(page, 'zen').getByRole('heading', { name: 'Colegio Royal' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Volver al inicio', exact: true }).last()).toBeFocused();
   await page.goBack();
   await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'inicio');
@@ -86,7 +86,7 @@ test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('todo el contenido se puede leer', async ({ page }) => {
     await page.goto('/');
-    for (const text of ['Tarjetas de lealtad', 'Llevé esta compañía', 'Cinco años como', 'Una app de hábitos', 'Así construí el soporte'])
+    for (const text of ['Tarjetas de lealtad que viven', 'Llevé esta compañía', 'Cinco años como', 'Una app de hábitos', 'Así construí el soporte', 'un bot de WhatsApp para los papás'])
       await expect(page.getByText(text)).toBeVisible();
   });
 });
@@ -102,4 +102,57 @@ test('llegan los encabezados de seguridad', async ({ request }) => {
   const headers = (await request.get('/')).headers();
   expect(headers['content-security-policy']).toContain("script-src 'self'");
   expect(headers['x-content-type-options']).toBe('nosniff');
+});
+
+test('los gafetes se voltean y el riel empieza en el de Ted', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const badge = page.locator('.badge-ted');
+  const button = page.getByRole('button', { name: 'Voltear gafete: Ted García' });
+  await button.scrollIntoViewIfNeeded();
+  if (isMobile) {
+    const box = (await badge.boundingBox())!;
+    expect(Math.abs(box.x + box.width / 2 - 195)).toBeLessThan(40);
+  }
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(badge).toHaveAttribute('data-flipped', '');
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('jalar un gafete lo mece sin voltearlo', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'jalar es sólo con mouse');
+  await page.goto('/');
+  const badge = page.locator('.badge-vissi');
+  await badge.scrollIntoViewIfNeeded();
+  const box = (await badge.locator('.card').boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 150, y, { steps: 8 });
+  const angle = () => badge.evaluate((el) => parseFloat((el as HTMLElement).style.transform.slice(7)) || 0);
+  await expect.poll(angle).toBeGreaterThan(8);
+  await page.mouse.up();
+  await expect(badge).not.toHaveAttribute('data-flipped');
+  await expect.poll(angle).toBeLessThan(0);
+});
+
+test('con movimiento reducido no hay nada escondido ni meciéndose', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#teracel');
+  await expect(page.locator('html')).not.toHaveAttribute('data-motion');
+  await expect(page.locator('.teracel .text')).toHaveCSS('opacity', '1');
+  await page.locator('.badge-ted').scrollIntoViewIfNeeded();
+  await expect(page.locator('.badge-ted')).toHaveCSS('transform', 'none');
+});
+
+test('en celular el contenido aparece al llegar a él', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'en escritorio todo entra con la puerta');
+  await page.goto('/#zen');
+  const facts = page.locator('.facts');
+  await facts.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await expect(facts).toHaveAttribute('data-seen', '');
+  await expect(facts).toHaveCSS('opacity', '1');
 });
