@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import chip from '../assets/chip.webp';
 import coffee from '../assets/pase-cafe.webp';
+import hybridge from '../assets/hybridge.webp';
 import royal from '../assets/edl.webp';
 import team from '../assets/equipo.webp';
 import ted from '../assets/ted.webp';
@@ -17,6 +18,7 @@ const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
   ted: { photo: ted },
   vissi: { photo: coffee, logo: vissiLogo },
   teracel: { photo: chip, logo: teracelLogo },
+  hybridge: { photo: hybridge },
 };
 ---
 

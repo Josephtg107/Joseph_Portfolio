@@ -1,6 +1,6 @@
 /* El cierre: un gafete colgado por trabajo. badges.ts los mece y los voltea. */
 .badges { --b: clamp(0.8px, calc(100vw / 1440), 1.3px); overflow: clip; background: #c9d500; }
-.rail { display: flex; justify-content: space-between; height: calc(var(--b) * 740); padding: 0 calc(var(--b) * 48); }
+.rail { --b: clamp(0.67px, calc(100vw / 1655), 1.13px); display: flex; justify-content: space-between; height: calc(var(--b) * 740); padding: 0 calc(var(--b) * 48); }
 
 .badge {
   --strap: 250;
@@ -15,6 +15,7 @@
 .badge-ted { --strap: 270; --color: var(--orange); }
 .badge-vissi { --strap: 190; --color: #4a2bff; }
 .badge-teracel { --strap: 245; --color: #12040f; }
+.badge-hybridge { --strap: 200; --color: #0c2d83; }
 
 .strap { display: grid; width: calc(var(--b) * 40); height: calc(var(--b) * var(--strap)); margin: 0 auto; overflow: hidden; place-items: center; background: var(--color); color: #fff; font-size: calc(var(--b) * 16); font-weight: 700; white-space: nowrap; }
 .badge-ted .strap { color: var(--ink); }
@@ -43,7 +44,9 @@
 .badge-vissi .photo { object-position: 50% 0; }
 .badge-vissi .mark { filter: brightness(0) invert(1); }
 .badge-teracel .photo { top: calc(var(--b) * -24); left: 7%; width: 86%; object-fit: contain; }
-.badge-teracel .front::before { display: none; }
+.badge-teracel .front::before, .badge-hybridge .front::before { display: none; }
+.badge-hybridge .photo { top: 17%; left: 19%; width: 62%; height: 50%; object-fit: contain; }
+.badge-hybridge .title { text-align: center; }
 
 .back { display: flex; flex-direction: column; gap: calc(var(--b) * 12); padding: calc(var(--b) * 48) calc(var(--b) * 20) calc(var(--b) * 20); background: #fff; color: var(--ink); font-size: max(15px, calc(var(--b) * 17)); line-height: 1.35; transform: rotateY(180deg); }
 .back h2 { font-size: calc(var(--b) * 38); }
@@ -55,3 +58,4 @@
 .mail:hover { color: #fff; }
 .links { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; }
 .links a, .links span { padding: 10px 0; }
+@media (max-width: 1280px) { .back { gap: 6px; padding: calc(var(--b) * 44) calc(var(--b) * 16) calc(var(--b) * 16); font-size: 14px; line-height: 1.25; } }

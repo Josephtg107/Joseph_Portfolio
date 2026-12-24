@@ -139,7 +139,10 @@ export const supportMessages = [
   },
 ];
 
-export type BadgeId = 'royal' | 'zen' | 'ted' | 'vissi' | 'teracel';
+/** La carrera, que también sale en la portada. */
+export const degree = { name: 'Ingeniería en Inteligencia Artificial', from: 'Hybridge' };
+
+export type BadgeId = 'royal' | 'zen' | 'ted' | 'vissi' | 'teracel' | 'hybridge';
 
 export interface Badge {
   id: BadgeId;
@@ -156,13 +159,11 @@ export const badges: Badge[] = [
   { id: 'ted', name: me.name, role: me.role, what: 'Diseño el producto, lo programo y lo saco.', when: me.place },
   { id: 'vissi', name: 'Vissi', role: 'Fundador y full stack', what: 'Tarjetas de lealtad en el Wallet, de la web a los pagos.', when: '2025 a hoy' },
   { id: 'teracel', name: 'Teracel', role: 'Product Manager', what: 'De cero a mil clientes activos: SIM, eSIM, portabilidad y recargas.', when: '2025 a hoy' },
+  { id: 'hybridge', name: degree.from, role: degree.name, what: 'La estudio mientras construyo todo lo demás.', when: 'En curso' },
 ];
 
 export const tools =
   'Claude, Codex, MCP, Gemini, OpenRouter y n8n. Next.js, Node, PostgreSQL y Stripe. Swift, SwiftUI y Firebase.';
-
-/** La carrera, que también sale en la portada. */
-export const degree = { name: 'Ingeniería en Inteligencia Artificial', from: 'Hybridge' };
 
 /** Cursos y certificados. Mientras esté vacío, no se muestran. */
 export const studies: { name: string; from: string; href?: string }[] = [];
