@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource-variable/big-shoulders/wght.css';
+import '../styles/base.css';
+import bigShoulders from '@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2?url';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c4a36" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={bigShoulders} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {
+      url && (
+        <>
+          <link rel="canonical" href={url} />
+          <meta property="og:url" content={url} />
+          <meta property="og:image" content={new URL('/og.jpg', url)} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+  </head>
+  <body><slot /></body>
+</html>

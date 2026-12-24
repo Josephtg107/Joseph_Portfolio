@@ -1,0 +1,24 @@
+.ia { background: #ff7a1a; }
+.ia .cover .typing { top: calc(var(--u) * 330); gap: calc(var(--u) * 7); padding: calc(var(--u) * 22) calc(var(--u) * 24); border-radius: 99px; background: var(--ink); translate: -50% 0; }
+.ia .cover .typing i { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
+[data-mode='inside'] .ia .cover > .typing { opacity: 0; }
+
+.ia .stage { display: flex; flex-direction: column; gap: calc(var(--u) * 24); height: auto; min-height: calc(var(--h) - var(--u) * 64); padding: calc(var(--u) * 44); }
+.ia .stage > * { position: static; flex: none; }
+.ia h2 { max-width: calc(100% - 130px); font-size: calc(var(--u) * 70); line-height: 0.98; text-wrap: balance; }
+.explain { max-width: 40em; font-weight: 700; }
+
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 24) calc(var(--u) * 28); }
+.demo h3 { margin: 0 0 calc(var(--u) * 4); font: 700 1em/1.3 var(--body); }
+.messages, .steps { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+.messages button { align-self: end; min-height: max(48px, calc(var(--u) * 58)); padding: 8px 22px; border-radius: 26px 26px 6px; background: #fff; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.messages button:hover { background: #ffe3cd; }
+.messages button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.steps { margin-top: calc(var(--u) * 14); }
+.steps li { display: flex; flex-direction: column; justify-content: center; min-height: max(48px, calc(var(--u) * 58)); padding: 4px 18px; border-radius: 14px; background: #ff9a4f; font-size: 0.85em; line-height: 1.25; transition: background-color 0.3s, color 0.3s; }
+.steps b { font-size: 1.12em; }
+.steps [data-step='passed'] { background: #ffe3cd; }
+.steps [data-step='here'] { background: var(--ink); color: #fff; }
+.outcome { grid-column: 1 / -1; min-height: 6.6em; padding: 20px 24px; border-radius: 26px; background: #fff; }
+.outcome b { display: block; font: 900 calc(var(--u) * 46) / 1 var(--display); text-transform: uppercase; }
+.outcome p { max-width: 46em; margin-top: 8px; }

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "joseph-portfolio",
+  "compatibility_date": "2026-12-01",
+  // Todo es estático menos /api/contacto, que manda el formulario por correo.
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_TO": "teddev107@gmail.com",
+    "CONTACT_FROM": "Portafolio <onboarding@resend.dev>"
+  },
+  // El secreto RESEND_API_KEY se guarda en el panel de Cloudflare, nunca aquí.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "4107", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+}

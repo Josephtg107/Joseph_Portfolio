@@ -1,0 +1,21 @@
+---
+import { degree, languages, me, socials, studies, tools } from '../data/content';
+import BadgeRail from './BadgeRail.astro';
+---
+
+<section class="badges" aria-label="Experiencia">
+  <BadgeRail />
+
+  <footer class="contact">
+    <a class="mail" href={`mailto:${me.email}`} data-write>{me.email}</a>
+    <div>
+      <p>{tools} {languages}</p>
+      <p>{degree.name} en {degree.from}, en curso.</p>
+      {studies.map((s) => <p>{s.href ? <a href={s.href}>{s.name}</a> : s.name}, {s.from}</p>)}
+      <div class="links">
+        {socials.map((s) => <a href={s.href}>{s.label}</a>)}
+        <span>{me.place}</span>
+      </div>
+    </div>
+  </footer>
+</section>

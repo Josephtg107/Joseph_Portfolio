@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import ted from '../assets/ted.webp';
+import { degree, me } from '../data/content';
+import Door from './Door.astro';
+---
+
+<Door id="ted" label="Volver al inicio" open>
+  <Image slot="cover" class="mini" src={ted} alt="" width={210} />
+  <Image class="portrait" src={ted} alt="Ted García de brazos cruzados" width={938} loading="eager" fetchpriority="high" />
+  <h1>Ted <br />García</h1>
+  <div class="col intro">
+    <p class="lead">{me.role}. Diseño el producto, lo programo y lo saco.</p>
+    <p>Estudio {degree.name} en {degree.from}.</p>
+    <p>Abre una puerta: cada proyecto se ve distinto.</p>
+    <a class="write" href={`mailto:${me.email}`} data-write>Escríbeme</a>
+  </div>
+</Door>

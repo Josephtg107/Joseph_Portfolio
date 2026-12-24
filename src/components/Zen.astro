@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import four from '../assets/four.webp';
+import lemon from '../assets/lemon.webp';
+import sushi from '../assets/sushi.webp';
+import team from '../assets/equipo.webp';
+import zen from '../assets/zen.webp';
+import { phoneViews, zenFacts } from '../data/content';
+import Door from './Door.astro';
+
+const images = { 'zen-roll-to-go': sushi, 'zen-lemon-plie': lemon, 'zen-four-studio': four };
+const clients = phoneViews.flatMap((v) => (v.id === 'inicio' ? [] : [{ id: v.id, name: v.name, image: images[v.id] }]));
+---
+
+<Door id="zen" label="Abrir Zen Solutions" app="zen">
+  <Fragment slot="cover">
+    <Image class="fill" src={team} alt="" />
+    <span class="fade"></span>
+    <Image class="logo" src={zen} alt="" width={400} />
+    <Image class="mini" src={zen} alt="" width={200} />
+  </Fragment>
+
+
+  <div class="about" aria-live="polite">
+    {
+      phoneViews.map((view) => (
+        <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
+          <h2>{view.id === 'inicio' ? <Image class="wordmark" src={zen} alt={view.name} width={540} /> : view.name}</h2>
+          <p>{view.text}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="phone" data-phone data-app="inicio">
+    <div class="island"></div>
+    <Image class="wallpaper" src={team} alt="El equipo de Zen Solutions" />
+    <div class="home">
+      {
+        clients.map(({ id, name, image }) => (
+          <button type="button" data-open-app={id}>
+            <span class="icon"><Image src={image} alt="" width={276} /></span>
+            {name}
+          </button>
+        ))
+      }
+    </div>
+    {
+      clients.map(({ id, name, image }) => (
+        <div class="app" data-app-screen={id} hidden>
+          <Image src={image} alt={name} />
+        </div>
+      ))
+    }
+    <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
+  </div>
+
+  <div class="facts">
+    <dl>
+      {
+        zenFacts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Door>

@@ -1,18 +1,47 @@
-*José García's Portfolio*
+# Portafolio de Ted García
 
-Welcome to my portfolio repository! This repository showcases my projects, skills, and experiences as an iOS Developer. Feel free to explore the projects and learn more about me.
+Sitio estático hecho con [Astro](https://astro.build) y servido por Cloudflare Workers. No hay framework de interfaz: HTML, CSS y unos cuantos módulos de TypeScript. Lo único que corre en el servidor es el formulario de contacto.
 
-Webpage Link: https://josephtg107.github.io/Joseph_Portfolio/index.html
+## Desarrollo
 
-About Me
-I'm José García, an iOS Developer based in Mexico with a passion for creating intuitive and dynamic mobile applications. With a background in software engineering and a love for technology, I am constantly learning and staying updated with the latest trends in mobile app development. My goal is to work in some of the biggest cities in the world and contribute to impactful projects.
+Requiere Node 22.23.4 o posterior.
 
-- Skills
-- Swift
-- Xcode
-- Git
+```bash
+npm install
+npm run dev
+```
 
-If you'd like to get in touch or collaborate on a project, feel free to contact me:
+| Comando | Qué hace |
+| --- | --- |
+| `npm run build` | Revisa tipos y compila en `dist/` |
+| `npm run preview` | Sirve `dist/` con Wrangler, con los encabezados reales |
+| `npm test` | Compila y prueba en escritorio y celular |
+| `npm run deploy` | Compila y publica en Cloudflare |
 
-Email: josephtg107@gmail.com
-LinkedIn: https://www.linkedin.com/in/josephtg107/
+## Dónde está cada cosa
+
+- `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los cursos aparecen en cuanto `studies` tenga algo.
+- `src/components/`: una puerta por archivo, montadas sobre `Door.astro`.
+- `src/scripts/`: un módulo por interacción. `doors.ts` usa el hash de la URL como estado, así que `/#vissi` o `/#royal` son enlaces directos y el botón "atrás" funciona.
+- `src/components/handheld/`: la versión de celular y tableta, una pantalla de inicio con seis proyectos y los gafetes, que se deslizan de lado y bajan. La información de cada proyecto está en `src/data/apps.ts` y sale igual en las dos versiones con `Blocks.astro`; su lógica está en `src/scripts/apps.ts`. La condición de pantalla vive en `dom.ts` y en `handheld.css`; si cambia una, cambia la otra.
+- `worker/`: recibe el formulario en `/api/contacto` y lo manda con Resend. Las reglas de validación están en `src/data/message.ts` y las usan la página y el Worker.
+- `src/styles/`: una hoja por puerta. Las medidas usan `--u`, un píxel del diseño de 1440 x 900 escalado a la ventana.
+- `public/_headers`: CSP y caché. Si agregas un servicio externo, hay que permitirlo aquí.
+
+## Publicar en Cloudflare
+
+En Workers & Pages, conecta este repositorio con:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Variable de build `SITE_URL`: el dominio final, por ejemplo `https://ejemplo.com`. Activa la URL canónica y la imagen para compartir.
+
+## Formulario de contacto
+
+1. Crea una cuenta en [Resend](https://resend.com) con el mismo correo que está en `CONTACT_TO` (`wrangler.jsonc`). Sin dominio propio, Resend sólo entrega al correo dueño de la cuenta.
+2. Crea una API key con permiso de sólo enviar.
+3. En Cloudflare, abre el Worker `joseph-portfolio`, entra a Settings, Variables and Secrets, y agrégala como secreto con el nombre `RESEND_API_KEY`.
+
+Sin la llave, o si Resend falla, el formulario lo dice y ofrece mandar el mismo texto desde el correo de quien escribe. Los mensajes no se guardan. Hay un límite de 5 por minuto por dirección IP.
+
+Para probarlo en local, pon `RESEND_API_KEY=...` en `.dev.vars` (está en `.gitignore`).
