@@ -6,7 +6,7 @@ import type { Phone } from './phone';
  * la de Zen con esa app. Así cada proyecto tiene enlace y funciona "atrás".
  */
 const HOME = 'ted';
-const APPS_IN_ZEN = new Set(['royal', 'keepup']);
+const APPS_IN_ZEN = new Set(['royal']);
 
 interface Route {
   door: string;

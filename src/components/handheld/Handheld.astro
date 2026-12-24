@@ -4,7 +4,6 @@ import type { ImageMetadata } from 'astro';
 import chip from '../../assets/chip.webp';
 import edl from '../../assets/edl.webp';
 import hybridge from '../../assets/hybridge.webp';
-import keepup from '../../assets/keepup-logo.webp';
 import team from '../../assets/equipo.webp';
 import ted from '../../assets/ted.webp';
 import vissi from '../../assets/vissi.webp';
@@ -13,7 +12,7 @@ import { me, passes } from '../../data/content';
 import AppPage from './AppPage.astro';
 
 /** La imagen de cada ícono. IA no tiene: son tres puntos que escriben. */
-const icons: Partial<Record<AppId, ImageMetadata>> = { teracel: chip, zen: team, royal: edl, keepup, hybridge };
+const icons: Partial<Record<AppId, ImageMetadata>> = { teracel: chip, zen: team, royal: edl, hybridge };
 const tabIcons = { ...icons, vissi };
 const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id === id)!.image);
 ---

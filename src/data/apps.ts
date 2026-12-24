@@ -2,8 +2,6 @@ import type { ImageMetadata } from 'astro';
 import edlKinder from '../assets/edl-kinder.webp';
 import edlSpanish from '../assets/edl-espanol.webp';
 import four from '../assets/four.webp';
-import keepupLogin from '../assets/keepup-entrada.webp';
-import keepupToday from '../assets/keepup-hoy.webp';
 import lemon from '../assets/lemon.webp';
 import sushi from '../assets/sushi.webp';
 import tedSuit from '../assets/ted-traje.webp';
@@ -27,7 +25,7 @@ export type Block =
   | { kind: 'text'; title: string; text: string }
   | { kind: 'list'; title: string; items: string[] };
 
-export type AppId = 'vissi' | 'teracel' | 'zen' | 'royal' | 'keepup' | 'ia' | 'hybridge';
+export type AppId = 'vissi' | 'teracel' | 'zen' | 'royal' | 'hybridge' | 'ia';
 
 export interface App {
   id: AppId;
@@ -44,7 +42,7 @@ export interface App {
   blocks: Block[];
 }
 
-/** Las siete apps del celular, en el orden en que se deslizan. */
+/** Las apps del celular, en el orden en que se deslizan. */
 export const apps: App[] = [
   {
     id: 'vissi',
@@ -144,23 +142,18 @@ export const apps: App[] = [
     ],
   },
   {
-    id: 'keepup',
-    label: 'KeepUp!',
-    name: 'KeepUp!',
-    color: '#35d0e6',
-    text: 'Una app de hábitos que no te cree: te pide una foto para comprobar que sí lo hiciste.',
-    links: [{ label: 'Ver el código', href: 'https://github.com/Josephtg107/keepup-' }],
+    id: 'hybridge',
+    label: 'Hybridge',
+    name: degree.name,
+    color: '#0c2d83',
+    role: `${degree.from}, en curso`,
+    text: 'La estudio mientras construyo todo lo demás.',
+    links: [],
     social: false,
     blocks: [
-      { kind: 'text', title: 'Sin foto no cuenta', text: 'Apuntas lo que vas a hacer hoy y, al terminar, la cámara es la que lo da por hecho.' },
-      {
-        kind: 'gallery',
-        photos: [
-          { image: keepupToday, alt: 'KeepUp!: las actividades del día' },
-          { image: keepupLogin, alt: 'KeepUp!: la entrada con Apple o con Google' },
-        ],
-      },
-      { kind: 'list', title: 'La hice yo solo', items: ['Diseño y código en SwiftUI.', 'Cuentas y datos en Firebase.', 'Entrada con Apple o con Google.'] },
+      { kind: 'photo', image: tedSuit, alt: 'Ted García de traje', bare: true },
+      { kind: 'text', title: 'Lo aplico el mismo día', text: 'El soporte de Vissi y la automatización del despacho en Zen ya corren con IA que construí.' },
+      { kind: 'text', title: me.place, text: languages },
     ],
   },
   {
@@ -175,21 +168,6 @@ export const apps: App[] = [
       { kind: 'list', title: 'El camino de un mensaje', items: supportSteps.map((s) => `${s.name}. ${s.text}`) },
       { kind: 'text', title: 'Si no sabe, no inventa', text: 'El modelo contesta con la guía como única referencia. Si duda, manda con una persona. No puede tocar cuentas, planes ni cobros.' },
       { kind: 'text', title: 'Con lo que trabajo', text: tools },
-    ],
-  },
-  {
-    id: 'hybridge',
-    label: 'Hybridge',
-    name: degree.name,
-    color: '#0c2d83',
-    role: `${degree.from}, en curso`,
-    text: 'La estudio mientras construyo todo lo demás.',
-    links: [],
-    social: false,
-    blocks: [
-      { kind: 'photo', image: tedSuit, alt: 'Ted García de traje', bare: true },
-      { kind: 'text', title: 'Lo aplico el mismo día', text: 'El soporte de Vissi y la automatización del despacho en Zen ya corren con IA que construí.' },
-      { kind: 'text', title: me.place, text: languages },
     ],
   },
 ];

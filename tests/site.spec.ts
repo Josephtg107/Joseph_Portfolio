@@ -15,7 +15,7 @@ test.afterEach(() => expect(problems).toEqual([]));
 test('cada puerta abre, sin desbordar ni romper imágenes', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
   await page.goto('/');
-  for (const [name, id] of [['Vissi', 'vissi'], ['Teracel', 'teracel'], ['Zen Solutions', 'zen'], ['IA', 'ia']] as const) {
+  for (const [name, id] of [['Vissi', 'vissi'], ['Teracel', 'teracel'], ['Zen Solutions', 'zen'], ['Hybridge', 'hybridge'], ['IA', 'ia']] as const) {
     await open(page, name);
     await expect(door(page, id)).toHaveAttribute('data-open', 'yes');
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
@@ -54,8 +54,8 @@ test('el teléfono abre apps, y atrás y Escape regresan', async ({ page, isMobi
   await expect(page.getByRole('button', { name: 'Volver al inicio', exact: true }).last()).toBeFocused();
   await page.goBack();
   await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'inicio');
-  await page.getByRole('button', { name: 'KeepUp!' }).click();
-  await expect(page.getByAltText('Pantalla de inicio de KeepUp!')).toBeVisible();
+  await page.getByRole('button', { name: 'Zen', exact: true }).click();
+  await expect(door(page, 'zen').getByAltText('Lemon Plié')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'inicio');
   await page.keyboard.press('Escape');
@@ -65,10 +65,10 @@ test('el teléfono abre apps, y atrás y Escape regresan', async ({ page, isMobi
 
 test('un enlace directo abre su proyecto', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
-  await page.goto('/#keepup');
-  await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'keepup');
+  await page.goto('/#royal');
+  await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'royal');
   await expect(page.locator('[data-phone]')).toBeInViewport();
-  await expect(page.getByAltText('Pantalla de inicio de KeepUp!')).toBeVisible();
+  await expect(door(page, 'zen').getByAltText('Libros interactivos del Colegio Royal en iPad')).toBeVisible();
 });
 
 test('la demo de IA termina donde dice', async ({ page, isMobile }) => {
@@ -93,7 +93,7 @@ test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('todo el contenido se puede leer', async ({ page }) => {
     await page.goto('/');
-    for (const text of ['Tarjetas de lealtad que viven', 'de cero a mil clientes', 'Un despacho que ya no captura', 'De 600 a 1,200', 'Una app de hábitos', 'Así construí el soporte', 'La estudio mientras'])
+    for (const text of ['Tarjetas de lealtad que viven', 'de cero a mil clientes', 'Un despacho que ya no captura', 'De 600 a 1,200', 'Así construí el soporte', 'La estudio mientras'])
       await expect(page.locator('.handheld').getByText(text).first()).toBeVisible();
   });
 });

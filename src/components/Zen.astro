@@ -2,8 +2,6 @@
 import { Image } from 'astro:assets';
 import edl from '../assets/edl.webp';
 import four from '../assets/four.webp';
-import keepup from '../assets/keepup.webp';
-import keepupLogo from '../assets/keepup-logo.webp';
 import lemon from '../assets/lemon.webp';
 import sushi from '../assets/sushi.webp';
 import team from '../assets/equipo.webp';
@@ -14,9 +12,8 @@ import Door from './Door.astro';
 const apps = [
   { id: 'zen', label: 'Zen', icon: zen },
   { id: 'royal', label: 'Royal', icon: edl },
-  { id: 'keepup', label: 'KeepUp!', icon: keepupLogo },
 ];
-const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
+const logos = { inicio: zen, zen, royal: null };
 ---
 
 <Door id="zen" label="Abrir Zen Solutions">
@@ -63,9 +60,6 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
     </div>
     <div class="app app-royal" data-app-screen="royal" hidden>
       <Image src={edl} alt="Libros interactivos del Colegio Royal en iPad" />
-    </div>
-    <div class="app app-keepup" data-app-screen="keepup" hidden>
-      <Image src={keepup} alt="Pantalla de inicio de KeepUp!" />
     </div>
     <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
   </div>

@@ -54,7 +54,7 @@ export interface Fact {
 }
 
 export interface PhoneView {
-  id: 'inicio' | 'zen' | 'royal' | 'keepup';
+  id: 'inicio' | 'zen' | 'royal';
   name: string;
   text: string;
   facts: Fact[];
@@ -94,17 +94,6 @@ export const phoneViews: PhoneView[] = [
       { label: 'Hecho con', value: 'Swift, API de WhatsApp' },
     ],
     link: { href: me.linkedin, label: 'Ver en LinkedIn' },
-  },
-  {
-    id: 'keepup',
-    name: 'KeepUp!',
-    text: 'Una app de hábitos que no te cree: te pide una foto para comprobar que sí lo hiciste.',
-    facts: [
-      { label: 'Comprueba con', value: 'Una foto' },
-      { label: 'Rol', value: 'Todo' },
-      { label: 'Hecho con', value: 'SwiftUI y Firebase' },
-    ],
-    link: { href: 'https://github.com/Josephtg107/keepup-', label: 'Ver el código' },
   },
 ];
 

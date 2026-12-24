@@ -41,11 +41,11 @@
 .tile:nth-child(-n + 3) { grid-column: span 2; }
 .tile:nth-child(2) { animation-delay: 0.42s; }
 .tile:nth-child(3) { grid-row: 2 / span 2; animation-delay: 0.49s; }
-/* Cuatro chicos ocupan lo mismo que uno grande. */
+/* Royal arriba, Hybridge e IA abajo: entre los tres miden lo que Zen. */
 .tile:nth-child(n + 4) { --size: calc((var(--tile) - 34px) / 2); animation-delay: 0.56s; }
+.tile:nth-child(4) { grid-column: span 2; }
 .tile:nth-child(5) { animation-delay: 0.63s; }
 .tile:nth-child(6) { animation-delay: 0.7s; }
-.tile:nth-child(7) { animation-delay: 0.77s; }
 
 .tile-icon { position: relative; display: block; width: 100%; height: var(--size); overflow: hidden; border-radius: 26px; box-shadow: 0 8px 20px rgb(22 6 3 / 0.16); }
 .tile:nth-child(n + 4) .tile-icon { border-radius: 19px; }
@@ -58,8 +58,6 @@
 .tile-teracel .tile-icon, .tab-teracel, .page-teracel { background: radial-gradient(150% 84% at 100% 12%, #ff7a00 0%, #ff5a00 42%, rgb(226 44 58 / 0.8) 64%, transparent 96%), #4a0b82; }
 .tile-teracel .tile-icon > img { inset: 5%; width: 90%; height: 90%; object-fit: contain; animation: float 5s ease-in-out infinite; }
 .tile-zen .tile-icon > img { object-position: 62% 0; }
-.tile-keepup .tile-icon, .tab-keepup { background: linear-gradient(135deg, #1b9be8, #4fe3d4); }
-.tile-keepup .tile-icon > img { inset: 0 6%; width: 88%; object-fit: contain; }
 .tile-ia .tile-icon, .tab-ia { background: #ff7a1a; }
 .tile-ia .tile-icon { display: grid; place-items: center; }
 .tile-hybridge .tile-icon, .tab-hybridge { background: #0c2d83; }
@@ -78,7 +76,7 @@
 
 @media (max-height: 600px) and (orientation: portrait) { .top p { width: 36vw; font-size: 14px; line-height: 1.2; } }
 
-/* iPad y iPhone Duo abierto, de pie: tres apps grandes arriba y cuatro abajo. */
+/* iPad y iPhone Duo abierto, de pie: tres apps grandes arriba y tres abajo. */
 @media (min-width: 600px) and (orientation: portrait) {
   .start { --side: 32px; --dock: 100px; --free: max(290px, calc(100svh - var(--head) + 86px - var(--dock) - 66px)); }
   .top p { top: 40%; left: 34px; width: 30vw; }
@@ -87,7 +85,7 @@
   .tiles { grid-template-columns: repeat(12, 1fr); gap: 16px; }
   .tile { --size: calc(var(--free) * 0.57); font-size: 16px; }
   .tile:nth-child(-n + 3) { grid-row: auto; grid-column: span 4; }
-  .tile:nth-child(n + 4) { --size: calc(var(--free) * 0.43); grid-column: span 3; }
+  .tile:nth-child(n + 4) { --size: calc(var(--free) * 0.43); grid-column: span 4; }
   .tile-icon, .tile:nth-child(n + 4) .tile-icon { border-radius: 32px; }
   .tile .typing { padding: 20px 24px; border-radius: 30px; }
   .tile .typing i { width: 11px; height: 11px; }
@@ -104,7 +102,7 @@
   .tiles { grid-template-columns: repeat(12, 1fr); gap: 10px 14px; }
   .tile { --size: calc(var(--free) * 0.57); }
   .tile:nth-child(-n + 3) { grid-row: auto; grid-column: span 4; }
-  .tile:nth-child(n + 4) { --size: calc(var(--free) * 0.43); grid-column: span 3; }
+  .tile:nth-child(n + 4) { --size: calc(var(--free) * 0.43); grid-column: span 4; }
   .dock { left: calc(38vw + 14px); }
 }
 

@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import shield from '../assets/hybridge.webp';
+import { degree } from '../data/content';
+import Door from './Door.astro';
+---
+
+<Door id="hybridge" label="Abrir Hybridge">
+  <Fragment slot="cover">
+    <Image class="art shield-art" src={shield} alt="" width={400} />
+    <span class="word">Hybridge</span>
+    <Image class="mini" src={shield} alt="" width={200} />
+  </Fragment>
+
+  <button class="close" type="button" data-close>Cerrar</button>
+  <div class="shield" data-tilt><Image src={shield} alt="Escudo de Hybridge" /></div>
+  <div class="col text">
+    <h2>{degree.name}</h2>
+    <p class="strong">{degree.from}, en curso</p>
+    <p>
+      La estudio mientras construyo todo lo demás, y la aplico el mismo día: el soporte de Vissi y la automatización del
+      despacho en Zen ya corren con IA que construí.
+    </p>
+  </div>
+</Door>

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const ORDER = ['vissi', 'teracel', 'zen', 'royal', 'keepup', 'ia', 'hybridge'] as const;
+const ORDER = ['vissi', 'teracel', 'zen', 'royal', 'hybridge', 'ia'] as const;
 const app = (page: Page, id: string) => page.locator(`[data-page="${id}"]`);
 const tile = (page: Page, name: string) => page.locator('[data-tile]', { hasText: name });
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
