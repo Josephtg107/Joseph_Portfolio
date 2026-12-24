@@ -10,9 +10,10 @@ export const me = {
   name: 'Ted García',
   role: 'AI engineer',
   email: 'teddev107@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/josephtg107/',
+  linkedin: 'https://www.linkedin.com/in/teddev107/',
   github: 'https://github.com/Josephtg107',
   instagram: 'https://www.instagram.com/josephtg107/',
+  tiktok: 'https://www.tiktok.com/@ted_dev107',
   linktree: 'https://linktr.ee/teddev107',
   place: 'Nuevo Laredo, México',
 } as const;
@@ -27,6 +28,7 @@ export const socials: Link[] = [
   { label: 'LinkedIn', href: me.linkedin },
   { label: 'GitHub', href: me.github },
   { label: 'Instagram', href: me.instagram },
+  { label: 'TikTok', href: me.tiktok },
   { label: 'Linktree', href: me.linktree },
 ];
 

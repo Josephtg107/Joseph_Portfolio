@@ -53,7 +53,7 @@ export const apps: App[] = [
     color: '#4a2bff',
     role: 'Fundador y full stack, desde 2025',
     text: 'Tarjetas de lealtad que viven en el Wallet del teléfono. La programé completa.',
-    links: [{ label: 'Visitar Vissi', href: 'https://www.vissi.digital' }],
+    links: [{ label: 'Visitar Vissi', href: 'https://vissi.digital/' }],
     social: true,
     blocks: [
       { kind: 'photo', image: vissiShop, alt: 'Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería', full: true },
@@ -79,7 +79,7 @@ export const apps: App[] = [
     color: '#4a0b82',
     role: 'Product Manager, desde 2025',
     text: 'Telefonía móvil, de cero a mil clientes activos: SIM, eSIM y portabilidad.',
-    links: [],
+    links: [{ label: 'Visitar Teracel', href: 'https://teracel.com/' }],
     social: true,
     blocks: [
       { kind: 'photo', image: teracelBrand, alt: 'Anuncio de Teracel: la telefonía que te da más por menos', full: true },
