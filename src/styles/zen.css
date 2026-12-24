@@ -50,11 +50,3 @@
 .app-keepup img { width: auto; height: calc(var(--p) * 1200); margin: calc(var(--p) * -215) 0 0 calc(var(--p) * -172); }
 .phone-home { top: calc(var(--p) * 806); left: 50%; z-index: 8; min-height: 48px; padding: 0 24px; border-radius: 26px; background: var(--black); font-size: 1rem; font-weight: 700; white-space: nowrap; translate: -50% 0; }
 .phone-home:focus-visible { border-radius: 26px; }
-
-@media (max-width: 1100px), (max-height: 560px) {
-  .zen .cover > .fill { display: none; }
-  .zen > .panel { --p: min(0.76px, calc((100vw - 40px) / 440)); padding-top: 44px; }
-  .about, .facts { right: auto; bottom: auto; left: auto; width: auto; max-width: 640px; padding: 24px 20px; }
-  .about .wordmark { width: 200px; }
-  .phone { top: auto; left: auto; margin: 0 auto; }
-}

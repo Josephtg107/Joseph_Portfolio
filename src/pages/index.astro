@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Ai from '../components/Ai.astro';
 import Badges from '../components/Badges.astro';
+import Contact from '../components/handheld/Contact.astro';
+import Handheld from '../components/handheld/Handheld.astro';
 import Ted from '../components/Ted.astro';
 import Teracel from '../components/Teracel.astro';
 import Vissi from '../components/Vissi.astro';
@@ -12,15 +14,20 @@ import '../styles/teracel.css';
 import '../styles/zen.css';
 import '../styles/ai.css';
 import '../styles/badges.css';
-import '../styles/motion.css';
-import '../styles/tour.css';
+import '../styles/handheld.css';
+import '../styles/apps.css';
+import '../styles/contact.css';
 ---
 
 <Base
   title="Ted García, AI engineer"
   description="Diseño el producto, lo programo y lo saco. Fundador de Vissi, Product Manager en Teracel y cofundador de Zen Solutions."
+  themeColor="#0c4a36"
 >
-  <main>
+  {/* Dos versiones: CSS enseña sólo la que toca, y la otra queda fuera también para lectores de pantalla. */}
+  <Handheld />
+  <Contact />
+  <main class="desktop">
     <div class="doors" data-doors data-mode="home">
       <Ted />
       <Vissi />

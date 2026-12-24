@@ -29,21 +29,21 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
 
   <button class="close" type="button" data-close>Cerrar</button>
 
-  <div class="about" data-reveal aria-live="polite">
+  <div class="about" aria-live="polite">
     {
       phoneViews.map((view) => {
         const logo = logos[view.id];
         return (
           <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
             <h2>{logo ? <Image class="wordmark" src={logo} alt={view.name} width={540} /> : view.name}</h2>
-            <p>{view.text}{view.id === 'inicio' && <span class="on-tap"> Abre una app.</span>}</p>
+            <p>{view.text}{view.id === 'inicio' && ' Abre una app.'}</p>
           </div>
         );
       })
     }
   </div>
 
-  <div class="phone" data-reveal data-phone data-app="inicio">
+  <div class="phone" data-phone data-app="inicio">
     <div class="island"></div>
     <Image class="wallpaper" src={team} alt="El equipo de Zen Solutions" />
     <div class="home">
@@ -70,7 +70,7 @@ const logos = { inicio: zen, zen, royal: null, keepup: keepupLogo };
     <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
   </div>
 
-  <div class="facts" data-reveal>
+  <div class="facts">
     {
       phoneViews.map((view) => (
         <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>

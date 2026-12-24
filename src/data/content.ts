@@ -12,8 +12,23 @@ export const me = {
   email: 'teddev107@gmail.com',
   linkedin: 'https://www.linkedin.com/in/josephtg107/',
   github: 'https://github.com/Josephtg107',
+  instagram: 'https://www.instagram.com/josephtg107/',
+  linktree: 'https://linktr.ee/teddev107',
   place: 'Nuevo Laredo, México',
 } as const;
+
+export interface Link {
+  label: string;
+  href: string;
+}
+
+/** Redes de Ted, en orden. Salen en el formulario, en los proyectos y en el pie de escritorio. */
+export const socials: Link[] = [
+  { label: 'LinkedIn', href: me.linkedin },
+  { label: 'GitHub', href: me.github },
+  { label: 'Instagram', href: me.instagram },
+  { label: 'Linktree', href: me.linktree },
+];
 
 export interface Pass {
   id: string;
@@ -143,7 +158,7 @@ export interface Badge {
   when: string;
 }
 
-/** Gafetes del cierre, en orden. El de en medio es con el que empieza el riel en celular. */
+/** Gafetes del cierre, en orden. */
 export const badges: Badge[] = [
   { id: 'royal', name: 'Colegio Royal', role: 'Desarrollador iOS principal', what: 'Libros interactivos en iPad y un bot de WhatsApp para los papás.', when: '2020 a 2025' },
   { id: 'zen', name: 'Zen Solutions', role: 'Cofundador, desarrollo', what: 'Sitios, apps y una automatización con IA para un despacho legal.', when: '2024 a hoy' },

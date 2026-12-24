@@ -1,0 +1,30 @@
+---
+import { me, socials } from '../../data/content';
+import { LIMITS } from '../../data/message';
+---
+
+<dialog class="contact-sheet" aria-labelledby="contact-title" data-contact>
+  <div class="sheet">
+    <button class="shut" type="button" data-contact-close>Cerrar</button>
+    <h2 id="contact-title">Escríbeme</h2>
+
+    <form novalidate>
+      <label>Tu nombre <input name="name" autocomplete="name" maxlength={LIMITS.name} required /></label>
+      <label>Tu correo <input name="email" type="email" inputmode="email" autocomplete="email" maxlength={LIMITS.email} required /></label>
+      <label>Mensaje <textarea name="text" rows="5" maxlength={LIMITS.text} required></textarea></label>
+      {/* Trampa para bots: nadie la ve. */}
+      <label class="trap" aria-hidden="true">Sitio web <input name="website" tabindex="-1" autocomplete="off" /></label>
+      <p role="alert" data-contact-error hidden></p>
+      <a href={`mailto:${me.email}`} data-contact-mail={`mailto:${me.email}`} hidden>Mandarlo desde mi correo</a>
+      <button class="send" type="submit">Mandar</button>
+    </form>
+
+    <div class="done" tabindex="-1" data-contact-done hidden>
+      <p>Listo, tu mensaje ya salió. Te contesto a <b data-contact-email></b>.</p>
+    </div>
+
+    <nav aria-label="Redes de Ted">
+      {socials.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+</dialog>

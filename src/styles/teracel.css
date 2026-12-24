@@ -13,9 +13,3 @@
 .teracel .text { bottom: calc(var(--u) * 40); left: calc(var(--u) * 44); width: min(calc(var(--u) * 470), 46%); color: #fff; }
 .teracel .text .wordmark { width: calc(var(--u) * 400); }
 .strong { font-weight: 700; }
-
-@media (max-width: 1100px), (max-height: 560px) {
-  .teracel > .panel { padding: 30px 20px 24px; }
-  .chip { top: auto; right: auto; width: min(290px, 76vw); margin: 0 auto; }
-  .teracel .text { bottom: auto; left: auto; width: auto; padding-top: 24px; }
-}

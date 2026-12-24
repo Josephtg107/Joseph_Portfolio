@@ -1,14 +1,20 @@
+import { initApps } from './apps';
 import { initBadges } from './badges';
+import { initContact } from './contact';
 import { initDoors } from './doors';
 import { initPhone } from './phone';
 import { initReveal } from './reveal';
 import { initSupport } from './support';
 import { initTilt } from './tilt';
-import { initTour } from './tour';
 import { initWallet } from './wallet';
 
-const phone = initPhone();
-const tour = initTour({ phone, wallet: initWallet(), support: initSupport(), badges: initBadges() });
-initDoors(phone, tour);
+// Escritorio: puertas y gafetes.
+initDoors(initPhone());
+initWallet();
+initSupport();
+initBadges();
 initTilt();
+
+// Celular y tableta: pantalla de inicio con apps.
+initApps(initContact());
 initReveal();

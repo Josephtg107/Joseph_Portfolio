@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import chip from '../../assets/chip.webp';
+import edl from '../../assets/edl.webp';
+import hybridge from '../../assets/hybridge.webp';
+import keepup from '../../assets/keepup-logo.webp';
+import team from '../../assets/equipo.webp';
+import ted from '../../assets/ted.webp';
+import vissi from '../../assets/vissi.webp';
+import { apps, type AppId } from '../../data/apps';
+import { me, passes } from '../../data/content';
+import AppPage from './AppPage.astro';
+
+/** La imagen de cada ícono. IA no tiene: son tres puntos que escriben. */
+const icons: Partial<Record<AppId, ImageMetadata>> = { teracel: chip, zen: team, royal: edl, keepup, hybridge };
+const tabIcons = { ...icons, vissi };
+const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id === id)!.image);
+---
+
+<div class="handheld" data-handheld>
+  <main class="start" data-home>
+    <header class="top">
+      <h1 aria-label={me.name}><span>Ted</span> <span>García</span></h1>
+      <Image class="me" src={ted} alt="Ted García de brazos cruzados" width={938} loading="eager" fetchpriority="high" />
+      <p>{me.role}. Diseño, programo y saco productos.</p>
+    </header>
+
+    <div class="tiles">
+      {
+        apps.map(({ id, label }) => {
+          const icon = icons[id];
+          return (
+            <button class={`tile tile-${id}`} type="button" data-tile>
+              <span class="tile-icon" data-icon>
+                {id === 'vissi' && sliding.map((image) => <span class="slide"><Image src={image} alt="" width={496} loading="eager" /></span>)}
+                {id === 'ia' && <span class="typing"><i /><i /><i /></span>}
+                {icon && <Image src={icon} alt="" width={Math.min(icon.width, 900)} loading="eager" />}
+              </span>
+              {label}
+            </button>
+          );
+        })
+      }
+    </div>
+
+    <nav class="dock" aria-label="Contacto">
+      <a href={`mailto:${me.email}`} data-write>Escríbeme</a>
+      <a href={me.linkedin}>LinkedIn</a>
+      <a href={me.github}>GitHub</a>
+      <a href={me.linktree}>Linktree</a>
+    </nav>
+  </main>
+
+  <div class="apps" data-apps>
+    <div class="rail-apps" data-rail-apps>
+      {apps.map((app) => <AppPage app={app} />)}
+    </div>
+    <nav class="bar" aria-label="Proyectos">
+      <button type="button" aria-label="Volver al inicio" data-close-app>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.500" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+        </svg>
+      </button>
+      {
+        apps.map(({ id, label }) => {
+          const icon = tabIcons[id];
+          return (
+            <button type="button" aria-label={label} data-tab>
+              <span class={`tab tab-${id}`}>
+                {icon ? <Image src={icon} alt="" width={140} loading="eager" /> : <span class="typing"><i /><i /><i /></span>}
+              </span>
+            </button>
+          );
+        })
+      }
+    </nav>
+  </div>
+</div>

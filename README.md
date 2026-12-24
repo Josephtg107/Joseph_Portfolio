@@ -1,6 +1,6 @@
 # Portafolio de Ted García
 
-Sitio estático hecho con [Astro](https://astro.build) y servido por Cloudflare Workers Static Assets. No hay servidor ni framework de interfaz: HTML, CSS y unos cuantos módulos de TypeScript.
+Sitio estático hecho con [Astro](https://astro.build) y servido por Cloudflare Workers. No hay framework de interfaz: HTML, CSS y unos cuantos módulos de TypeScript. Lo único que corre en el servidor es el formulario de contacto.
 
 ## Desarrollo
 
@@ -23,7 +23,8 @@ npm run dev
 - `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los cursos aparecen en cuanto `studies` tenga algo.
 - `src/components/`: una puerta por archivo, montadas sobre `Door.astro`.
 - `src/scripts/`: un módulo por interacción. `doors.ts` usa el hash de la URL como estado, así que `/#vissi` o `/#keepup` son enlaces directos y el botón "atrás" funciona.
-- En celular y tableta no hay puertas: `tour.ts` y `tour.css` dejan todo abierto y el scroll avanza tarjetas, apps, mensajes y gafetes. Con el teléfono acostado regresan las puertas.
+- `src/components/handheld/`: la versión de celular y tableta, una pantalla de inicio con siete apps que se deslizan de lado y bajan. Su contenido está en `src/data/apps.ts` y su lógica en `src/scripts/apps.ts`. La condición de pantalla vive en `dom.ts` y en `handheld.css`; si cambia una, cambia la otra.
+- `worker/`: recibe el formulario en `/api/contacto` y lo manda con Resend. Las reglas de validación están en `src/data/message.ts` y las usan la página y el Worker.
 - `src/styles/`: una hoja por puerta. Las medidas usan `--u`, un píxel del diseño de 1440 x 900 escalado a la ventana.
 - `public/_headers`: CSP y caché. Si agregas un servicio externo, hay que permitirlo aquí.
 
@@ -34,3 +35,13 @@ En Workers & Pages, conecta este repositorio con:
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 - Variable de build `SITE_URL`: el dominio final, por ejemplo `https://ejemplo.com`. Activa la URL canónica y la imagen para compartir.
+
+## Formulario de contacto
+
+1. Crea una cuenta en [Resend](https://resend.com) con el mismo correo que está en `CONTACT_TO` (`wrangler.jsonc`). Sin dominio propio, Resend sólo entrega al correo dueño de la cuenta.
+2. Crea una API key con permiso de sólo enviar.
+3. En Cloudflare, abre el Worker `joseph-portfolio`, entra a Settings, Variables and Secrets, y agrégala como secreto con el nombre `RESEND_API_KEY`.
+
+Sin la llave, o si Resend falla, el formulario lo dice y ofrece mandar el mismo texto desde el correo de quien escribe. Los mensajes no se guardan. Hay un límite de 5 por minuto por dirección IP.
+
+Para probarlo en local, pon `RESEND_API_KEY=...` en `.dev.vars` (está en `.gitignore`).

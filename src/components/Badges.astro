@@ -9,7 +9,7 @@ import ted from '../assets/ted.webp';
 import teracelLogo from '../assets/teracel.webp';
 import vissiLogo from '../assets/vissi.webp';
 import zenLogo from '../assets/zen.webp';
-import { badges, degree, languages, me, studies, tools, type BadgeId } from '../data/content';
+import { badges, degree, languages, me, socials, studies, tools, type BadgeId } from '../data/content';
 
 const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
   royal: { photo: royal },
@@ -21,7 +21,6 @@ const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
 ---
 
 <section class="badges" aria-label="Experiencia">
-  <div class="hang" data-hang>
   <ul class="rail" data-rail>
     {
       badges.map((badge) => {
@@ -52,7 +51,6 @@ const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
       })
     }
   </ul>
-  </div>
 
   <footer class="contact">
     <a class="mail" href={`mailto:${me.email}`}>{me.email}</a>
@@ -61,8 +59,7 @@ const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
       <p>{degree.name} en {degree.from}, en curso.</p>
       {studies.map((s) => <p>{s.href ? <a href={s.href}>{s.name}</a> : s.name}, {s.from}</p>)}
       <div class="links">
-        <a href={me.linkedin}>LinkedIn</a>
-        <a href={me.github}>GitHub</a>
+        {socials.map((s) => <a href={s.href}>{s.label}</a>)}
         <span>{me.place}</span>
       </div>
     </div>

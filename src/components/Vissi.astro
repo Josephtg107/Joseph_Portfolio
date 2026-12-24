@@ -21,17 +21,17 @@ const matcha = passes.find((p) => p.id === 'matcha')!;
   </Fragment>
 
   <button class="close" type="button" data-close>Cerrar</button>
-  <Image class="shop" src={shop} alt="Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería" loading="eager" fetchpriority="low" />
-  <div class="col text" data-reveal>
+  <Image class="shop" src={shop} alt="Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería" />
+  <div class="col text">
     <h2><Image class="wordmark" src={logo} alt="Vissi" /></h2>
     <p>
       Tarjetas de lealtad que viven en el Wallet del teléfono. La fundé y la programé completa: web, servidor, pagos con
-      Stripe y los pases de Apple y Google.<span class="on-tap"> Saca una tarjeta para verla.</span>
+      Stripe y los pases de Apple y Google. Saca una tarjeta para verla.
     </p>
     <a href="https://www.vissi.digital">Visitar Vissi</a>
   </div>
 
-  <div class="wallet" data-wallet data-reveal>
+  <div class="wallet" data-wallet>
     <div class="stack">
       {
         passes.map((pass, i) => (

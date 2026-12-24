@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import chip from '../../assets/chip.webp';
+import edl from '../../assets/edl.webp';
+import hybridge from '../../assets/hybridge.webp';
+import keepup from '../../assets/keepup.webp';
+import team from '../../assets/equipo.webp';
+import teracelLogo from '../../assets/teracel.webp';
+import vissiLogo from '../../assets/vissi.webp';
+import zenLogo from '../../assets/zen.webp';
+import type { App, AppId } from '../../data/apps';
+import { me, passes, socials } from '../../data/content';
+
+interface Props {
+  app: App;
+}
+const { app } = Astro.props;
+
+const logos: Partial<Record<AppId, ImageMetadata>> = { vissi: vissiLogo, teracel: teracelLogo, zen: zenLogo };
+const covers: Partial<Record<AppId, { image: ImageMetadata; alt: string }>> = {
+  teracel: { image: chip, alt: 'Chip dorado de Teracel' },
+  zen: { image: team, alt: 'Ted con su equipo en Zen Solutions' },
+  royal: { image: edl, alt: 'Libros interactivos del Colegio Royal en iPad' },
+  keepup: { image: keepup, alt: 'Pantalla de KeepUp!' },
+  hybridge: { image: hybridge, alt: 'Escudo de Hybridge' },
+};
+const fan = ['barber', 'matcha', 'cafe'].map((id) => passes.find((p) => p.id === id)!);
+const chat = [
+  '¿Cómo agrego mi tarjeta al Wallet?',
+  'Toca “Agregar a Apple Wallet” en tu tarjeta.',
+  '¿Eso lo contestó una IA?',
+  'No hizo falta. Ya estaba en la guía.',
+];
+
+const logo = logos[app.id];
+const cover = covers[app.id];
+/** Ancho real en pantalla: completo en teléfono, media columna en tableta. */
+const sizes = (full?: boolean) => (full ? '(min-width: 600px) 900px, 100vw' : '(min-width: 600px) 450px, 100vw');
+const widths = (image: ImageMetadata) => [480, 900, 1400].filter((w) => w < image.width).concat(Math.min(image.width, 1800));
+---
+
+<section class={`page page-${app.id}`} aria-label={app.name} tabindex="-1" data-page={app.id} data-color={app.color}>
+  <div class="hero">
+    <div class="visual">
+      {app.id === 'vissi' && fan.map((pass) => <Image src={pass.image} alt={`Tarjeta de Vissi: ${pass.name}`} />)}
+      {
+        app.id === 'ia' && (
+          <div class="talk">
+            {chat.map((line) => (
+              <p>{line}</p>
+            ))}
+          </div>
+        )
+      }
+      {cover && <Image src={cover.image} alt={cover.alt} widths={widths(cover.image)} sizes={sizes(true)} />}
+    </div>
+    <div class="copy">
+      <h2>{logo ? <Image src={logo} alt={app.name} width={540} /> : app.name}</h2>
+      {app.role && <b>{app.role}</b>}
+      <p>{app.text}</p>
+      {app.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </div>
+
+  <div class="below">
+    {
+      app.blocks.map((block) => {
+        if (block.kind === 'photo')
+          return (
+            <figure class:list={['shot', { full: block.full, bare: block.bare }]} data-reveal>
+              <Image src={block.image} alt={block.alt} widths={widths(block.image)} sizes={sizes(block.full)} />
+              {block.caption && <figcaption>{block.caption}</figcaption>}
+            </figure>
+          );
+        if (block.kind === 'gallery')
+          return (
+            <div class="gallery full">
+              {block.photos.map((photo) => (
+                <Image src={photo.image} alt={photo.alt} widths={widths(photo.image)} sizes="(min-width: 600px) 450px, 50vw" data-reveal />
+              ))}
+            </div>
+          );
+        return (
+          <div class="note" data-reveal>
+            <h3>{block.title}</h3>
+            {block.kind === 'text' ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>}
+          </div>
+        );
+      })
+    }
+    {
+      app.social && (
+        <div class="reach full" data-reveal>
+          <a class="write" href={`mailto:${me.email}`} data-write>Escríbeme</a>
+          {app.links.map((link) => <a href={link.href}>{link.label}</a>)}
+          {socials.map((link) => <a href={link.href}>{link.label}</a>)}
+        </div>
+      )
+    }
+  </div>
+</section>

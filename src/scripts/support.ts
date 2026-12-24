@@ -2,20 +2,14 @@ import { all, must, reducedMotion } from './dom';
 
 const STEP_MS = 650;
 
-export interface Support {
-  count: number;
-  send(index: number): void;
-  onPick(listener: (index: number) => void): void;
-}
-
-export function initSupport(): Support {
+/** La demo de escritorio: manda un mensaje y enseña hasta qué filtro llega. */
+export function initSupport(): void {
   const demo = must('[data-support]');
   const messages = all('[data-stop]', demo);
   const steps = all('[data-step]', demo);
   const result = must('[data-result-out]', demo);
   const why = must('[data-why-out]', demo);
   let timer: ReturnType<typeof setTimeout> | undefined;
-  let current = 0;
 
   const paint = (at: number) =>
     steps.forEach((step, i) => {
@@ -46,15 +40,5 @@ export function initSupport(): Support {
     }
   };
 
-  return {
-    count: messages.length,
-    send(index) {
-      if (index === current) return;
-      current = index;
-      send(messages[index]!);
-    },
-    onPick(listener) {
-      messages.forEach((message, i) => message.addEventListener('click', () => listener(i)));
-    },
-  };
+  for (const message of messages) message.addEventListener('click', () => send(message));
 }

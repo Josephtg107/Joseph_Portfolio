@@ -1,20 +1,9 @@
-/* Sin JavaScript no hay puertas que abrir: se muestra todo, uno debajo del otro. */
-.doors { display: block !important; height: auto !important; }
-.door { height: auto !important; }
-.door > .cover, .close, .phone { display: none !important; }
-.door > .panel { width: 100% !important; opacity: 1 !important; visibility: visible !important; }
-.door:not(.ted) > .panel { display: flow-root !important; position: relative !important; height: auto !important; min-height: 700px; }
-.ted > .panel { position: relative !important; }
-.zen > .panel > * { position: static !important; width: auto !important; padding: 20px 44px; }
-[data-view][hidden] { display: block !important; }
-.rail { flex-wrap: wrap; gap: 24px; height: auto !important; padding-block: 0 44px; overflow: visible !important; }
-.card { height: auto !important; }
-.face { position: relative !important; }
-.front { height: 350px; }
-.back { transform: none !important; }
-.card > button { display: none; }
-.on-tap, .on-scroll { display: none !important; }
-.wallet, .hang, .zen, .trial { height: auto !important; }
-.wallet { min-height: 900px; }
-.zen > .panel { overflow: visible !important; box-shadow: none !important; }
-.messages button { display: block !important; }
+/* Sin JavaScript no hay nada que abrir: se lee la versión de celular de corrido. */
+.desktop, .tiles, .bar, .dock { display: none !important; }
+.handheld { display: block !important; }
+.start { min-height: 0 !important; height: 400px; }
+.apps { position: static !important; visibility: visible !important; opacity: 1 !important; clip-path: none !important; }
+.rail-apps { display: block !important; height: auto !important; }
+.page { height: auto !important; overflow: visible !important; }
+.hero { height: 640px !important; }
+.below { padding-bottom: 60px !important; }

@@ -9,4 +9,9 @@ export const all = <T extends HTMLElement>(selector: string, root: ParentNode = 
   ...root.querySelectorAll<T>(selector),
 ];
 
+/** Donde vive la versión de celular y tableta. La misma condición que en handheld.css. */
+export const handheld = matchMedia(
+  '(max-width: 1100px), (max-height: 560px), (max-width: 1400px) and (pointer: coarse)',
+);
+
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

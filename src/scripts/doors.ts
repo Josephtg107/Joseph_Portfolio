@@ -1,6 +1,5 @@
-import { all, must } from './dom';
+import { all, handheld, must } from './dom';
 import type { Phone } from './phone';
-import type { Tour } from './tour';
 
 /**
  * El hash es la única fuente de verdad: #vissi abre una puerta y #royal abre
@@ -14,7 +13,7 @@ interface Route {
   app: string | null;
 }
 
-export function initDoors(phone: Phone, tour: Tour): void {
+export function initDoors(phone: Phone): void {
   const root = must('[data-doors]');
   const doors = new Map(all('[data-door]', root).map((el) => [el.dataset.door!, el]));
   let current = HOME;
@@ -27,8 +26,7 @@ export function initDoors(phone: Phone, tour: Tour): void {
   };
 
   const render = (moveFocus: boolean) => {
-    const route = parse();
-    const { door, app } = tour.active() ? { door: HOME, app: null } : route;
+    const { door, app } = parse();
     const changed = door !== current;
     const previous = current;
     current = door;
@@ -39,18 +37,12 @@ export function initDoors(phone: Phone, tour: Tour): void {
       el.dataset.open = open ? 'yes' : 'no';
       must('.cover', el).setAttribute('aria-expanded', String(open));
     }
-    if (tour.active()) {
-      if (route.door !== HOME) tour.goTo(route.door, route.app);
-      return;
-    }
     phone.show(app);
 
     if (!changed || !moveFocus) return;
     const target = door === HOME ? must('.cover', doors.get(previous)!) : must('.panel', doors.get(door)!);
     target.focus({ preventScroll: true });
-    // En pantallas angostas las puertas van apiladas y la abierta puede quedar fuera de vista.
-    doors.get(door === HOME ? previous : door)!.scrollIntoView({ block: 'nearest' });
-    if (door !== HOME) doors.get(door)!.scrollIntoView({ block: 'start' });
+    root.scrollIntoView({ block: 'start' });
   };
 
   const go = (id: string) => {
@@ -61,16 +53,13 @@ export function initDoors(phone: Phone, tour: Tour): void {
 
   for (const [id, el] of doors) must('.cover', el).addEventListener('click', () => go(id));
   for (const button of all('[data-close]', root)) button.addEventListener('click', () => go(HOME));
-  phone.onOpen((app) => {
-    if (tour.active()) tour.goTo('zen', app);
-    else go(app === 'zen' ? 'zen-clientes' : app);
-  });
+  phone.onOpen((app) => go(app === 'zen' ? 'zen-clientes' : app));
   phone.onHome(() => go('zen'));
 
-  tour.onModeChange(() => render(false));
+  handheld.addEventListener('change', () => render(false));
   addEventListener('popstate', () => render(true));
   addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || current === HOME) return;
+    if (handheld.matches || event.key !== 'Escape' || current === HOME) return;
     go(parse().app ? 'zen' : HOME);
   });
 
