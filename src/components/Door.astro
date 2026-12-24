@@ -1,10 +1,18 @@
 ---
+import { apps, type AppId } from '../data/apps';
+import Blocks from './Blocks.astro';
+
 interface Props {
   id: string;
   label: string;
   open?: boolean;
+  /** El proyecto cuya información sale al bajar, la misma que en celular. */
+  app?: AppId;
+  /** Cuántos bloques saltarse, si la puerta ya los enseña a su manera. */
+  skip?: number;
 }
-const { id, label, open = false } = Astro.props;
+const { id, label, open = false, app: appId, skip = 0 } = Astro.props;
+const app = apps.find((a) => a.id === appId);
 ---
 
 <section class:list={['door', id]} data-door={id} data-open={open ? 'yes' : 'no'}>
@@ -17,7 +25,9 @@ const { id, label, open = false } = Astro.props;
   >
     <slot name="cover" />
   </button>
+  {!open && <button class="close" type="button" data-close>Cerrar</button>}
   <div class="panel" id={`panel-${id}`} tabindex="-1">
-    <slot />
+    <div class="stage"><slot /></div>
+    {app && <Blocks app={app} blocks={app.blocks.slice(skip)} />}
   </div>
 </section>

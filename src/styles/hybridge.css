@@ -1,7 +1,6 @@
 .hybridge { background: #0c2d83; color: #fff; }
 .hybridge .shield-art { top: calc(var(--u) * 300); width: 66%; translate: -50% 0; }
-.hybridge .word { bottom: calc(var(--u) * 48); font: 900 calc(var(--u) * 30) / 1 var(--display); text-transform: uppercase; translate: -50% 0; }
-[data-mode='inside'] .hybridge .cover > :is(.shield-art, .word) { opacity: 0; }
+[data-mode='inside'] .hybridge .cover > .shield-art { opacity: 0; }
 
 .shield { top: calc(var(--u) * 90); right: calc(var(--u) * 64); width: calc(var(--u) * 450); perspective: 1200px; }
 .shield img {

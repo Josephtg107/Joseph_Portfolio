@@ -1,6 +1,6 @@
 :root {
   --ink: #160603;
-  --orange: #ff4f2e;
+  --green: #0c4a36;
   --black: #0b0b0e;
   --display: 'Big Shoulders Variable', 'Arial Narrow', sans-serif;
   --body: 'Hanken Grotesk Variable', 'Segoe UI', sans-serif;
@@ -11,7 +11,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { background: var(--orange); -webkit-text-size-adjust: 100%; }
+html { background: var(--green); -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;

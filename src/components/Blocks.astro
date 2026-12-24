@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { App } from '../data/apps';
+import { me, socials } from '../data/content';
+import { sizes, widths } from '../data/images';
+
+/** Lo que aparece al bajar dentro de un proyecto, igual en celular y en escritorio. */
+interface Props {
+  app: App;
+  blocks?: App['blocks'];
+}
+const { app, blocks = app.blocks } = Astro.props;
+---
+
+<div class="below">
+  {
+    blocks.map((block) => {
+      if (block.kind === 'photo')
+        return (
+          <figure class:list={['shot', { full: block.full, bare: block.bare }]} data-reveal>
+            <Image src={block.image} alt={block.alt} widths={widths(block.image)} sizes={sizes(block.full)} />
+            {block.caption && <figcaption>{block.caption}</figcaption>}
+          </figure>
+        );
+      if (block.kind === 'gallery')
+        return (
+          <div class="gallery full">
+            {block.photos.map((photo) => (
+              <Image src={photo.image} alt={photo.alt} widths={widths(photo.image)} sizes="(min-width: 600px) 450px, 50vw" data-reveal />
+            ))}
+          </div>
+        );
+      return (
+        <div class="note" data-reveal>
+          <h3>{block.title}</h3>
+          {block.kind === 'text' ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>}
+        </div>
+      );
+    })
+  }
+  {
+    app.social && (
+      <div class="reach full" data-reveal>
+        <a class="write" href={`mailto:${me.email}`} data-write>Escríbeme</a>
+        {app.links.map((link) => <a href={link.href}>{link.label}</a>)}
+        {socials.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    )
+  }
+</div>

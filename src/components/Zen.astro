@@ -1,22 +1,18 @@
 ---
 import { Image } from 'astro:assets';
-import edl from '../assets/edl.webp';
 import four from '../assets/four.webp';
 import lemon from '../assets/lemon.webp';
 import sushi from '../assets/sushi.webp';
 import team from '../assets/equipo.webp';
 import zen from '../assets/zen.webp';
-import { phoneViews } from '../data/content';
+import { phoneViews, zenFacts } from '../data/content';
 import Door from './Door.astro';
 
-const apps = [
-  { id: 'zen', label: 'Zen', icon: zen },
-  { id: 'royal', label: 'Royal', icon: edl },
-];
-const logos = { inicio: zen, zen, royal: null };
+const images = { 'zen-roll-to-go': sushi, 'zen-lemon-plie': lemon, 'zen-four-studio': four };
+const clients = phoneViews.flatMap((v) => (v.id === 'inicio' ? [] : [{ id: v.id, name: v.name, image: images[v.id] }]));
 ---
 
-<Door id="zen" label="Abrir Zen Solutions">
+<Door id="zen" label="Abrir Zen Solutions" app="zen">
   <Fragment slot="cover">
     <Image class="fill" src={team} alt="" />
     <span class="fade"></span>
@@ -24,19 +20,15 @@ const logos = { inicio: zen, zen, royal: null };
     <Image class="mini" src={zen} alt="" width={200} />
   </Fragment>
 
-  <button class="close" type="button" data-close>Cerrar</button>
 
   <div class="about" aria-live="polite">
     {
-      phoneViews.map((view) => {
-        const logo = logos[view.id];
-        return (
-          <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
-            <h2>{logo ? <Image class="wordmark" src={logo} alt={view.name} width={540} /> : view.name}</h2>
-            <p>{view.text}{view.id === 'inicio' && ' Abre una app.'}</p>
-          </div>
-        );
-      })
+      phoneViews.map((view) => (
+        <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
+          <h2>{view.id === 'inicio' ? <Image class="wordmark" src={zen} alt={view.name} width={540} /> : view.name}</h2>
+          <p>{view.text}</p>
+        </div>
+      ))
     }
   </div>
 
@@ -45,40 +37,34 @@ const logos = { inicio: zen, zen, royal: null };
     <Image class="wallpaper" src={team} alt="El equipo de Zen Solutions" />
     <div class="home">
       {
-        apps.map((app) => (
-          <button type="button" data-open-app={app.id}>
-            <span class:list={['icon', `icon-${app.id}`]}><Image src={app.icon} alt="" width={184} /></span>
-            {app.label}
+        clients.map(({ id, name, image }) => (
+          <button type="button" data-open-app={id}>
+            <span class="icon"><Image src={image} alt="" width={276} /></span>
+            {name}
           </button>
         ))
       }
     </div>
-    <div class="app app-zen" data-app-screen="zen" hidden>
-      <Image src={sushi} alt="Roll to Go" width={828} />
-      <Image src={lemon} alt="Lemon Plié" width={828} />
-      <Image src={four} alt="Four Studio" width={828} />
-    </div>
-    <div class="app app-royal" data-app-screen="royal" hidden>
-      <Image src={edl} alt="Libros interactivos del Colegio Royal en iPad" />
-    </div>
+    {
+      clients.map(({ id, name, image }) => (
+        <div class="app" data-app-screen={id} hidden>
+          <Image src={image} alt={name} />
+        </div>
+      ))
+    }
     <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
   </div>
 
   <div class="facts">
-    {
-      phoneViews.map((view) => (
-        <div class="col" data-view={view.id} hidden={view.id !== 'inicio'}>
-          <dl>
-            {view.facts.map((fact) => (
-              <div>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href={view.link.href}>{view.link.label}</a>
-        </div>
-      ))
-    }
+    <dl>
+      {
+        zenFacts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </Door>

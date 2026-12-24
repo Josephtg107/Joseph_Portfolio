@@ -8,8 +8,10 @@ import team from '../../assets/equipo.webp';
 import teracelLogo from '../../assets/teracel.webp';
 import vissiLogo from '../../assets/vissi.webp';
 import zenLogo from '../../assets/zen.webp';
+import { sizes, widths } from '../../data/images';
 import type { App, AppId } from '../../data/apps';
-import { me, passes, socials } from '../../data/content';
+import Blocks from '../Blocks.astro';
+import { passes } from '../../data/content';
 
 interface Props {
   app: App;
@@ -33,9 +35,6 @@ const chat = [
 
 const logo = logos[app.id];
 const cover = covers[app.id];
-/** Ancho real en pantalla: completo en teléfono, media columna en tableta. */
-const sizes = (full?: boolean) => (full ? '(min-width: 600px) 900px, 100vw' : '(min-width: 600px) 450px, 100vw');
-const widths = (image: ImageMetadata) => [480, 900, 1400].filter((w) => w < image.width).concat(Math.min(image.width, 1800));
 ---
 
 <section class={`page page-${app.id}`} aria-label={app.name} tabindex="-1" data-page={app.id} data-color={app.color}>
@@ -61,40 +60,5 @@ const widths = (image: ImageMetadata) => [480, 900, 1400].filter((w) => w < imag
     </div>
   </div>
 
-  <div class="below">
-    {
-      app.blocks.map((block) => {
-        if (block.kind === 'photo')
-          return (
-            <figure class:list={['shot', { full: block.full, bare: block.bare }]} data-reveal>
-              <Image src={block.image} alt={block.alt} widths={widths(block.image)} sizes={sizes(block.full)} />
-              {block.caption && <figcaption>{block.caption}</figcaption>}
-            </figure>
-          );
-        if (block.kind === 'gallery')
-          return (
-            <div class="gallery full">
-              {block.photos.map((photo) => (
-                <Image src={photo.image} alt={photo.alt} widths={widths(photo.image)} sizes="(min-width: 600px) 450px, 50vw" data-reveal />
-              ))}
-            </div>
-          );
-        return (
-          <div class="note" data-reveal>
-            <h3>{block.title}</h3>
-            {block.kind === 'text' ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>}
-          </div>
-        );
-      })
-    }
-    {
-      app.social && (
-        <div class="reach full" data-reveal>
-          <a class="write" href={`mailto:${me.email}`} data-write>Escríbeme</a>
-          {app.links.map((link) => <a href={link.href}>{link.label}</a>)}
-          {socials.map((link) => <a href={link.href}>{link.label}</a>)}
-        </div>
-      )
-    }
-  </div>
+  <Blocks app={app} />
 </section>

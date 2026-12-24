@@ -11,7 +11,7 @@ const nails = passes.find((p) => p.id === 'unas')!;
 const matcha = passes.find((p) => p.id === 'matcha')!;
 ---
 
-<Door id="vissi" label="Abrir Vissi">
+<Door id="vissi" label="Abrir Vissi" app="vissi">
   <Fragment slot="cover">
     <Image class="art art-a" src={nails.image} alt="" />
     <Image class="art art-b" src={matcha.image} alt="" />
@@ -20,7 +20,6 @@ const matcha = passes.find((p) => p.id === 'matcha')!;
     <Image class="mini" src={icon} alt="" width={200} />
   </Fragment>
 
-  <button class="close" type="button" data-close>Cerrar</button>
   <Image class="shop" src={shop} alt="Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería" />
   <div class="col text">
     <h2><Image class="wordmark" src={logo} alt="Vissi" /></h2>

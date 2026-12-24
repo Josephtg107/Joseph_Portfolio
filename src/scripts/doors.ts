@@ -2,11 +2,10 @@ import { all, handheld, must } from './dom';
 import type { Phone } from './phone';
 
 /**
- * El hash es la única fuente de verdad: #vissi abre una puerta y #royal abre
- * la de Zen con esa app. Así cada proyecto tiene enlace y funciona "atrás".
+ * El hash es la única fuente de verdad: #vissi abre una puerta y
+ * #zen-roll-to-go abre la de Zen con ese cliente. Así cada proyecto tiene enlace y funciona "atrás".
  */
 const HOME = 'ted';
-const APPS_IN_ZEN = new Set(['royal']);
 
 interface Route {
   door: string;
@@ -16,16 +15,18 @@ interface Route {
 export function initDoors(phone: Phone): void {
   const root = must('[data-doors]');
   const doors = new Map(all('[data-door]', root).map((el) => [el.dataset.door!, el]));
+  const clients = new Set(all('[data-open-app]', root).map((el) => el.dataset.openApp));
   let current = HOME;
 
   const parse = (): Route => {
     const id = location.hash.slice(1);
-    if (APPS_IN_ZEN.has(id)) return { door: 'zen', app: id };
-    if (id === 'zen-clientes') return { door: 'zen', app: 'zen' };
+    if (id.startsWith('zen-')) return { door: 'zen', app: clients.has(id) ? id : null };
     return { door: doors.has(id) ? id : HOME, app: null };
   };
 
   const render = (moveFocus: boolean) => {
+    // El formulario se abre encima; la puerta de atrás se queda como está.
+    if (location.hash === '#contacto') return;
     const { door, app } = parse();
     const changed = door !== current;
     const previous = current;
@@ -38,6 +39,7 @@ export function initDoors(phone: Phone): void {
       must('.cover', el).setAttribute('aria-expanded', String(open));
     }
     phone.show(app);
+    if (changed) must('.panel', doors.get(door)!).scrollTop = 0;
 
     if (!changed || !moveFocus) return;
     const target = door === HOME ? must('.cover', doors.get(previous)!) : must('.panel', doors.get(door)!);
@@ -53,13 +55,13 @@ export function initDoors(phone: Phone): void {
 
   for (const [id, el] of doors) must('.cover', el).addEventListener('click', () => go(id));
   for (const button of all('[data-close]', root)) button.addEventListener('click', () => go(HOME));
-  phone.onOpen((app) => go(app === 'zen' ? 'zen-clientes' : app));
+  phone.onOpen((app) => go(app));
   phone.onHome(() => go('zen'));
 
   handheld.addEventListener('change', () => render(false));
   addEventListener('popstate', () => render(true));
   addEventListener('keydown', (event) => {
-    if (handheld.matches || event.key !== 'Escape' || current === HOME) return;
+    if (handheld.matches || event.key !== 'Escape' || current === HOME || location.hash === '#contacto') return;
     go(parse().app ? 'zen' : HOME);
   });
 

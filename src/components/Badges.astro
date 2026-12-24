@@ -1,61 +1,13 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
-import chip from '../assets/chip.webp';
-import coffee from '../assets/pase-cafe.webp';
-import hybridge from '../assets/hybridge.webp';
-import royal from '../assets/edl.webp';
-import team from '../assets/equipo.webp';
-import ted from '../assets/ted.webp';
-import teracelLogo from '../assets/teracel.webp';
-import vissiLogo from '../assets/vissi.webp';
-import zenLogo from '../assets/zen.webp';
-import { badges, degree, languages, me, socials, studies, tools, type BadgeId } from '../data/content';
-
-const art: Record<BadgeId, { photo: ImageMetadata; logo?: ImageMetadata }> = {
-  royal: { photo: royal },
-  zen: { photo: team, logo: zenLogo },
-  ted: { photo: ted },
-  vissi: { photo: coffee, logo: vissiLogo },
-  teracel: { photo: chip, logo: teracelLogo },
-  hybridge: { photo: hybridge },
-};
+import { degree, languages, me, socials, studies, tools } from '../data/content';
+import BadgeRail from './BadgeRail.astro';
 ---
 
 <section class="badges" aria-label="Experiencia">
-  <ul class="rail" data-rail>
-    {
-      badges.map((badge) => {
-        const { photo, logo } = art[badge.id];
-        return (
-          <li class={`badge badge-${badge.id}`} data-badge>
-            <div class="strap" aria-hidden="true">
-              <span>{Array(4).fill(badge.name).join('\u2003')}</span>
-            </div>
-            <div class="clip" />
-            <div class="card">
-              <div class="flip">
-                <div class="face front" aria-hidden="true">
-                  <Image class="photo" src={photo} alt="" width={620} />
-                  {logo ? <Image class="mark" src={logo} alt="" width={400} /> : <span class="title">{badge.name}</span>}
-                </div>
-                <div class="face back">
-                  <h2>{badge.name}</h2>
-                  <p>{badge.role}</p>
-                  <p>{badge.what}</p>
-                  <p class="when">{badge.when}</p>
-                </div>
-              </div>
-              <button type="button" aria-pressed="false" aria-label={`Voltear gafete: ${badge.name}`} />
-            </div>
-          </li>
-        );
-      })
-    }
-  </ul>
+  <BadgeRail />
 
   <footer class="contact">
-    <a class="mail" href={`mailto:${me.email}`}>{me.email}</a>
+    <a class="mail" href={`mailto:${me.email}`} data-write>{me.email}</a>
     <div>
       <p>{tools} {languages}</p>
       <p>{degree.name} en {degree.from}, en curso.</p>

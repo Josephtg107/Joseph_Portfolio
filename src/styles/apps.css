@@ -90,6 +90,15 @@
 .reach { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
 .reach .write { flex: 1 0 100%; max-width: 420px; margin-bottom: 8px; padding: 16px; border-radius: 28px; background: var(--accent); color: var(--on-accent); text-align: center; text-decoration: none; }
 
+/* Gafetes: la misma pieza que en escritorio, colgada en dos columnas. */
+.page-gafetes { --bg: #c9d500; --fg: var(--ink); padding: 34px 6vw 110px; }
+.page-gafetes h2 { font-size: min(19vw, 110px); }
+.page-gafetes > p { margin: 8px 0 22px; }
+.page-gafetes .rail { --b: calc((88vw - 20px) / 2 / 236); display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; height: auto; padding: 0; }
+.page-gafetes .badge { --strap: 60; }
+.page-gafetes .badge:nth-child(even) { --strap: 96; }
+.page-gafetes .strap { font-size: 0; }
+
 .bar { position: absolute; right: 14px; bottom: 14px; left: 14px; z-index: 2; display: flex; max-width: 520px; margin: 0 auto; padding: 7px 6px; border-radius: 26px; background: var(--ink); color: #fff; }
 .bar button { display: grid; flex: 1; min-width: 0; height: 48px; place-items: center; }
 .bar button:focus-visible { outline-offset: -3px; }
@@ -113,6 +122,7 @@
   .shot.full { margin: 0; }
   .shot.full img { border-radius: 28px; }
   .shot.full figcaption { padding-inline: 0; }
+  .page-gafetes .rail { --b: min(1.1px, calc((88vw - 80px) / 3 / 236)); grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .gallery { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
   .gallery img { height: 100%; object-fit: cover; object-position: 50% 0; }
   .note { align-self: start; }

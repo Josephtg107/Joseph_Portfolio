@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const ORDER = ['vissi', 'teracel', 'zen', 'royal', 'hybridge', 'ia'] as const;
+const ORDER = ['vissi', 'teracel', 'zen', 'royal', 'hybridge', 'ia', 'gafetes'] as const;
 const app = (page: Page, id: string) => page.locator(`[data-page="${id}"]`);
 const tile = (page: Page, name: string) => page.locator('[data-tile]', { hasText: name });
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -66,12 +66,22 @@ test('abrir, deslizar y regresar', async ({ page }) => {
 });
 
 test('un enlace directo abre su app, y la casa la cierra', async ({ page }) => {
-  await page.goto('/#zen-clientes');
+  await page.goto('/#zen-roll-to-go');
   await expect(app(page, 'zen')).toBeInViewport({ ratio: 0.99 });
   await page.getByRole('button', { name: 'Volver al inicio' }).tap();
   await expect(page.locator('[data-apps]')).toBeHidden();
   await expect(tile(page, 'Zen Solutions')).toBeFocused();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test('los gafetes se abren desde su botón y se voltean', async ({ page }) => {
+  await page.goto('/');
+  await tile(page, 'Gafetes').tap();
+  await expect(page).toHaveURL(/#gafetes$/);
+  const badge = app(page, 'gafetes').locator('.badge-hybridge');
+  await badge.getByRole('button').tap();
+  await expect(badge).toHaveAttribute('data-flipped', '');
+  await expect(badge.getByRole('heading', { name: 'Hybridge' })).toBeInViewport();
 });
 
 test('al girar se queda en la misma app', async ({ page }) => {

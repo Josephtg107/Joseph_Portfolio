@@ -1,5 +1,5 @@
 /* El formulario. En teléfono ocupa la pantalla; en tableta es una tarjeta. */
-.contact-sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; background: #0c4a36; color: #fff; }
+.contact-sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; background: var(--green); color: #fff; }
 .contact-sheet[open] { animation: rise 0.45s var(--spring); }
 .contact-sheet::backdrop { background: rgb(6 30 22 / 0.6); }
 .sheet { position: relative; padding: 24px 20px 32px; }

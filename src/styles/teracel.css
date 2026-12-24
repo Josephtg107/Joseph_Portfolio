@@ -1,4 +1,5 @@
 .teracel { background: #12040f; }
+.teracel > .panel { background: #4a0b82; color: #fff; }
 .teracel .cover > .fill { object-position: 60% 0; }
 .teracel .chip-art { top: calc(var(--u) * 250); width: calc(var(--u) * 300); translate: -50% 0; }
 

@@ -54,47 +54,28 @@ export interface Fact {
 }
 
 export interface PhoneView {
-  id: 'inicio' | 'zen' | 'royal';
+  /** También es el hash de su enlace directo. */
+  id: 'inicio' | 'zen-roll-to-go' | 'zen-lemon-plie' | 'zen-four-studio';
   name: string;
   text: string;
-  facts: Fact[];
-  link: { href: string; label: string };
 }
 
-const zenFacts: Fact[] = [
+export const zenFacts: Fact[] = [
   { label: 'Desde', value: '2024' },
   { label: 'Rol', value: 'Cofundador, desarrollo' },
   { label: 'Hecho con', value: 'n8n, PostgreSQL, OpenRouter' },
 ];
-const github = { href: me.github, label: 'Ver en GitHub' };
 
-/** Lo que se lee a los lados del teléfono según la app abierta. */
+/** Lo que se lee junto al teléfono según el cliente abierto. */
 export const phoneViews: PhoneView[] = [
   {
     id: 'inicio',
     name: 'Zen Solutions',
-    text: 'La agencia que cofundé. Dirijo el desarrollo: sitios, apps y una automatización con IA que procesa documentos para un despacho legal.',
-    facts: zenFacts,
-    link: github,
+    text: 'La agencia que cofundé. Dirijo el desarrollo: sitios, apps y una automatización con IA que procesa documentos para un despacho legal. Abre un cliente en el teléfono.',
   },
-  {
-    id: 'zen',
-    name: 'Zen Solutions',
-    text: 'Trabajo que hicimos para clientes: Roll to Go, Lemon Plié y Four Studio.',
-    facts: zenFacts,
-    link: github,
-  },
-  {
-    id: 'royal',
-    name: 'Colegio Royal',
-    text: 'Cinco años como desarrollador iOS principal. Libros interactivos en iPad y un bot de WhatsApp que atiende a los papás.',
-    facts: [
-      { label: 'De', value: '2020 a 2025' },
-      { label: 'Rol', value: 'Desarrollador iOS principal' },
-      { label: 'Hecho con', value: 'Swift, API de WhatsApp' },
-    ],
-    link: { href: me.linkedin, label: 'Ver en LinkedIn' },
-  },
+  { id: 'zen-roll-to-go', name: 'Roll to Go', text: 'Cliente de Zen Solutions.' },
+  { id: 'zen-lemon-plie', name: 'Lemon Plié', text: 'Cliente de Zen Solutions.' },
+  { id: 'zen-four-studio', name: 'Four Studio', text: 'Cliente de Zen Solutions.' },
 ];
 
 export const supportSteps = [

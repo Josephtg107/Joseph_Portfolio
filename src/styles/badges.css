@@ -12,13 +12,12 @@
   -webkit-user-select: none;
 }
 .badge-zen { --strap: 170; --color: #7d5a8a; }
-.badge-ted { --strap: 270; --color: var(--orange); }
+.badge-ted { --strap: 270; --color: var(--green); }
 .badge-vissi { --strap: 190; --color: #4a2bff; }
 .badge-teracel { --strap: 245; --color: #12040f; }
 .badge-hybridge { --strap: 200; --color: #0c2d83; }
 
 .strap { display: grid; width: calc(var(--b) * 40); height: calc(var(--b) * var(--strap)); margin: 0 auto; overflow: hidden; place-items: center; background: var(--color); color: #fff; font-size: calc(var(--b) * 16); font-weight: 700; white-space: nowrap; }
-.badge-ted .strap { color: var(--ink); }
 .strap span { writing-mode: vertical-rl; }
 .clip { position: relative; z-index: 2; width: calc(var(--b) * 58); height: calc(var(--b) * 34); margin: calc(var(--b) * -2) auto calc(var(--b) * -14); border-radius: calc(var(--b) * 9); background: #2a2324; }
 
@@ -39,8 +38,8 @@
 .badge-zen { --fade: #d3bfd8; }
 .badge-zen .photo { object-position: 67% 0; }
 .badge-ted .photo { top: calc(var(--b) * 34); object-position: 50% 0; }
-.badge-ted .front::before { background: linear-gradient(to top, var(--orange) 25%, transparent 48%); }
-.badge-ted .title { color: var(--ink); font-size: calc(var(--b) * 43); white-space: nowrap; }
+.badge-ted .front::before { background: linear-gradient(to top, var(--green) 25%, transparent 48%); }
+.badge-ted .title { font-size: calc(var(--b) * 43); white-space: nowrap; }
 .badge-vissi .photo { object-position: 50% 0; }
 .badge-vissi .mark { filter: brightness(0) invert(1); }
 .badge-teracel .photo { top: calc(var(--b) * -24); left: 7%; width: 86%; object-fit: contain; }

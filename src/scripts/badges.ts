@@ -25,7 +25,10 @@ const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit,
 
 /** Cada gafete es un péndulo: se voltea al tocarlo y se jala con el mouse. */
 export function initBadges(): void {
-  const rail = must('[data-rail]');
+  for (const rail of all('[data-rail]')) hang(rail);
+}
+
+function hang(rail: HTMLElement): void {
   const still = reducedMotion();
   const bodies: Pendulum[] = all('[data-badge]', rail).map((el) => ({ el, angle: 0, speed: 0 }));
   let drag: Drag | null = null;

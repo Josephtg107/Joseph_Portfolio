@@ -15,7 +15,7 @@ test.afterEach(() => expect(problems).toEqual([]));
 test('cada puerta abre, sin desbordar ni romper imágenes', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
   await page.goto('/');
-  for (const [name, id] of [['Vissi', 'vissi'], ['Teracel', 'teracel'], ['Zen Solutions', 'zen'], ['Hybridge', 'hybridge'], ['IA', 'ia']] as const) {
+  for (const [name, id] of [['Vissi', 'vissi'], ['Teracel', 'teracel'], ['Zen Solutions', 'zen'], ['Colegio Royal', 'royal'], ['Hybridge', 'hybridge'], ['IA', 'ia']] as const) {
     await open(page, name);
     await expect(door(page, id)).toHaveAttribute('data-open', 'yes');
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
@@ -48,14 +48,14 @@ test('el teléfono abre apps, y atrás y Escape regresan', async ({ page, isMobi
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
   await page.goto('/');
   await open(page, 'Zen Solutions');
-  await page.getByRole('button', { name: 'Royal', exact: true }).click();
-  await expect(page).toHaveURL(/#royal$/);
-  await expect(door(page, 'zen').getByRole('heading', { name: 'Colegio Royal' })).toBeVisible();
+  await page.getByRole('button', { name: 'Roll to Go', exact: true }).click();
+  await expect(page).toHaveURL(/#zen-roll-to-go$/);
+  await expect(door(page, 'zen').getByRole('heading', { name: 'Roll to Go' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Volver al inicio', exact: true }).last()).toBeFocused();
   await page.goBack();
   await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'inicio');
-  await page.getByRole('button', { name: 'Zen', exact: true }).click();
-  await expect(door(page, 'zen').getByAltText('Lemon Plié')).toBeVisible();
+  await page.getByRole('button', { name: 'Lemon Plié', exact: true }).click();
+  await expect(door(page, 'zen').getByAltText('Lemon Plié', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'inicio');
   await page.keyboard.press('Escape');
@@ -66,9 +66,29 @@ test('el teléfono abre apps, y atrás y Escape regresan', async ({ page, isMobi
 test('un enlace directo abre su proyecto', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
   await page.goto('/#royal');
-  await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'royal');
-  await expect(page.locator('[data-phone]')).toBeInViewport();
-  await expect(door(page, 'zen').getByAltText('Libros interactivos del Colegio Royal en iPad')).toBeVisible();
+  await expect(door(page, 'royal').getByRole('heading', { name: 'Colegio Royal' })).toBeInViewport();
+  await page.goto('/#zen-four-studio');
+  await expect(page.locator('[data-phone]')).toHaveAttribute('data-app', 'zen-four-studio');
+});
+
+test('cada puerta baja a la misma información que en celular', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
+  await page.goto('/#royal');
+  const more = door(page, 'royal').getByRole('heading', { name: 'De 600 a 1,200 usuarios' });
+  await more.scrollIntoViewIfNeeded();
+  await expect(more).toBeInViewport();
+  await expect(door(page, 'royal').getByRole('button', { name: 'Cerrar' })).toBeInViewport();
+});
+
+test('el formulario se abre encima de la puerta y la deja igual', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en celular: ver handheld.spec.ts');
+  await page.goto('/#teracel');
+  await door(page, 'teracel').getByRole('link', { name: 'Escríbeme' }).click();
+  await expect(page.getByLabel('Tu nombre')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toBeHidden();
+  await expect(door(page, 'teracel')).toHaveAttribute('data-open', 'yes');
+  await expect(page).toHaveURL(/#teracel$/);
 });
 
 test('la demo de IA termina donde dice', async ({ page, isMobile }) => {
@@ -112,13 +132,13 @@ test('llegan los encabezados de seguridad', async ({ request }) => {
 });
 
 test('los gafetes se voltean con el teclado', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'en celular no hay gafetes');
+  test.skip(isMobile, 'en celular: ver handheld.spec.ts');
   await page.goto('/');
   const button = page.getByRole('button', { name: 'Voltear gafete: Ted García' });
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.badge-ted')).toHaveAttribute('data-flipped', '');
+  await expect(page.locator('.desktop .badge-ted')).toHaveAttribute('data-flipped', '');
   await page.keyboard.press('Enter');
   await expect(button).toHaveAttribute('aria-pressed', 'false');
 });
@@ -126,7 +146,7 @@ test('los gafetes se voltean con el teclado', async ({ page, isMobile }) => {
 test('jalar un gafete lo mece sin voltearlo', async ({ page, isMobile }) => {
   test.skip(isMobile, 'jalar es sólo con mouse');
   await page.goto('/');
-  const badge = page.locator('.badge-vissi');
+  const badge = page.locator('.desktop .badge-vissi');
   await badge.scrollIntoViewIfNeeded();
   const box = (await badge.locator('.card').boundingBox())!;
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
@@ -149,6 +169,6 @@ test('con movimiento reducido no hay nada escondido ni meciéndose', async ({ pa
     return;
   }
   await expect(page.locator('.teracel .text')).toHaveCSS('opacity', '1');
-  await page.locator('.badge-ted').scrollIntoViewIfNeeded();
-  await expect(page.locator('.badge-ted')).toHaveCSS('transform', 'none');
+  await page.locator('.desktop .badge-ted').scrollIntoViewIfNeeded();
+  await expect(page.locator('.desktop .badge-ted')).toHaveCSS('transform', 'none');
 });

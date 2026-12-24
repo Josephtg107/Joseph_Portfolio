@@ -23,7 +23,7 @@ npm run dev
 - `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los cursos aparecen en cuanto `studies` tenga algo.
 - `src/components/`: una puerta por archivo, montadas sobre `Door.astro`.
 - `src/scripts/`: un módulo por interacción. `doors.ts` usa el hash de la URL como estado, así que `/#vissi` o `/#royal` son enlaces directos y el botón "atrás" funciona.
-- `src/components/handheld/`: la versión de celular y tableta, una pantalla de inicio con seis apps que se deslizan de lado y bajan. Su contenido está en `src/data/apps.ts` y su lógica en `src/scripts/apps.ts`. La condición de pantalla vive en `dom.ts` y en `handheld.css`; si cambia una, cambia la otra.
+- `src/components/handheld/`: la versión de celular y tableta, una pantalla de inicio con seis proyectos y los gafetes, que se deslizan de lado y bajan. La información de cada proyecto está en `src/data/apps.ts` y sale igual en las dos versiones con `Blocks.astro`; su lógica está en `src/scripts/apps.ts`. La condición de pantalla vive en `dom.ts` y en `handheld.css`; si cambia una, cambia la otra.
 - `worker/`: recibe el formulario en `/api/contacto` y lo manda con Resend. Las reglas de validación están en `src/data/message.ts` y las usan la página y el Worker.
 - `src/styles/`: una hoja por puerta. Las medidas usan `--u`, un píxel del diseño de 1440 x 900 escalado a la ventana.
 - `public/_headers`: CSP y caché. Si agregas un servicio externo, hay que permitirlo aquí.

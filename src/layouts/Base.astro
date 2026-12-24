@@ -8,10 +8,8 @@ import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-lat
 interface Props {
   title: string;
   description: string;
-  /** Color de la barra del navegador en el teléfono. */
-  themeColor?: string;
 }
-const { title, description, themeColor = '#ff4f2e' } = Astro.props;
+const { title, description } = Astro.props;
 const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -22,7 +20,7 @@ const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={themeColor} />
+    <meta name="theme-color" content="#0c4a36" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={bigShoulders} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />

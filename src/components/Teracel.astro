@@ -7,7 +7,7 @@ import mono from '../assets/teracel-mono.webp';
 import Door from './Door.astro';
 ---
 
-<Door id="teracel" label="Abrir Teracel">
+<Door id="teracel" label="Abrir Teracel" app="teracel">
   <Fragment slot="cover">
     <Image class="fill" src={background} alt="" />
     <Image class="art chip-art" src={chip} alt="" />
@@ -16,7 +16,6 @@ import Door from './Door.astro';
   </Fragment>
 
   <Image class="fill" src={background} alt="" />
-  <button class="close" type="button" data-close>Cerrar</button>
   <div class="chip" data-tilt><Image src={chip} alt="Chip dorado con el monograma de Teracel" /></div>
   <div class="col text">
     <h2><Image class="wordmark" src={logo} alt="Teracel" /></h2>

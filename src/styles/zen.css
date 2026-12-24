@@ -2,8 +2,7 @@
 .zen .cover > .fill { object-position: 67% 0; }
 .zen .cover > .fade { background: linear-gradient(to top, #c9b5cf 55%, transparent); }
 
-.zen > .panel { --p: calc(var(--u) * 0.93); --side: calc(50% - var(--p) * 220 - var(--u) * 78); background: #cdb2d3; color: #111216; }
-.zen > .panel[data-app='royal'] { background: #0b2459; color: #fff; }
+.zen > .panel { --p: calc(var(--u) * 0.86); --side: calc(50% - var(--p) * 220 - var(--u) * 78); background: #cdb2d3; color: #111216; }
 
 .about { bottom: calc(var(--u) * 40); left: calc(var(--u) * 44); width: var(--side); }
 .about h2 { font-size: calc(var(--u) * 92); }
@@ -31,17 +30,12 @@
 .island { top: calc(var(--p) * 14); left: 50%; z-index: 9; width: calc(var(--p) * 118); height: calc(var(--p) * 34); border-radius: 99px; background: var(--black); translate: -50% 0; }
 .wallpaper { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 0; }
 .home { top: calc(var(--p) * 680); right: calc(var(--p) * 22); left: calc(var(--p) * 22); z-index: 2; display: flex; justify-content: space-around; }
-.home button { display: flex; flex-direction: column; gap: calc(var(--p) * 8); align-items: center; font-size: max(14px, calc(var(--p) * 18)); font-weight: 700; transition: scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.home button { display: flex; flex-direction: column; gap: calc(var(--p) * 8); align-items: center; font-size: max(13px, calc(var(--p) * 17)); font-weight: 700; transition: scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
 .home button:hover { scale: 1.1; }
 .icon { display: grid; width: calc(var(--p) * 92); height: calc(var(--p) * 92); overflow: hidden; place-items: center; border-radius: calc(var(--p) * 23); box-shadow: 0 8px 16px rgb(0 0 0 / 0.3); }
-.icon img { width: 78%; }
-.icon-zen { background: #fff; }
-.icon-royal img { width: 100%; height: 100%; object-fit: cover; }
+.icon img, .app img { width: 100%; height: 100%; object-fit: cover; }
 
 .app { inset: 0; z-index: 5; overflow: hidden; background: #fff; transform-origin: var(--from-x, 50%) var(--from-y, 75%); animation: app-open 0.5s var(--spring); }
 @keyframes app-open { from { scale: 0.2; border-radius: calc(var(--p) * 120); opacity: 0.2; } }
-.app-zen { display: grid; grid-template-rows: 35fr 29fr 36fr; }
-.app-zen img, .app-royal img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.app-royal img { object-position: 62% 50%; }
 .phone-home { top: calc(var(--p) * 806); left: 50%; z-index: 8; min-height: 48px; padding: 0 24px; border-radius: 26px; background: var(--black); font-size: 1rem; font-weight: 700; white-space: nowrap; translate: -50% 0; }
 .phone-home:focus-visible { border-radius: 26px; }

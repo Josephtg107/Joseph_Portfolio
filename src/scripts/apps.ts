@@ -2,8 +2,6 @@ import type { Contact } from './contact';
 import { all, handheld, must, reducedMotion } from './dom';
 
 const CONTACT = 'contacto';
-/** Nombres que en escritorio llevan a otra parte de la misma puerta. */
-const ALIASES: Record<string, string> = { 'zen-clientes': 'zen' };
 
 /**
  * La pantalla de inicio de celular y tableta. El hash manda, igual que en
@@ -93,9 +91,9 @@ export function initApps(contact: Contact): void {
 
   const render = (moveFocus: boolean) => {
     const hash = location.hash.slice(1);
-    contact.show(hash === CONTACT && handheld.matches);
+    contact.show(hash === CONTACT);
     if (hash === CONTACT) return;
-    const index = ids.indexOf(ALIASES[hash] ?? hash);
+    const index = ids.indexOf(hash.startsWith('zen-') ? 'zen' : hash);
     if (index < 0) hide(moveFocus);
     else show(index, moveFocus);
   };
@@ -120,7 +118,7 @@ export function initApps(contact: Contact): void {
     }),
   );
   must('[data-close-app]', screen).addEventListener('click', leave);
-  for (const link of all('[data-write]', root))
+  for (const link of all('[data-write]'))
     link.addEventListener('click', (event) => {
       event.preventDefault();
       go(CONTACT);
