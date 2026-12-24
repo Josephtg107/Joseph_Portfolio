@@ -20,7 +20,7 @@ npm run dev
 
 ## Dónde está cada cosa
 
-- `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los estudios aparecen en cuanto `studies` tenga algo.
+- `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los cursos aparecen en cuanto `studies` tenga algo.
 - `src/components/`: una puerta por archivo, montadas sobre `Door.astro`.
 - `src/scripts/`: un módulo por interacción. `doors.ts` usa el hash de la URL como estado, así que `/#vissi` o `/#keepup` son enlaces directos y el botón "atrás" funciona.
 - En celular y tableta no hay puertas: `tour.ts` y `tour.css` dejan todo abierto y el scroll avanza tarjetas, apps, mensajes y gafetes. Con el teléfono acostado regresan las puertas.

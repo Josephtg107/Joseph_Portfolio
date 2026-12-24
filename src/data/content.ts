@@ -155,6 +155,9 @@ export const badges: Badge[] = [
 export const tools =
   'Claude, Codex, MCP, Gemini, OpenRouter y n8n. Next.js, Node, PostgreSQL y Stripe. Swift, SwiftUI y Firebase.';
 
+/** La carrera, que también sale en la portada. */
+export const degree = { name: 'Ingeniería en Inteligencia Artificial', from: 'Hybridge' };
+
 /** Cursos y certificados. Mientras esté vacío, no se muestran. */
 export const studies: { name: string; from: string; href?: string }[] = [];
 
