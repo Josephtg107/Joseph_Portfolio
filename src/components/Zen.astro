@@ -5,14 +5,16 @@ import lemon from '../assets/lemon.webp';
 import sushi from '../assets/sushi.webp';
 import team from '../assets/equipo.webp';
 import zen from '../assets/zen.webp';
-import { phoneViews, zenFacts } from '../data/content';
+import { site } from '../data/site';
 import Door from './Door.astro';
+
+const { t, phoneViews, zenFacts } = site(Astro.currentLocale);
 
 const images = { 'zen-roll-to-go': sushi, 'zen-lemon-plie': lemon, 'zen-four-studio': four };
 const clients = phoneViews.flatMap((v) => (v.id === 'inicio' ? [] : [{ id: v.id, name: v.name, image: images[v.id] }]));
 ---
 
-<Door id="zen" label="Abrir Zen Solutions" app="zen">
+<Door id="zen" label={t('Abrir Zen Solutions', 'Open Zen Solutions')} app="zen">
   <Fragment slot="cover">
     <Image class="fill" src={team} alt="" />
     <span class="fade"></span>
@@ -34,7 +36,7 @@ const clients = phoneViews.flatMap((v) => (v.id === 'inicio' ? [] : [{ id: v.id,
 
   <div class="phone" data-phone data-app="inicio">
     <div class="island"></div>
-    <Image class="wallpaper" src={team} alt="El equipo de Zen Solutions" />
+    <Image class="wallpaper" src={team} alt={t('El equipo de Zen Solutions', 'The Zen Solutions team')} />
     <div class="home">
       {
         clients.map(({ id, name, image }) => (
@@ -52,7 +54,7 @@ const clients = phoneViews.flatMap((v) => (v.id === 'inicio' ? [] : [{ id: v.id,
         </div>
       ))
     }
-    <button class="phone-home" type="button" data-phone-home hidden>Volver al inicio</button>
+    <button class="phone-home" type="button" data-phone-home hidden>{t('Volver al inicio', 'Back to home')}</button>
   </div>
 
   <div class="facts">

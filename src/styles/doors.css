@@ -108,4 +108,7 @@
 .ted h1 { top: calc(var(--u) * 44); left: calc(var(--u) * 44); font-size: calc(var(--u) * 150); }
 .intro { bottom: calc(var(--u) * 36); left: calc(var(--u) * 44); width: calc(var(--u) * 285); }
 .lead { font-size: 1.3em; font-weight: 700; line-height: 1.15; }
-.intro > .write { padding: 12px 26px; border-radius: 28px; background: #fff; color: var(--ink); text-decoration: none; }
+/* Escribirle y cambiar de idioma. */
+.actions { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.actions > .lang { padding: 12px 0; }
+.actions > .write { padding: 12px 26px; border-radius: 28px; background: #fff; color: var(--ink); text-decoration: none; }

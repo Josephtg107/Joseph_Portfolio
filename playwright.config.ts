@@ -8,6 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   use: {
+    locale: 'es-MX',
     baseURL: 'http://127.0.0.1:8788',
     launchOptions: existsSync(preinstalled) ? { executablePath: preinstalled } : {},
   },

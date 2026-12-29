@@ -22,4 +22,5 @@
 @media (min-width: 600px) and (min-height: 561px) {
   .contact-sheet { width: 540px; height: fit-content; max-height: calc(100dvh - 40px); margin: auto; border-radius: 40px; }
   .sheet { padding: 32px 36px 36px; }
+  .sheet h2 { font-size: 76px; }
 }

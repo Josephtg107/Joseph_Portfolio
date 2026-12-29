@@ -74,6 +74,8 @@ test('un enlace directo abre su proyecto', async ({ page, isMobile }) => {
 test('cada puerta baja a la misma información que en celular', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
   await page.goto('/#royal');
+  // La puerta entra subiendo: hasta que llega, buscar el texto movería la página entera.
+  await expect.poll(async () => (await door(page, 'royal').boundingBox())?.y).toBe(0);
   const more = door(page, 'royal').getByRole('heading', { name: 'De 600 a 1,200 usuarios' });
   await more.scrollIntoViewIfNeeded();
   await expect(more).toBeInViewport();
@@ -121,7 +123,7 @@ test.describe('sin JavaScript', () => {
 test('una dirección inexistente responde 404', async ({ page }) => {
   const response = await page.goto('/no-existe');
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole('heading', { name: 'Esta puerta no existe' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'This door doesn’t exist' })).toBeVisible();
   problems = problems.filter((p) => !p.includes('404'));
 });
 

@@ -7,10 +7,14 @@ import hybridge from '../../assets/hybridge.webp';
 import team from '../../assets/equipo.webp';
 import ted from '../../assets/ted.webp';
 import vissi from '../../assets/vissi.webp';
-import { apps, type AppId } from '../../data/apps';
-import { me, passes } from '../../data/content';
+import type { AppId } from '../../data/apps';
+import { me } from '../../data/content';
+import { site } from '../../data/site';
+import LangLink from '../LangLink.astro';
 import BadgeRail from '../BadgeRail.astro';
 import AppPage from './AppPage.astro';
+
+const { t, apps, passes } = site(Astro.currentLocale);
 
 /** La imagen de cada ícono. IA no tiene: son tres puntos que escriben. */
 const icons: Partial<Record<AppId, ImageMetadata>> = { teracel: chip, zen: team, royal: edl, hybridge };
@@ -22,8 +26,9 @@ const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id
   <main class="start" data-home>
     <header class="top">
       <h1 aria-label={me.name}><span>Ted</span> <span>García</span></h1>
-      <Image class="me" src={ted} alt="Ted García de brazos cruzados" width={938} loading="eager" fetchpriority="high" />
-      <p>{me.role}. Diseño, programo y saco productos.</p>
+      <Image class="me" src={ted} alt={t('Ted García de brazos cruzados', 'Ted García with his arms crossed')} width={938} loading="eager" fetchpriority="high" />
+      <p>{me.role}. {t('Diseño, programo y saco productos.', 'I design, build and ship products.')}</p>
+      <LangLink />
     </header>
 
     <div class="tiles">
@@ -47,12 +52,12 @@ const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id
           <span class="mini-strap"></span>
           <span class="mini-badge"><Image src={ted} alt="" width={280} loading="eager" /></span>
         </span>
-        Gafetes
+        {t('Gafetes', 'Badges')}
       </button>
     </div>
 
-    <nav class="dock" aria-label="Contacto">
-      <a href={`mailto:${me.email}`} data-write>Escríbeme</a>
+    <nav class="dock" aria-label={t('Contacto', 'Contact')}>
+      <a href={`mailto:${me.email}`} data-write>{t('Escríbeme', 'Contact me')}</a>
       <a href={me.linkedin}>LinkedIn</a>
       <a href={me.github}>GitHub</a>
       <a href={me.linktree}>Linktree</a>
@@ -62,14 +67,14 @@ const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id
   <div class="apps" data-apps>
     <div class="rail-apps" data-rail-apps>
       {apps.map((app) => <AppPage app={app} />)}
-      <section class="page page-gafetes" aria-label="Gafetes" tabindex="-1" data-page="gafetes" data-color="#c9d500">
-        <h2>Mis gafetes</h2>
-        <p>Toca uno para voltearlo.</p>
+      <section class="page page-gafetes" aria-label={t('Gafetes', 'Badges')} tabindex="-1" data-page="gafetes" data-color="#c9d500">
+        <h2>{t('Mis gafetes', 'My badges')}</h2>
+        <p>{t('Toca uno para voltearlo.', 'Tap one to flip it.')}</p>
         <BadgeRail />
       </section>
     </div>
-    <nav class="bar" aria-label="Proyectos">
-      <button type="button" aria-label="Volver al inicio" data-close-app>
+    <nav class="bar" aria-label={t('Proyectos', 'Projects')}>
+      <button type="button" aria-label={t('Volver al inicio', 'Back to home')} data-close-app>
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.500" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
         </svg>
@@ -86,7 +91,7 @@ const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id
           );
         })
       }
-      <button type="button" aria-label="Gafetes" data-tab>
+      <button type="button" aria-label={t('Gafetes', 'Badges')} data-tab>
         <span class="tab tab-gafetes"><span class="mini-badge"><Image src={ted} alt="" width={140} loading="eager" /></span></span>
       </button>
     </nav>

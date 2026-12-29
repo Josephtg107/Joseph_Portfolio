@@ -11,7 +11,9 @@ import zenLogo from '../../assets/zen.webp';
 import { sizes, widths } from '../../data/images';
 import type { App, AppId } from '../../data/apps';
 import Blocks from '../Blocks.astro';
-import { passes } from '../../data/content';
+import { site } from '../../data/site';
+
+const { t, passes } = site(Astro.currentLocale);
 
 interface Props {
   app: App;
@@ -20,17 +22,17 @@ const { app } = Astro.props;
 
 const logos: Partial<Record<AppId, ImageMetadata>> = { vissi: vissiLogo, teracel: teracelLogo, zen: zenLogo };
 const covers: Partial<Record<AppId, { image: ImageMetadata; alt: string }>> = {
-  teracel: { image: chip, alt: 'Chip dorado de Teracel' },
-  zen: { image: team, alt: 'Ted con su equipo en Zen Solutions' },
-  royal: { image: edl, alt: 'Libros interactivos del Colegio Royal en iPad' },
-  hybridge: { image: hybridge, alt: 'Escudo de Hybridge' },
+  teracel: { image: chip, alt: t('Chip dorado de Teracel', 'Teracel’s gold chip') },
+  zen: { image: team, alt: t('Ted con su equipo en Zen Solutions', 'Ted with the Zen Solutions team') },
+  royal: { image: edl, alt: t('Libros interactivos del Colegio Royal en iPad', 'Colegio Royal’s interactive books on iPad') },
+  hybridge: { image: hybridge, alt: t('Escudo de Hybridge', 'Hybridge crest') },
 };
 const fan = ['barber', 'matcha', 'cafe'].map((id) => passes.find((p) => p.id === id)!);
 const chat = [
-  '¿Cómo agrego mi tarjeta al Wallet?',
-  'Toca “Agregar a Apple Wallet” en tu tarjeta.',
-  '¿Eso lo contestó una IA?',
-  'No hizo falta. Ya estaba en la guía.',
+  t('¿Cómo agrego mi tarjeta al Wallet?', 'How do I add my card to Wallet?'),
+  t('Toca “Agregar a Apple Wallet” en tu tarjeta.', 'Tap “Add to Apple Wallet” on your card.'),
+  t('¿Eso lo contestó una IA?', 'Did an AI answer that?'),
+  t('No hizo falta. Ya estaba en la guía.', 'No need. It was already in the guide.'),
 ];
 
 const logo = logos[app.id];
@@ -40,7 +42,7 @@ const cover = covers[app.id];
 <section class={`page page-${app.id}`} aria-label={app.name} tabindex="-1" data-page={app.id} data-color={app.color}>
   <div class="hero">
     <div class="visual">
-      {app.id === 'vissi' && fan.map((pass) => <Image src={pass.image} alt={`Tarjeta de Vissi: ${pass.name}`} />)}
+      {app.id === 'vissi' && fan.map((pass) => <Image src={pass.image} alt={`${t('Tarjeta de Vissi', 'Vissi card')}: ${pass.name}`} />)}
       {
         app.id === 'ia' && (
           <div class="talk">

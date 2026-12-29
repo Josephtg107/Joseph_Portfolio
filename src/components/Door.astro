@@ -1,6 +1,9 @@
 ---
-import { apps, type AppId } from '../data/apps';
+import type { AppId } from '../data/apps';
+import { site } from '../data/site';
 import Blocks from './Blocks.astro';
+
+const { t, apps } = site(Astro.currentLocale);
 
 interface Props {
   id: string;
@@ -25,7 +28,7 @@ const app = apps.find((a) => a.id === appId);
   >
     <slot name="cover" />
   </button>
-  {!open && <button class="close" type="button" data-close>Cerrar</button>}
+  {!open && <button class="close" type="button" data-close>{t('Cerrar', 'Close')}</button>}
   <div class="panel" id={`panel-${id}`} tabindex="-1">
     <div class="stage"><slot /></div>
     {app && <Blocks app={app} blocks={app.blocks.slice(skip)} />}

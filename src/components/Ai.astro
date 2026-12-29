@@ -1,25 +1,32 @@
 ---
-import { supportMessages, supportSteps } from '../data/content';
+import { site } from '../data/site';
 import Door from './Door.astro';
 
+const { t, apps, supportMessages, supportSteps } = site(Astro.currentLocale);
+
+const name = apps.find((a) => a.id === 'ia')!.name;
 const first = supportMessages[0]!;
 const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? 'here' : 'pending');
 ---
 
-<Door id="ia" label="Abrir IA" app="ia" skip={1}>
+<Door id="ia" label={t('Abrir IA', 'Open AI projects')} app="ia" skip={1}>
   <Fragment slot="cover">
     <span class="art typing"><i></i><i></i><i></i></span>
-    <span class="word">IA</span>
+    <span class="word">{t('IA', 'AI')}</span>
   </Fragment>
 
-  <h2>Un buen prompt también sabe cuándo no usarse</h2>
+  <h2>{name}</h2>
   <p class="explain">
-    Así construí el soporte con IA de Vissi. Cada mensaje pasa por cuatro filtros, y sólo si ninguno lo resuelve se le
-    pregunta a un modelo.
+    {
+      t(
+        'Así construí el soporte con IA de Vissi. Cada mensaje pasa por cuatro filtros, y sólo si ninguno lo resuelve se le pregunta a un modelo.',
+        'This is how I built Vissi’s AI support. Every message goes through four filters, and only if none of them settles it does a model get asked.',
+      )
+    }
   </p>
   <div class="demo" data-support>
     <div class="messages">
-      <h3>Manda un mensaje</h3>
+      <h3>{t('Manda un mensaje', 'Send a message')}</h3>
       {
         supportMessages.map((m, i) => (
           <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-stop={m.stop} data-result={m.result} data-why={m.why}>
@@ -29,7 +36,7 @@ const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? '
       }
     </div>
     <div class="route">
-    <h3>Mira hasta dónde llega</h3>
+    <h3>{t('Mira hasta dónde llega', 'See how far it gets')}</h3>
     <ol class="steps">
       {
         supportSteps.map((step, i) => (

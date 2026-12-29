@@ -1,9 +1,11 @@
+import { langOf, translator } from '../data/lang';
 import { all, must, reducedMotion } from './dom';
 
 const STEP_MS = 650;
 
 /** La demo de escritorio: manda un mensaje y enseña hasta qué filtro llega. */
 export function initSupport(): void {
+  const t = translator(langOf(document.documentElement.lang));
   const demo = must('[data-support]');
   const messages = all('[data-stop]', demo);
   const steps = all('[data-step]', demo);
@@ -32,8 +34,8 @@ export function initSupport(): void {
     };
 
     if (stop > 0 && !reducedMotion()) {
-      result.textContent = 'Va en camino…';
-      why.textContent = 'Todavía nadie ha contestado.';
+      result.textContent = t('Va en camino…', 'On its way…');
+      why.textContent = t('Todavía nadie ha contestado.', 'No one has answered yet.');
       advance(0);
     } else {
       advance(stop);

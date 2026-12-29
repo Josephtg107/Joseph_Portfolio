@@ -1,4 +1,5 @@
 import { checkMessage } from '../data/message';
+import { langOf, translator } from '../data/lang';
 import { must } from './dom';
 
 export interface Contact {
@@ -7,13 +8,13 @@ export interface Contact {
   onClose(listener: () => void): void;
 }
 
-const ERRORS: Record<string, string> = {
-  limit: 'Van varios mensajes seguidos. Espera un minuto y vuelve a intentarlo.',
-  fields: 'Revisa tu nombre, tu correo y el mensaje.',
-};
-const FAILED = 'No se pudo mandar desde aquí. Tu mensaje sigue escrito: mándalo desde tu correo.';
-
 export function initContact(): Contact {
+  const t = translator(langOf(document.documentElement.lang));
+  const ERRORS: Record<string, string> = {
+    limit: t('Van varios mensajes seguidos. Espera un minuto y vuelve a intentarlo.', 'That’s several messages in a row. Wait a minute and try again.'),
+    fields: t('Revisa tu nombre, tu correo y el mensaje.', 'Check your name, email and message.'),
+  };
+  const FAILED = t('No se pudo mandar desde aquí. Tu mensaje sigue escrito: mándalo desde tu correo.', 'It couldn’t be sent from here. Your message is still there: send it from your own email.');
   const dialog = must<HTMLDialogElement>('[data-contact]');
   const form = must<HTMLFormElement>('form', dialog);
   const button = must<HTMLButtonElement>('[type="submit"]', form);
@@ -38,8 +39,8 @@ export function initContact(): Contact {
 
     error.hidden = byHand.hidden = true;
     button.disabled = true;
-    button.textContent = 'Mandando…';
-    byHand.href = `${byHand.dataset.contactMail}?subject=${encodeURIComponent('Hola, Ted')}&body=${encodeURIComponent(`${message.text}\n\n${message.name}`)}`;
+    button.textContent = t('Mandando…', 'Sending…');
+    byHand.href = `${byHand.dataset.contactMail}?subject=${encodeURIComponent(t('Hola, Ted', 'Hi Ted'))}&body=${encodeURIComponent(`${message.text}\n\n${message.name}`)}`;
     try {
       const response = await fetch('/api/contacto', {
         method: 'POST',
@@ -60,7 +61,7 @@ export function initContact(): Contact {
       fail(FAILED, true);
     } finally {
       button.disabled = false;
-      button.textContent = 'Mandar';
+      button.textContent = t('Mandar', 'Send');
     }
   });
 

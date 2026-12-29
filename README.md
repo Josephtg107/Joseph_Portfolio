@@ -18,9 +18,15 @@ npm run dev
 | `npm test` | Compila y prueba en escritorio y celular |
 | `npm run deploy` | Compila y publica en Cloudflare |
 
+## Idiomas
+
+Inglés en `/` y español en `/es/`, con los mismos componentes. Cada texto se escribe junto a su traducción, `t('español', 'english')`, y si falta uno no compila.
+
+En `/`, el Worker (`worker/lang.ts`) manda a `/es/` a quien tenga el español como primer idioma en su navegador. El enlace "English / Español" guarda la elección en una cookie. Los enlaces directos a `/es/` siempre abren en español. `npm run dev` no usa el Worker, así que ahí no hay redirección; con `npm run preview` sí.
+
 ## Dónde está cada cosa
 
-- `src/data/content.ts`: textos, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los cursos aparecen en cuanto `studies` tenga algo.
+- `src/data/content.ts`: textos en los dos idiomas, experiencia, tarjetas y enlaces. Casi todo cambio de contenido va aquí. Los cursos aparecen en cuanto `studies` tenga algo.
 - `src/components/`: una puerta por archivo, montadas sobre `Door.astro`.
 - `src/scripts/`: un módulo por interacción. `doors.ts` usa el hash de la URL como estado, así que `/#vissi` o `/#royal` son enlaces directos y el botón "atrás" funciona.
 - `src/components/handheld/`: la versión de celular y tableta, una pantalla de inicio con seis proyectos y los gafetes, que se deslizan de lado y bajan. La información de cada proyecto está en `src/data/apps.ts` y sale igual en las dos versiones con `Blocks.astro`; su lógica está en `src/scripts/apps.ts`. La condición de pantalla vive en `dom.ts` y en `handheld.css`; si cambia una, cambia la otra.
