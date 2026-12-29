@@ -1,0 +1,7 @@
+.royal { background: #0b2459; color: #fff; }
+.royal .cover > .fill { object-position: 62% 50%; }
+.royal .cover > .fade { background: linear-gradient(to top, #0b2459 50%, transparent); }
+.royal .cover > .mini { border-radius: calc(var(--u) * 12); }
+.royal .books { top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.royal .text { bottom: calc(var(--u) * 40); left: calc(var(--u) * 44); width: calc(40% - var(--u) * 80); }
+.royal .text h2 { font-size: calc(var(--u) * 108); }

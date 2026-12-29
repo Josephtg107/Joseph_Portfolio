@@ -1,0 +1,9 @@
+---
+import { HOME } from '../data/lang';
+import { site } from '../data/site';
+
+/** Lleva a la otra versión. El Worker lee ?lang, recuerda la elección y limpia la dirección. */
+const other = site(Astro.currentLocale).t('en' as const, 'es' as const);
+---
+
+<a class="lang" href={`${HOME[other]}?lang=${other}`} hreflang={other} lang={other} data-lang>{other === 'en' ? 'English' : 'Español'}</a>

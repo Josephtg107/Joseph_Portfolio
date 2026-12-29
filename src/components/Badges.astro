@@ -1,0 +1,26 @@
+---
+import { me, socials } from '../data/content';
+import { site } from '../data/site';
+import LangLink from './LangLink.astro';
+import BadgeRail from './BadgeRail.astro';
+
+const { t, place, degree, languages, studies, tools } = site(Astro.currentLocale);
+---
+
+<section class="badges" aria-label={t('Experiencia', 'Experience')}>
+  <BadgeRail />
+
+  <footer class="contact">
+    <a class="mail" href={`mailto:${me.email}`} data-write>{me.email}</a>
+    <div>
+      <p>{tools} {languages}</p>
+      <p>{degree.name}{t(' en ', ' at ')}{degree.from}, {t('en curso', 'in progress')}.</p>
+      {studies.map((s) => <p>{s.href ? <a href={s.href}>{s.name}</a> : s.name}, {s.from}</p>)}
+      <div class="links">
+        {socials.map((s) => <a href={s.href}>{s.label}</a>)}
+        <span>{place}</span>
+        <LangLink />
+      </div>
+    </div>
+  </footer>
+</section>

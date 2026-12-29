@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import ted from '../assets/ted.webp';
+import { me } from '../data/content';
+import { site } from '../data/site';
+import LangLink from './LangLink.astro';
+import Door from './Door.astro';
+
+const { t, degree } = site(Astro.currentLocale);
+---
+
+<Door id="ted" label={t('Volver al inicio', 'Back to home')} open>
+  <Image slot="cover" class="mini" src={ted} alt="" width={210} />
+  <Image class="portrait" src={ted} alt={t('Ted García de brazos cruzados', 'Ted García with his arms crossed')} width={938} loading="eager" fetchpriority="high" />
+  <h1>Ted <br />García</h1>
+  <div class="col intro">
+    <p class="lead">{me.role}. {t('Diseño el producto, lo programo y lo saco.', 'I design the product, build it and ship it.')}</p>
+    <p>{t('Estudio', 'I study')} {degree.name}{t(' en ', ' at ')}{degree.from}.</p>
+    <p>{t('Abre una puerta: cada proyecto se ve distinto.', 'Open a door: every project looks different.')}</p>
+    <div class="actions">
+      <a class="write" href={`mailto:${me.email}`} data-write>{t('Escríbeme', 'Contact me')}</a>
+      <LangLink />
+    </div>
+  </div>
+</Door>

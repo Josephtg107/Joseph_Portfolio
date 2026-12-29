@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+import Door from './Door.astro';
+
+const { t, apps, supportMessages, supportSteps } = site(Astro.currentLocale);
+
+const name = apps.find((a) => a.id === 'ia')!.name;
+const first = supportMessages[0]!;
+const stateOf = (i: number) => (i < first.stop ? 'passed' : i === first.stop ? 'here' : 'pending');
+---
+
+<Door id="ia" label={t('Abrir IA', 'Open AI projects')} app="ia" skip={1}>
+  <Fragment slot="cover">
+    <span class="art typing"><i></i><i></i><i></i></span>
+    <span class="word">{t('IA', 'AI')}</span>
+  </Fragment>
+
+  <h2>{name}</h2>
+  <p class="explain">
+    {
+      t(
+        'Así construí el soporte con IA de Vissi. Cada mensaje pasa por cuatro filtros, y sólo si ninguno lo resuelve se le pregunta a un modelo.',
+        'This is how I built Vissi’s AI support. Every message goes through four filters, and only if none of them settles it does a model get asked.',
+      )
+    }
+  </p>
+  <div class="demo" data-support>
+    <div class="messages">
+      <h3>{t('Manda un mensaje', 'Send a message')}</h3>
+      {
+        supportMessages.map((m, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-stop={m.stop} data-result={m.result} data-why={m.why}>
+            {m.label}
+          </button>
+        ))
+      }
+    </div>
+    <div class="route">
+    <h3>{t('Mira hasta dónde llega', 'See how far it gets')}</h3>
+    <ol class="steps">
+      {
+        supportSteps.map((step, i) => (
+          <li data-step={stateOf(i)}>
+            <b>{step.name}</b>
+            <span>{step.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+    </div>
+    <div class="outcome" aria-live="polite">
+      <b data-result-out>{first.result}</b>
+      <p data-why-out>{first.why}</p>
+    </div>
+  </div>
+</Door>

@@ -1,0 +1,13 @@
+.hybridge { background: #0c2d83; color: #fff; }
+.hybridge .shield-art { top: calc(var(--u) * 300); width: 66%; translate: -50% 0; }
+[data-mode='inside'] .hybridge .cover > .shield-art { opacity: 0; }
+
+.shield { top: calc(var(--u) * 90); right: calc(var(--u) * 64); width: calc(var(--u) * 450); perspective: 1200px; }
+.shield img {
+  width: 100%;
+  transform: rotateY(calc(var(--tilt-x, 0) * 34deg)) rotateX(calc(var(--tilt-y, 0) * -34deg));
+  transition: transform 0.5s ease-out;
+}
+.hybridge .text { bottom: calc(var(--u) * 40); left: calc(var(--u) * 44); width: min(calc(var(--u) * 560), 54%); }
+.hybridge .text h2 { font-size: calc(var(--u) * 88); line-height: 0.92; }
+.hybridge .text p { max-width: 24em; }

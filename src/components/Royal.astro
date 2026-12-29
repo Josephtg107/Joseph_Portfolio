@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import books from '../assets/edl.webp';
+import { site } from '../data/site';
+import Door from './Door.astro';
+
+const { t } = site(Astro.currentLocale);
+---
+
+<Door id="royal" label={t('Abrir Colegio Royal', 'Open Colegio Royal')} app="royal">
+  <Fragment slot="cover">
+    <Image class="fill" src={books} alt="" />
+    <span class="fade"></span>
+    <span class="word">Royal</span>
+    <Image class="mini" src={books} alt="" width={200} />
+  </Fragment>
+
+  <Image class="books" src={books} alt={t('Libros interactivos del Colegio Royal en iPad', 'Colegio Royal’s interactive books on iPad')} />
+  <div class="col text">
+    <h2>Colegio Royal</h2>
+    <p class="strong">{t('Desarrollador iOS principal, 2020 a 2025', 'Lead iOS developer, 2020 to 2025')}</p>
+    <p>
+      {
+        t(
+          'Cinco años haciendo libros interactivos en iPad y un bot de WhatsApp que atiende a los papás.',
+          'Five years building interactive iPad books and a WhatsApp bot that helps parents, for a K-12 school.',
+        )
+      }
+    </p>
+    <a href="https://apps.apple.com/us/app/id1526869693">{t('Ver en App Store', 'View on the App Store')}</a>
+  </div>
+</Door>

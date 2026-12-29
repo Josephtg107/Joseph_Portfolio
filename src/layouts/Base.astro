@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource-variable/big-shoulders/wght.css';
+import '../styles/base.css';
+import bigShoulders from '@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2?url';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+
+import { HOME } from '../data/lang';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Si existe en los dos idiomas. */
+  translated?: boolean;
+}
+const { title, description, translated } = Astro.props;
+const { t } = site(Astro.currentLocale);
+const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={t('es-MX', 'en')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c4a36" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={bigShoulders} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t('es_MX', 'en_US')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {
+      url && translated && (
+        <>
+          <link rel="alternate" hreflang="es" href={new URL(HOME.es, url)} />
+          <link rel="alternate" hreflang="en" href={new URL(HOME.en, url)} />
+          <link rel="alternate" hreflang="x-default" href={new URL(HOME.en, url)} />
+        </>
+      )
+    }
+    {
+      url && (
+        <>
+          <link rel="canonical" href={url} />
+          <meta property="og:url" content={url} />
+          <meta property="og:image" content={new URL(t('/og-es.jpg', '/og.jpg'), url)} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+  </head>
+  <body><slot /></body>
+</html>

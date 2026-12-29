@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import background from '../assets/teracel-fondo.webp';
+import chip from '../assets/chip.webp';
+import logo from '../assets/teracel.webp';
+import mono from '../assets/teracel-mono.webp';
+import { site } from '../data/site';
+import Door from './Door.astro';
+
+const { t } = site(Astro.currentLocale);
+---
+
+<Door id="teracel" label={t('Abrir Teracel', 'Open Teracel')} app="teracel">
+  <Fragment slot="cover">
+    <Image class="fill" src={background} alt="" />
+    <Image class="art chip-art" src={chip} alt="" />
+    <Image class="logo" src={logo} alt="" width={400} />
+    <Image class="mini" src={mono} alt="" width={200} />
+  </Fragment>
+
+  <Image class="fill" src={background} alt="" />
+  <div class="chip" data-tilt><Image src={chip} alt={t('Chip dorado con el monograma de Teracel', 'Gold chip with Teracel’s monogram')} /></div>
+  <div class="col text">
+    <h2><Image class="wordmark" src={logo} alt="Teracel" /></h2>
+    <p class="strong">{t('Product Manager, desde 2025', 'Product Manager, since 2025')}</p>
+    <p>
+      {
+        t(
+          'Llevé esta compañía de telefonía móvil de cero a mil clientes activos: SIM, eSIM, portabilidad y recargas en Walmart y BBVA. También especifiqué las APIs de su centro de atención con IA.',
+          'I took this mobile carrier from zero to a thousand active customers: SIM, eSIM, number porting and top-ups at Walmart and BBVA. I also specified the APIs for its AI support center.',
+        )
+      }
+    </p>
+    <a href="https://teracel.com/">{t('Visitar Teracel', 'Visit Teracel')}</a>
+  </div>
+</Door>

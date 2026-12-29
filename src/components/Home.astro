@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Ai from './Ai.astro';
+import Badges from './Badges.astro';
+import Hybridge from './Hybridge.astro';
+import Contact from './handheld/Contact.astro';
+import Handheld from './handheld/Handheld.astro';
+import Royal from './Royal.astro';
+import Ted from './Ted.astro';
+import Teracel from './Teracel.astro';
+import Vissi from './Vissi.astro';
+import Zen from './Zen.astro';
+import { site } from '../data/site';
+import '../styles/doors.css';
+import '../styles/vissi.css';
+import '../styles/teracel.css';
+import '../styles/zen.css';
+import '../styles/royal.css';
+import '../styles/hybridge.css';
+import '../styles/ai.css';
+import '../styles/badges.css';
+import '../styles/handheld.css';
+import '../styles/apps.css';
+import '../styles/contact.css';
+
+const { t } = site(Astro.currentLocale);
+---
+
+<Base
+  title="Ted García, AI engineer"
+  description={
+    t(
+      'Diseño el producto, lo programo y lo saco. Fundador de Vissi, Product Manager en Teracel y cofundador de Zen Solutions.',
+      'I design the product, build it and ship it. Founder of Vissi, Product Manager at Teracel and co-founder of Zen Solutions.',
+    )
+  }
+  translated
+>
+  {/* Dos versiones: CSS enseña sólo la que toca, y la otra queda fuera también para lectores de pantalla. */}
+  <Handheld />
+  <Contact />
+  <main class="desktop">
+    <div class="doors" data-doors data-mode="home">
+      <Ted />
+      <Vissi />
+      <Teracel />
+      <Zen />
+      <Royal />
+      <Hybridge />
+      <Ai />
+    </div>
+    <Badges />
+  </main>
+  <script src="../scripts/main.ts"></script>
+</Base>
