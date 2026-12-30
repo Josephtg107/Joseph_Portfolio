@@ -1,6 +1,7 @@
 import { initApps } from './apps';
 import { initBadges } from './badges';
 import { initContact } from './contact';
+import { initCues } from './cues';
 import { initDoors } from './doors';
 import { initLang } from './lang';
 import { initPhone } from './phone';
@@ -18,3 +19,6 @@ initTilt();
 initApps(initContact());
 initReveal();
 initLang();
+
+// Al final: lee qué puerta o app quedó abierta.
+initCues();

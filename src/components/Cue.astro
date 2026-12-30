@@ -1,0 +1,14 @@
+---
+/** Señal de que hay más abajo. Empieza escondida; cues.ts decide cuándo sale. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<button class="cue" type="button" data-cue>
+  {label}
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path d="M12 4v15M5.500 12.500 12 19l6.500-6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</button>

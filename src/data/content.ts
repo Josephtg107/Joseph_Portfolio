@@ -104,9 +104,9 @@ export function contentFor(t: Translate) {
       where: 'Zen Solutions',
     },
     {
-      title: t('Un soporte que no inventa', 'Support that doesn’t make things up'),
-      text: t('Contesta sólo con la guía de Vissi. Si duda, te manda con una persona.', 'It answers only from Vissi’s guide. When in doubt, it sends you to a person.'),
-      where: 'Vissi',
+      title: t('Mi trabajo diario, en automático', 'My daily work, on autopilot'),
+      text: t('Automaticé con IA mis tareas de todos los días como Product Manager, correos incluidos.', 'I used AI to automate my everyday tasks as a Product Manager, emails included.'),
+      where: 'Teracel',
     },
   ];
 

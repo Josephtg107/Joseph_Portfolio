@@ -76,7 +76,7 @@ test.describe('en inglés', () => {
   test('los logros con IA salen en inglés', async ({ page, isMobile }) => {
     test.skip(isMobile, 'en celular hay apps');
     await page.goto('/#ia');
-    for (const name of ['My best work with AI', 'A card ready in under five minutes', 'Support that doesn’t make things up'])
+    for (const name of ['My best work with AI', 'A card ready in under five minutes', 'My daily work, on autopilot'])
       await expect(page.locator('.door.ia').getByRole('heading', { name, exact: true })).toBeInViewport({ ratio: 1 });
   });
 

@@ -12,6 +12,7 @@ import { me } from '../../data/content';
 import { site } from '../../data/site';
 import LangLink from '../LangLink.astro';
 import BadgeRail from '../BadgeRail.astro';
+import Cue from '../Cue.astro';
 import AppPage from './AppPage.astro';
 
 const { t, apps, passes } = site(Astro.currentLocale);
@@ -73,6 +74,7 @@ const sliding = ['barber', 'cafe', 'matcha'].map((id) => passes.find((p) => p.id
         <BadgeRail />
       </section>
     </div>
+    <Cue label={t('Hay más abajo', 'More below')} />
     <nav class="bar" aria-label={t('Proyectos', 'Projects')}>
       <button type="button" aria-label={t('Volver al inicio', 'Back to home')} data-close-app>
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

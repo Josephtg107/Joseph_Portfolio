@@ -1,0 +1,42 @@
+/* Señales: salen solas cuando hacen falta y se van al usarlas. Ver cues.ts. */
+.cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 9;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 16px 0 20px;
+  border-radius: 23px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 14px;
+  transition: opacity 0.25s, translate 0.25s, visibility 0s 0.25s;
+}
+.cue[data-show] { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity 0.4s, translate 0.5s var(--spring); }
+/* Tres empujones y se queda quieta. */
+.cue[data-show] svg { animation: nudge 1.1s 0.5s ease-in-out 3; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+
+/* En la portada va sobre la foto, a un lado de los textos. */
+.ted > .cue { right: 24px; left: auto; translate: 0 14px; }
+.ted > .cue[data-show] { translate: 0 0; }
+.apps > .cue { bottom: 88px; }
+/* Teléfono acostado: sólo la flecha, en la orilla, para no tapar los textos. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .apps > .cue { right: 14px; left: auto; width: 46px; padding: 0 12px; overflow: hidden; font-size: 0; gap: 0; translate: 0 14px; }
+  .apps > .cue[data-show] { translate: 0 0; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (min-width: 680px) { .apps > .cue { bottom: 22px; } }
+
+.badges { position: relative; }
+.badges > .cue { top: calc(var(--b) * 660); bottom: auto; padding: 0 20px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .cue[data-show] svg { animation: none; } }
