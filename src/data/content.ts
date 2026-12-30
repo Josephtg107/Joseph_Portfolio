@@ -92,46 +92,29 @@ export function contentFor(t: Translate) {
     { id: 'zen-four-studio', name: 'Four Studio', text: t('Cliente de Zen Solutions.', 'A Zen Solutions client.') },
   ];
 
-  const supportSteps = [
-    { name: t('Revisa el mensaje', 'Checks the message'), text: t('Forma, tamaño y quién habla.', 'Format, size and who is asking.') },
-    { name: t('Busca en la guía', 'Searches the guide'), text: t('Respuestas ya escritas.', 'Answers already written.') },
-    { name: t('Pide la sesión', 'Asks for a login'), text: t('Sólo cuentas reales siguen.', 'Only real accounts go on.') },
-    { name: t('Aparta cupo', 'Reserves quota'), text: t('Por usuario y para todos.', 'Per user and overall.') },
-    { name: t('Pregunta al modelo', 'Asks the model'), text: t('Con límites y tiempo máximo.', 'With limits and a timeout.') },
+  const feats = [
+    {
+      title: t('Una tarjeta lista en menos de cinco minutos', 'A card ready in under five minutes'),
+      text: t('Hice la IA que le arma su tarjeta de lealtad a cada negocio nuevo.', 'I built the AI that designs a loyalty card for every new business.'),
+      where: 'Vissi',
+    },
+    {
+      title: t('Un despacho que ya no captura a mano', 'A law firm that stopped typing by hand'),
+      text: t('Mi automatización lee los documentos, mueve el trabajo interno y contesta consultas de clientes.', 'My automation reads the documents, moves internal work along and answers client questions.'),
+      where: 'Zen Solutions',
+    },
+    {
+      title: t('Mi trabajo diario, en automático', 'My daily work, on autopilot'),
+      text: t('Automaticé con IA mis tareas de todos los días como Product Manager, correos incluidos.', 'I used AI to automate my everyday tasks as a Product Manager, emails included.'),
+      where: 'Teracel',
+    },
   ];
 
-  /** `stop` es el índice del paso donde termina cada mensaje. */
-  const supportMessages = [
-    {
-      label: t('¿Cómo agrego mi tarjeta al Wallet?', 'How do I add my card to Wallet?'),
-      stop: 1,
-      result: t('Contestó la guía.', 'The guide answered.'),
-      why: t('La respuesta ya estaba escrita y revisada, en español y en inglés. No se llamó a ningún modelo.', 'The answer was already written and reviewed, in Spanish and English. No model was called.'),
-    },
-    {
-      label: t('Una duda que no está en la guía', 'A question the guide doesn’t cover'),
-      stop: 4,
-      result: t('Contestó Gemini, con la guía como única referencia.', 'Gemini answered, using only the guide.'),
-      why: t('Si no está seguro, manda con una persona del equipo. No puede tocar cuentas, planes ni cobros.', 'If it isn’t sure, it hands off to someone on the team. It can’t touch accounts, plans or billing.'),
-    },
-    {
-      label: t('La misma duda, sin iniciar sesión', 'The same question, logged out'),
-      stop: 2,
-      result: t('Pidió iniciar sesión.', 'It asked for a login.'),
-      why: t('Las guías son para todos. El modelo es sólo para negocios con cuenta.', 'The guides are for everyone. The model is only for businesses with an account.'),
-    },
-    {
-      label: t('Demasiadas preguntas seguidas', 'Too many questions in a row'),
-      stop: 3,
-      result: t('Se acabó el cupo por ahora.', 'Out of quota for now.'),
-      why: t('El cupo se aparta en PostgreSQL antes de llamar al modelo, así que dos mensajes a la vez no se lo brincan.', 'Quota is reserved in PostgreSQL before the model is called, so two messages at once can’t slip past it.'),
-    },
-    {
-      label: t('Un texto enorme', 'A huge wall of text'),
-      stop: 0,
-      result: t('No pasó de la entrada.', 'Stopped at the door.'),
-      why: t('Se rechaza por tamaño antes de buscar, consultar o gastar nada.', 'It’s rejected for size before searching, querying or spending anything.'),
-    },
+  /** Logros sin IA, para la misma sección. */
+  const numbers = [
+    { value: '1,000', text: t('clientes activos en Teracel, empezando de cero.', 'active customers at Teracel, starting from zero.') },
+    { value: '12', text: t('meses para lanzar una compañía de telefonía.', 'months to launch a mobile carrier.') },
+    { value: '2', text: t('empresas: fundé Vissi y cofundé Zen Solutions.', 'companies: I founded Vissi and co-founded Zen Solutions.') },
   ];
 
   /** La carrera, que también sale en la portada. */
@@ -139,12 +122,12 @@ export function contentFor(t: Translate) {
 
   /** Gafetes del cierre, en orden. */
   const badges: Badge[] = [
-    { id: 'royal', name: 'Colegio Royal', role: t('Desarrollador iOS principal', 'Lead iOS developer'), what: t('Libros interactivos en iPad y un bot de WhatsApp para los papás.', 'Interactive iPad books and a WhatsApp bot for parents.'), when: t('2020 a 2025', '2020 to 2025') },
+    { id: 'vissi', name: 'Vissi', role: t('Fundador y full stack', 'Founder and full stack'), what: t('Tarjetas de lealtad en el Wallet, de la web a los pagos.', 'Loyalty cards in Wallet, from the web app to payments.'), when: t('2025 a hoy', '2025 to present') },
     { id: 'zen', name: 'Zen Solutions', role: t('Cofundador, desarrollo', 'Co-founder, engineering'), what: t('Sitios, apps y una automatización con IA para un despacho legal.', 'Websites, apps and an AI automation for a law firm.'), when: t('2024 a hoy', '2024 to present') },
     { id: 'ted', name: me.name, role: me.role, what: t('Diseño el producto, lo programo y lo saco.', 'I design the product, build it and ship it.'), when: place },
-    { id: 'vissi', name: 'Vissi', role: t('Fundador y full stack', 'Founder and full stack'), what: t('Tarjetas de lealtad en el Wallet, de la web a los pagos.', 'Loyalty cards in Wallet, from the web app to payments.'), when: t('2025 a hoy', '2025 to present') },
     { id: 'teracel', name: 'Teracel', role: 'Product Manager', what: t('De cero a mil clientes activos: SIM, eSIM, portabilidad y recargas.', 'From zero to a thousand active customers: SIM, eSIM, number porting and top-ups.'), when: t('2025 a hoy', '2025 to present') },
     { id: 'hybridge', name: degree.from, role: degree.name, what: t('La estudio mientras construyo todo lo demás.', 'I study it while I build everything else.'), when: t('En curso', 'In progress') },
+    { id: 'royal', name: 'Colegio Royal', role: t('Desarrollador iOS principal', 'Lead iOS developer'), what: t('Libros interactivos en iPad y un bot de WhatsApp para los papás.', 'Interactive iPad books and a WhatsApp bot for parents.'), when: t('2020 a 2025', '2020 to 2025') },
   ];
 
   const tools =
@@ -155,7 +138,7 @@ export function contentFor(t: Translate) {
 
   const languages = t('Español nativo, inglés C1.', 'Native Spanish, C1 English.');
 
-  return { place, passes, zenFacts, phoneViews, supportSteps, supportMessages, degree, badges, tools, studies, languages };
+  return { place, passes, zenFacts, phoneViews, feats, numbers, degree, badges, tools, studies, languages };
 }
 
 export type Content = ReturnType<typeof contentFor>;

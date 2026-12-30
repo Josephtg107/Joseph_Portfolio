@@ -1,0 +1,11 @@
+/* Logros con IA y números de Ted: los usan la puerta y la app de IA. */
+.feats { display: grid; gap: 34px; }
+.feats h3 { margin: 0 0 10px; font: 900 min(9vw, 48px)/0.94 var(--display); letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+.feats p { max-width: 32em; }
+.feats .where { margin-top: 6px; font-weight: 700; }
+
+.numbers { display: grid; gap: 30px; }
+.numbers b { display: block; margin-bottom: 8px; font: 900 min(26vw, 130px)/0.86 var(--display); letter-spacing: -0.02em; }
+.numbers p { max-width: 18em; }
+
+@media (min-width: 600px) { .numbers { grid-template-columns: repeat(3, 1fr); gap: 28px; } }

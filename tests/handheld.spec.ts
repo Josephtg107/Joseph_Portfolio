@@ -74,6 +74,18 @@ test('un enlace directo abre su app, y la casa la cierra', async ({ page }) => {
   await expect(page).toHaveURL(/\/$/);
 });
 
+test('la señal de bajar sale en un proyecto y se va al bajar', async ({ page }) => {
+  await page.goto('/');
+  const cue = page.locator('[data-apps]').getByRole('button', { name: 'Hay más abajo' });
+  await page.waitForTimeout(2300);
+  await expect(cue).toBeHidden();
+  await tile(page, 'Vissi').tap();
+  await expect(cue).toBeVisible();
+  await cue.tap();
+  await expect(cue).toBeHidden();
+  await expect.poll(() => app(page, 'vissi').evaluate((el) => el.scrollTop)).toBeGreaterThan(200);
+});
+
 test('los gafetes se abren desde su botón y se voltean', async ({ page }) => {
   await page.goto('/');
   await tile(page, 'Gafetes').tap();

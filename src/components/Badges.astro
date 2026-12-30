@@ -9,6 +9,7 @@ const { t, place, degree, languages, studies, tools } = site(Astro.currentLocale
 
 <section class="badges" aria-label={t('Experiencia', 'Experience')}>
   <BadgeRail />
+  <p class="cue" data-cue-flip>{t('Toca un gafete para voltearlo', 'Click a badge to flip it')}</p>
 
   <footer class="contact">
     <a class="mail" href={`mailto:${me.email}`} data-write>{me.email}</a>

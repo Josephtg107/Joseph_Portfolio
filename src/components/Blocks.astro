@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { App } from '../data/apps';
 import { me, socials } from '../data/content';
+import Feats from './Feats.astro';
 import { sizes, widths } from '../data/images';
 import { site } from '../data/site';
 
@@ -32,6 +33,18 @@ const { app, blocks = app.blocks } = Astro.props;
               <Image src={photo.image} alt={photo.alt} widths={widths(photo.image)} sizes="(min-width: 600px) 450px, 50vw" data-reveal />
             ))}
           </div>
+        );
+      if (block.kind === 'feats') return <div class="full"><Feats /></div>;
+      if (block.kind === 'numbers')
+        return (
+          <ul class="numbers full" data-reveal>
+            {block.items.map(({ value, text }) => (
+              <li>
+                <b>{value}</b>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
         );
       return (
         <div class="note" data-reveal>
