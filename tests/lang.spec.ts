@@ -73,10 +73,10 @@ test.describe('en inglés', () => {
     await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeEnabled();
   });
 
-  test('la puerta de IA explica en inglés quién contesta', async ({ page, isMobile }) => {
+  test('los logros con IA salen en inglés', async ({ page, isMobile }) => {
     test.skip(isMobile, 'en celular hay apps');
     await page.goto('/#ia');
-    for (const name of ['The guide', 'The AI', 'A person'])
+    for (const name of ['My best work with AI', 'A card ready in under five minutes', 'Support that doesn’t make things up'])
       await expect(page.locator('.door.ia').getByRole('heading', { name, exact: true })).toBeInViewport({ ratio: 1 });
   });
 

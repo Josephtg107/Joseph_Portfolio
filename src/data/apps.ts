@@ -25,7 +25,8 @@ export type Block = (
   | { kind: 'gallery'; photos: Photo[]; }
   | { kind: 'text'; title: string; text: string }
   | { kind: 'list'; title: string; items: string[] }
-  | { kind: 'answers' }
+  | { kind: 'feats' }
+  | { kind: 'numbers'; items: { value: string; text: string }[] }
 ) & {
   /** Sólo en celular: en escritorio la puerta ya lo enseña arriba. */
   handheldOnly?: boolean;
@@ -49,7 +50,7 @@ export interface App {
 }
 
 /** Los proyectos, en el orden en que se deslizan en celular. */
-export const appsFor = (t: Translate, { place, passes, degree, tools, languages }: Content): App[] => [
+export const appsFor = (t: Translate, { place, passes, degree, numbers, tools, languages }: Content): App[] => [
   {
     id: 'vissi',
     label: 'Vissi',
@@ -165,24 +166,14 @@ export const appsFor = (t: Translate, { place, passes, degree, tools, languages 
   {
     id: 'ia',
     label: t('IA', 'AI'),
-    name: t('No todo necesita IA', 'Not everything needs AI'),
+    name: t('Lo mejor que he hecho con IA', 'My best work with AI'),
     color: '#ff7a1a',
-    text: t(
-      'Así construí el soporte de Vissi, mi app de tarjetas de lealtad. Cuando un negocio pregunta algo, el sistema elige quién contesta.',
-      'This is how I built support for Vissi, my loyalty card app. When a business asks something, the system picks who answers.',
-    ),
+    text: t('Estudio la ingeniería y la uso en lo que construyo.', 'I’m studying AI engineering and using it in what I build.'),
     links: [],
     social: false,
     blocks: [
-      { kind: 'answers', handheldOnly: true },
-      {
-        kind: 'text',
-        title: t('Sin sorpresas en la cuenta', 'No surprise bills'),
-        text: t(
-          'La IA sólo atiende a negocios con cuenta y con un cupo de preguntas. Un mensaje enorme se rechaza antes de gastar nada.',
-          'The AI only answers businesses with an account, within a question quota. A huge message is rejected before it costs anything.',
-        ),
-      },
+      { kind: 'feats', handheldOnly: true },
+      { kind: 'numbers', items: numbers },
       { kind: 'text', title: t('Con lo que trabajo', 'What I work with'), text: tools },
     ],
   },

@@ -93,19 +93,20 @@ test('el formulario se abre encima de la puerta y la deja igual', async ({ page,
   await expect(page).toHaveURL(/#teracel$/);
 });
 
-test('la puerta de IA dice quién contesta cada duda sin tener que tocar nada', async ({ page, isMobile }) => {
+test('la puerta de IA enseña a Ted y sus tres logros sin bajar', async ({ page, isMobile }) => {
   test.skip(isMobile, 'en celular hay apps: ver handheld.spec.ts');
   await page.goto('/#ia');
-  const rows = door(page, 'ia').getByRole('listitem');
+  const rows = door(page, 'ia').locator('.stage').getByRole('listitem');
+  await expect(door(page, 'ia').getByRole('img', { name: 'Ted García' })).toBeInViewport();
   await expect(rows).toHaveCount(3);
-  for (const [index, who] of ['La guía', 'La IA', 'Una persona'].entries())
+  for (const [index, who] of ['Una tarjeta lista', 'Un despacho que ya no captura', 'Un soporte que no inventa'].entries())
     await expect(rows.nth(index).getByRole('heading', { name: who })).toBeInViewport({ ratio: 1 });
 });
 
 test('al bajar, los bloques de cada puerta tienen aire', async ({ page, isMobile }) => {
   test.skip(isMobile, 'es el acomodo de escritorio');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const id of ['vissi', 'teracel', 'zen', 'royal', 'hybridge']) {
+  for (const id of ['vissi', 'teracel', 'zen', 'royal', 'hybridge', 'ia']) {
     await page.goto(`/#${id}`);
     await expect(door(page, id)).toHaveAttribute('data-open', 'yes');
     const gaps = await door(page, id).locator('.below').evaluate((below) => {
@@ -125,7 +126,7 @@ test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('todo el contenido se puede leer', async ({ page }) => {
     await page.goto('/');
-    for (const text of ['Tarjetas de lealtad que viven', 'de cero a mil clientes', 'Un despacho que ya no captura', 'De 600 a 1,200', 'Así construí el soporte', 'La estudio mientras'])
+    for (const text of ['Tarjetas de lealtad que viven', 'de cero a mil clientes', 'Un despacho que ya no captura', 'De 600 a 1,200', 'Un soporte que no inventa', 'La estudio mientras'])
       await expect(page.locator('.handheld').getByText(text).first()).toBeVisible();
   });
 });

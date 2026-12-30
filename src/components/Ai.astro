@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import ted from '../assets/ted.webp';
 import { site } from '../data/site';
-import Answers from './Answers.astro';
 import Door from './Door.astro';
+import Feats from './Feats.astro';
 
 const { t, apps } = site(Astro.currentLocale);
 const app = apps.find((a) => a.id === 'ia')!;
@@ -13,7 +15,9 @@ const app = apps.find((a) => a.id === 'ia')!;
     <span class="word">{t('IA', 'AI')}</span>
   </Fragment>
 
-  <h2>{app.name}</h2>
-  <p class="explain">{app.text}</p>
-  <Answers />
+  <Image class="me" src={ted} alt="Ted García" width={900} />
+  <div class="best">
+    <h2>{app.name}</h2>
+    <Feats />
+  </div>
 </Door>

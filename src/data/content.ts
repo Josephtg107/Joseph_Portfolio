@@ -43,13 +43,6 @@ export interface Fact {
   value: string;
 }
 
-export interface Answer {
-  id: 'guia' | 'ia' | 'persona';
-  question: string;
-  who: string;
-  how: string;
-}
-
 export interface PhoneView {
   /** También es el hash de su enlace directo. */
   id: 'inicio' | 'zen-roll-to-go' | 'zen-lemon-plie' | 'zen-four-studio';
@@ -99,26 +92,29 @@ export function contentFor(t: Translate) {
     { id: 'zen-four-studio', name: 'Four Studio', text: t('Cliente de Zen Solutions.', 'A Zen Solutions client.') },
   ];
 
-  /** Quién contesta en el soporte de Vissi. Las preguntas son ejemplos. */
-  const answers: Answer[] = [
+  const feats = [
     {
-      id: 'guia',
-      question: t('¿Cómo agrego mi tarjeta al Wallet?', 'How do I add my card to Wallet?'),
-      who: t('La guía', 'The guide'),
-      how: t('Ya está escrita la respuesta, así que sale al instante y sin gastar en IA.', 'The answer is already written, so it comes back instantly, with no AI cost.'),
+      title: t('Una tarjeta lista en menos de cinco minutos', 'A card ready in under five minutes'),
+      text: t('Hice la IA que le arma su tarjeta de lealtad a cada negocio nuevo.', 'I built the AI that designs a loyalty card for every new business.'),
+      where: 'Vissi',
     },
     {
-      id: 'ia',
-      question: t('¿Qué tarjeta me conviene para una barbería?', 'Which card would suit my barbershop?'),
-      who: t('La IA', 'The AI'),
-      how: t('No está escrita. La IA redacta la respuesta usando sólo lo que dice la guía.', 'It isn’t written down. The AI drafts the answer using only what the guide says.'),
+      title: t('Un despacho que ya no captura a mano', 'A law firm that stopped typing by hand'),
+      text: t('Mi automatización lee los documentos, mueve el trabajo interno y contesta consultas de clientes.', 'My automation reads the documents, moves internal work along and answers client questions.'),
+      where: 'Zen Solutions',
     },
     {
-      id: 'persona',
-      question: t('Quiero cambiar de plan', 'I want to change my plan'),
-      who: t('Una persona', 'A person'),
-      how: t('La IA no puede tocar cuentas ni cobros. Para eso, o si duda, te manda con alguien del equipo.', 'The AI can’t touch accounts or billing. For that, or when it isn’t sure, it sends you to someone on the team.'),
+      title: t('Un soporte que no inventa', 'Support that doesn’t make things up'),
+      text: t('Contesta sólo con la guía de Vissi. Si duda, te manda con una persona.', 'It answers only from Vissi’s guide. When in doubt, it sends you to a person.'),
+      where: 'Vissi',
     },
+  ];
+
+  /** Logros sin IA, para la misma sección. */
+  const numbers = [
+    { value: '1,000', text: t('clientes activos en Teracel, empezando de cero.', 'active customers at Teracel, starting from zero.') },
+    { value: '12', text: t('meses para lanzar una compañía de telefonía.', 'months to launch a mobile carrier.') },
+    { value: '2', text: t('empresas: fundé Vissi y cofundé Zen Solutions.', 'companies: I founded Vissi and co-founded Zen Solutions.') },
   ];
 
   /** La carrera, que también sale en la portada. */
@@ -142,7 +138,7 @@ export function contentFor(t: Translate) {
 
   const languages = t('Español nativo, inglés C1.', 'Native Spanish, C1 English.');
 
-  return { place, passes, zenFacts, phoneViews, answers, degree, badges, tools, studies, languages };
+  return { place, passes, zenFacts, phoneViews, feats, numbers, degree, badges, tools, studies, languages };
 }
 
 export type Content = ReturnType<typeof contentFor>;

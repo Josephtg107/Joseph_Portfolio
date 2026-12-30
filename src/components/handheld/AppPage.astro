@@ -5,6 +5,7 @@ import chip from '../../assets/chip.webp';
 import edl from '../../assets/edl.webp';
 import hybridge from '../../assets/hybridge.webp';
 import team from '../../assets/equipo.webp';
+import ted from '../../assets/ted.webp';
 import teracelLogo from '../../assets/teracel.webp';
 import vissiLogo from '../../assets/vissi.webp';
 import zenLogo from '../../assets/zen.webp';
@@ -26,14 +27,9 @@ const covers: Partial<Record<AppId, { image: ImageMetadata; alt: string }>> = {
   zen: { image: team, alt: t('Ted con su equipo en Zen Solutions', 'Ted with the Zen Solutions team') },
   royal: { image: edl, alt: t('Libros interactivos del Colegio Royal en iPad', 'Colegio Royal’s interactive books on iPad') },
   hybridge: { image: hybridge, alt: t('Escudo de Hybridge', 'Hybridge crest') },
+  ia: { image: ted, alt: 'Ted García' },
 };
 const fan = ['barber', 'matcha', 'cafe'].map((id) => passes.find((p) => p.id === id)!);
-const chat = [
-  t('¿Cómo agrego mi tarjeta al Wallet?', 'How do I add my card to Wallet?'),
-  t('Toca “Agregar a Apple Wallet” en tu tarjeta.', 'Tap “Add to Apple Wallet” on your card.'),
-  t('¿Eso lo contestó una IA?', 'Did an AI answer that?'),
-  t('No hizo falta. Ya estaba en la guía.', 'No need. It was already in the guide.'),
-];
 
 const logo = logos[app.id];
 const cover = covers[app.id];
@@ -43,15 +39,6 @@ const cover = covers[app.id];
   <div class="hero">
     <div class="visual">
       {app.id === 'vissi' && fan.map((pass) => <Image src={pass.image} alt={`${t('Tarjeta de Vissi', 'Vissi card')}: ${pass.name}`} />)}
-      {
-        app.id === 'ia' && (
-          <div class="talk">
-            {chat.map((line) => (
-              <p>{line}</p>
-            ))}
-          </div>
-        )
-      }
       {cover && <Image src={cover.image} alt={cover.alt} widths={widths(cover.image)} sizes={sizes(true)} />}
     </div>
     <div class="copy">

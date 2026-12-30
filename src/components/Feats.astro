@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+
+/** Lo mejor que Ted ha hecho con IA, un logro por renglón. */
+const { feats } = site(Astro.currentLocale);
+---
+
+<ol class="feats">
+  {
+    feats.map(({ title, text, where }) => (
+      <li>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <p class="where">{where}</p>
+      </li>
+    ))
+  }
+</ol>

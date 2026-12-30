@@ -3,13 +3,20 @@
 .ia .cover .typing i { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
 [data-mode='inside'] .ia .cover > .typing { opacity: 0; }
 
-.ia .stage { display: flex; flex-direction: column; gap: calc(var(--u) * 24); height: auto; min-height: calc(var(--h) - var(--u) * 64); padding: calc(var(--u) * 44); }
-.ia .stage > * { position: static; flex: none; }
-.ia h2 { max-width: calc(100% - 130px); font-size: calc(var(--u) * 88); line-height: 0.98; text-wrap: balance; }
-.explain { max-width: 34em; font-size: 1.15em; font-weight: 700; }
-.ia .answers { gap: calc(var(--u) * 26); max-width: calc(100% - 110px); margin-top: calc(var(--u) * 26); }
-.ia .answerer { min-height: calc(var(--u) * 126); }
-.door.ia[data-open='yes'] .answers li { animation: rise 0.6s 0.45s var(--spring) backwards; }
-.door.ia[data-open='yes'] .answers li:nth-child(2) { animation-delay: 0.7s; }
-.door.ia[data-open='yes'] .answers li:nth-child(3) { animation-delay: 0.95s; }
-.ia .panel > .below { padding-top: calc(var(--u) * 90); }
+/* Ted a la derecha, sus logros a la izquierda. */
+.ia .me { right: calc(var(--u) * 6); bottom: 0; width: auto; height: calc(var(--u) * 730); }
+.ia .best { top: calc(var(--u) * 44); left: calc(var(--u) * 44); width: calc(var(--u) * 640); }
+.ia h2 { font-size: calc(var(--u) * 92); line-height: 0.94; text-wrap: balance; }
+.ia .stage .feats { gap: calc(var(--u) * 30); margin-top: calc(var(--u) * 44); }
+.ia .stage .feats h3 { margin-bottom: calc(var(--u) * 8); font-size: calc(var(--u) * 40); }
+.ia .stage .feats p { max-width: 27em; line-height: 1.3; }
+.door.ia[data-open='yes'] :is(.me, .feats li) { animation: rise 0.6s 0.4s var(--spring) backwards; }
+.door.ia[data-open='yes'] .feats li:nth-child(2) { animation-delay: 0.55s; }
+.door.ia[data-open='yes'] .feats li:nth-child(3) { animation-delay: 0.7s; }
+/* Los números van sobre negro: ahí se apoya la foto. */
+.ia > .panel { background: var(--ink); color: #fff; }
+.ia .stage { background: #ff7a1a; color: var(--ink); }
+.ia .panel > .below { padding-top: calc(var(--u) * 120); }
+.ia .panel .numbers { grid-template-columns: 1.35fr 1fr 1fr; }
+.ia .panel .numbers b { color: #ff7a1a; font-size: calc(var(--u) * 130); }
+.ia > .close { box-shadow: 0 0 0 2px rgb(255 255 255 / 0.3); }
