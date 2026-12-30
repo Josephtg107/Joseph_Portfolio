@@ -43,6 +43,13 @@ export interface Fact {
   value: string;
 }
 
+export interface Answer {
+  id: 'guia' | 'ia' | 'persona';
+  question: string;
+  who: string;
+  how: string;
+}
+
 export interface PhoneView {
   /** También es el hash de su enlace directo. */
   id: 'inicio' | 'zen-roll-to-go' | 'zen-lemon-plie' | 'zen-four-studio';
@@ -92,45 +99,25 @@ export function contentFor(t: Translate) {
     { id: 'zen-four-studio', name: 'Four Studio', text: t('Cliente de Zen Solutions.', 'A Zen Solutions client.') },
   ];
 
-  const supportSteps = [
-    { name: t('Revisa el mensaje', 'Checks the message'), text: t('Forma, tamaño y quién habla.', 'Format, size and who is asking.') },
-    { name: t('Busca en la guía', 'Searches the guide'), text: t('Respuestas ya escritas.', 'Answers already written.') },
-    { name: t('Pide la sesión', 'Asks for a login'), text: t('Sólo cuentas reales siguen.', 'Only real accounts go on.') },
-    { name: t('Aparta cupo', 'Reserves quota'), text: t('Por usuario y para todos.', 'Per user and overall.') },
-    { name: t('Pregunta al modelo', 'Asks the model'), text: t('Con límites y tiempo máximo.', 'With limits and a timeout.') },
-  ];
-
-  /** `stop` es el índice del paso donde termina cada mensaje. */
-  const supportMessages = [
+  /** Quién contesta en el soporte de Vissi. Las preguntas son ejemplos. */
+  const answers: Answer[] = [
     {
-      label: t('¿Cómo agrego mi tarjeta al Wallet?', 'How do I add my card to Wallet?'),
-      stop: 1,
-      result: t('Contestó la guía.', 'The guide answered.'),
-      why: t('La respuesta ya estaba escrita y revisada, en español y en inglés. No se llamó a ningún modelo.', 'The answer was already written and reviewed, in Spanish and English. No model was called.'),
+      id: 'guia',
+      question: t('¿Cómo agrego mi tarjeta al Wallet?', 'How do I add my card to Wallet?'),
+      who: t('La guía', 'The guide'),
+      how: t('Ya está escrita la respuesta, así que sale al instante y sin gastar en IA.', 'The answer is already written, so it comes back instantly, with no AI cost.'),
     },
     {
-      label: t('Una duda que no está en la guía', 'A question the guide doesn’t cover'),
-      stop: 4,
-      result: t('Contestó Gemini, con la guía como única referencia.', 'Gemini answered, using only the guide.'),
-      why: t('Si no está seguro, manda con una persona del equipo. No puede tocar cuentas, planes ni cobros.', 'If it isn’t sure, it hands off to someone on the team. It can’t touch accounts, plans or billing.'),
+      id: 'ia',
+      question: t('¿Qué tarjeta me conviene para una barbería?', 'Which card would suit my barbershop?'),
+      who: t('La IA', 'The AI'),
+      how: t('No está escrita. La IA redacta la respuesta usando sólo lo que dice la guía.', 'It isn’t written down. The AI drafts the answer using only what the guide says.'),
     },
     {
-      label: t('La misma duda, sin iniciar sesión', 'The same question, logged out'),
-      stop: 2,
-      result: t('Pidió iniciar sesión.', 'It asked for a login.'),
-      why: t('Las guías son para todos. El modelo es sólo para negocios con cuenta.', 'The guides are for everyone. The model is only for businesses with an account.'),
-    },
-    {
-      label: t('Demasiadas preguntas seguidas', 'Too many questions in a row'),
-      stop: 3,
-      result: t('Se acabó el cupo por ahora.', 'Out of quota for now.'),
-      why: t('El cupo se aparta en PostgreSQL antes de llamar al modelo, así que dos mensajes a la vez no se lo brincan.', 'Quota is reserved in PostgreSQL before the model is called, so two messages at once can’t slip past it.'),
-    },
-    {
-      label: t('Un texto enorme', 'A huge wall of text'),
-      stop: 0,
-      result: t('No pasó de la entrada.', 'Stopped at the door.'),
-      why: t('Se rechaza por tamaño antes de buscar, consultar o gastar nada.', 'It’s rejected for size before searching, querying or spending anything.'),
+      id: 'persona',
+      question: t('Quiero cambiar de plan', 'I want to change my plan'),
+      who: t('Una persona', 'A person'),
+      how: t('La IA no puede tocar cuentas ni cobros. Para eso, o si duda, te manda con alguien del equipo.', 'The AI can’t touch accounts or billing. For that, or when it isn’t sure, it sends you to someone on the team.'),
     },
   ];
 
@@ -139,12 +126,12 @@ export function contentFor(t: Translate) {
 
   /** Gafetes del cierre, en orden. */
   const badges: Badge[] = [
-    { id: 'royal', name: 'Colegio Royal', role: t('Desarrollador iOS principal', 'Lead iOS developer'), what: t('Libros interactivos en iPad y un bot de WhatsApp para los papás.', 'Interactive iPad books and a WhatsApp bot for parents.'), when: t('2020 a 2025', '2020 to 2025') },
+    { id: 'vissi', name: 'Vissi', role: t('Fundador y full stack', 'Founder and full stack'), what: t('Tarjetas de lealtad en el Wallet, de la web a los pagos.', 'Loyalty cards in Wallet, from the web app to payments.'), when: t('2025 a hoy', '2025 to present') },
     { id: 'zen', name: 'Zen Solutions', role: t('Cofundador, desarrollo', 'Co-founder, engineering'), what: t('Sitios, apps y una automatización con IA para un despacho legal.', 'Websites, apps and an AI automation for a law firm.'), when: t('2024 a hoy', '2024 to present') },
     { id: 'ted', name: me.name, role: me.role, what: t('Diseño el producto, lo programo y lo saco.', 'I design the product, build it and ship it.'), when: place },
-    { id: 'vissi', name: 'Vissi', role: t('Fundador y full stack', 'Founder and full stack'), what: t('Tarjetas de lealtad en el Wallet, de la web a los pagos.', 'Loyalty cards in Wallet, from the web app to payments.'), when: t('2025 a hoy', '2025 to present') },
     { id: 'teracel', name: 'Teracel', role: 'Product Manager', what: t('De cero a mil clientes activos: SIM, eSIM, portabilidad y recargas.', 'From zero to a thousand active customers: SIM, eSIM, number porting and top-ups.'), when: t('2025 a hoy', '2025 to present') },
     { id: 'hybridge', name: degree.from, role: degree.name, what: t('La estudio mientras construyo todo lo demás.', 'I study it while I build everything else.'), when: t('En curso', 'In progress') },
+    { id: 'royal', name: 'Colegio Royal', role: t('Desarrollador iOS principal', 'Lead iOS developer'), what: t('Libros interactivos en iPad y un bot de WhatsApp para los papás.', 'Interactive iPad books and a WhatsApp bot for parents.'), when: t('2020 a 2025', '2020 to 2025') },
   ];
 
   const tools =
@@ -155,7 +142,7 @@ export function contentFor(t: Translate) {
 
   const languages = t('Español nativo, inglés C1.', 'Native Spanish, C1 English.');
 
-  return { place, passes, zenFacts, phoneViews, supportSteps, supportMessages, degree, badges, tools, studies, languages };
+  return { place, passes, zenFacts, phoneViews, answers, degree, badges, tools, studies, languages };
 }
 
 export type Content = ReturnType<typeof contentFor>;

@@ -74,7 +74,20 @@
 .stage { position: relative; height: calc(var(--h) - var(--u) * 64); overflow: clip; }
 .ted .stage { height: 100%; }
 .stage > * { position: absolute; }
-.panel > .below { padding-top: 0; padding-bottom: 60px; }
+/* Aquí hay más espacio que en tableta: cada bloque respira y va imagen a un lado, texto al otro. */
+.panel > .below { gap: calc(var(--u) * 130) calc(var(--u) * 64); max-width: min(calc(100% - 240px), calc(var(--u) * 1000)); padding: calc(var(--u) * 20) 0 calc(var(--u) * 130); }
+/* Junto a una foto, el texto va centrado con ella; dos textos seguidos empiezan a la misma altura. */
+.panel .shot + .note { align-self: center; }
+.panel .shot + .note:has(+ .note) { align-self: start; }
+.panel .note h3 { margin-bottom: 22px; font-size: calc(var(--u) * 60); }
+.panel .gallery { gap: calc(var(--u) * 48); }
+/* La foto grande comparte renglón con su texto. */
+.panel .shot.full:has(+ .note) { grid-column: auto; }
+/* Listas y textos sin foto: título a la izquierda, lo demás a la derecha. */
+.panel .note:has(ul), .panel .gallery + .note { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 64); align-items: start; }
+.panel .note ul { grid-template-columns: 1fr; gap: 20px; }
+.panel .note li { padding-top: 20px; }
+.panel .reach { gap: 12px 32px; }
 .panel img { max-width: none; }
 .panel h2 img { max-width: 100%; }
 

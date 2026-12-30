@@ -73,12 +73,11 @@ test.describe('en inglés', () => {
     await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeEnabled();
   });
 
-  test('la demo de IA contesta en inglés', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'la demo es de escritorio');
+  test('la puerta de IA explica en inglés quién contesta', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'en celular hay apps');
     await page.goto('/#ia');
-    await page.getByRole('button', { name: 'A question the guide doesn’t cover' }).click();
-    await expect(page.locator('[data-result-out]')).toHaveText('On its way…');
-    await expect(page.locator('[data-result-out]')).toContainText('Gemini answered', { timeout: 8000 });
+    for (const name of ['The guide', 'The AI', 'A person'])
+      await expect(page.locator('.door.ia').getByRole('heading', { name, exact: true })).toBeInViewport({ ratio: 1 });
   });
 
   for (const [width, height] of [[360, 640], [375, 553], [626, 890], [844, 390], [1180, 820]] as const)

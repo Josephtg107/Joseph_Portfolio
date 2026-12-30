@@ -20,11 +20,16 @@ interface Photo {
 }
 
 /** Lo que aparece al bajar dentro de un proyecto. */
-export type Block =
+export type Block = (
   | ({ kind: 'photo'; caption?: string; full?: boolean; bare?: boolean } & Photo)
   | { kind: 'gallery'; photos: Photo[]; }
   | { kind: 'text'; title: string; text: string }
-  | { kind: 'list'; title: string; items: string[] };
+  | { kind: 'list'; title: string; items: string[] }
+  | { kind: 'answers' }
+) & {
+  /** Sólo en celular: en escritorio la puerta ya lo enseña arriba. */
+  handheldOnly?: boolean;
+};
 
 export type AppId = 'vissi' | 'teracel' | 'zen' | 'royal' | 'hybridge' | 'ia';
 
@@ -44,7 +49,7 @@ export interface App {
 }
 
 /** Los proyectos, en el orden en que se deslizan en celular. */
-export const appsFor = (t: Translate, { place, passes, supportSteps, degree, tools, languages }: Content): App[] => [
+export const appsFor = (t: Translate, { place, passes, degree, tools, languages }: Content): App[] => [
   {
     id: 'vissi',
     label: 'Vissi',
@@ -55,10 +60,10 @@ export const appsFor = (t: Translate, { place, passes, supportSteps, degree, too
     links: [{ label: t('Visitar Vissi', 'Visit Vissi'), href: 'https://vissi.digital/' }],
     social: true,
     blocks: [
-      { kind: 'photo', image: vissiShop, alt: t('Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería', 'A Vissi loyalty card on an iPhone, inside a coffee shop'), full: true },
+      { kind: 'photo', image: vissiShop, alt: t('Tarjeta de lealtad de Vissi en un iPhone, dentro de una cafetería', 'A Vissi loyalty card on an iPhone, inside a coffee shop'), full: true, handheldOnly: true },
       { kind: 'text', title: t('Sin descargar nada', 'Nothing to download'), text: t('El cliente guarda la tarjeta en Apple Wallet o en Google Wallet. Ahí mismo ve sus puntos y le llegan los avisos del negocio.', 'Customers save the card to Apple Wallet or Google Wallet. That’s where they see their points and get updates from the business.') },
       { kind: 'photo', image: vissiPhones, alt: t('Tres tarjetas de Vissi abiertas en el Wallet de tres teléfonos', 'Three Vissi cards open in Wallet on three phones'), bare: true },
-      { kind: 'gallery', photos: passes.map((p) => ({ image: p.image, alt: `${t('Tarjeta de Vissi', 'Vissi card')}: ${p.name}` })) },
+      { kind: 'gallery', handheldOnly: true, photos: passes.map((p) => ({ image: p.image, alt: `${t('Tarjeta de Vissi', 'Vissi card')}: ${p.name}` })) },
       {
         kind: 'list',
         title: t('Lo que programé', 'What I built'),
@@ -160,14 +165,24 @@ export const appsFor = (t: Translate, { place, passes, supportSteps, degree, too
   {
     id: 'ia',
     label: t('IA', 'AI'),
-    name: t('Un buen prompt también sabe cuándo no usarse', 'A good prompt also knows when not to be used'),
+    name: t('No todo necesita IA', 'Not everything needs AI'),
     color: '#ff7a1a',
-    text: t('Así construí el soporte con IA de Vissi: cuatro filtros antes de gastar en un modelo.', 'How I built Vissi’s AI support: four filters before paying for a model.'),
+    text: t(
+      'Así construí el soporte de Vissi, mi app de tarjetas de lealtad. Cuando un negocio pregunta algo, el sistema elige quién contesta.',
+      'This is how I built support for Vissi, my loyalty card app. When a business asks something, the system picks who answers.',
+    ),
     links: [],
     social: false,
     blocks: [
-      { kind: 'list', title: t('El camino de un mensaje', 'The path of a message'), items: supportSteps.map((s) => `${s.name}. ${s.text}`) },
-      { kind: 'text', title: t('Si no sabe, no inventa', 'If it doesn’t know, it doesn’t guess'), text: t('El modelo contesta con la guía como única referencia. Si duda, manda con una persona. No puede tocar cuentas, planes ni cobros.', 'The model answers using only the guide. If in doubt, it hands off to a person. It can’t touch accounts, plans or billing.') },
+      { kind: 'answers', handheldOnly: true },
+      {
+        kind: 'text',
+        title: t('Sin sorpresas en la cuenta', 'No surprise bills'),
+        text: t(
+          'La IA sólo atiende a negocios con cuenta y con un cupo de preguntas. Un mensaje enorme se rechaza antes de gastar nada.',
+          'The AI only answers businesses with an account, within a question quota. A huge message is rejected before it costs anything.',
+        ),
+      },
       { kind: 'text', title: t('Con lo que trabajo', 'What I work with'), text: tools },
     ],
   },

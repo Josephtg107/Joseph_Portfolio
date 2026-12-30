@@ -11,10 +11,8 @@ interface Props {
   open?: boolean;
   /** El proyecto cuya información sale al bajar, la misma que en celular. */
   app?: AppId;
-  /** Cuántos bloques saltarse, si la puerta ya los enseña a su manera. */
-  skip?: number;
 }
-const { id, label, open = false, app: appId, skip = 0 } = Astro.props;
+const { id, label, open = false, app: appId } = Astro.props;
 const app = apps.find((a) => a.id === appId);
 ---
 
@@ -31,6 +29,6 @@ const app = apps.find((a) => a.id === appId);
   {!open && <button class="close" type="button" data-close>{t('Cerrar', 'Close')}</button>}
   <div class="panel" id={`panel-${id}`} tabindex="-1">
     <div class="stage"><slot /></div>
-    {app && <Blocks app={app} blocks={app.blocks.slice(skip)} />}
+    {app && <Blocks app={app} blocks={app.blocks.filter((block) => !block.handheldOnly)} />}
   </div>
 </section>
